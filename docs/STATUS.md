@@ -62,3 +62,14 @@ No emoji, no third-party art or audio.
 - Phase 8: rewards (frames, covers, skins, titles, collectibles), real achievements, 20+ easter eggs.
 - Phase 9: orchestral soundtrack per mode; full localisation review (Czech captions currently avoid gendered verb forms using neutral constructions; a gender field + declension tables are planned).
 - Phase 10: Capacitor builds, monetisation hooks (one-time unlock, cosmetic DLC, optional rewarded hints, no energy/timers), perf pass.
+
+## Graphics overhaul — status
+- **Approved:** technical direction of the S05 vertical slice (rig, engine-driven staging, game screen layout, asset pipeline, graphics/engine separation).
+- **Not approved:** final art quality (interim vector art).
+- **Done:** S05 art production package for external generation (ChatGPT image tool):
+  `docs/graphics/production/TwistedTales_S05_ArtProductionPackage.zip` (source in `docs/graphics/production/S05/`, rebuilt by `npm run art:package`).
+  Modular pipeline: 23 generations for S05 (19 shipped files + 4 reference model sheets) instead of 160; ≈ 195 instead of 1 487 for the whole game.
+  Delivery validator: `npm run art:validate` (sizes, alpha / #FF00FF key, part boxes, clipping, stray paint, faces grid, naming).
+- **Paused (by decision):** no further vector art; waiting for the first raster deliveries in `art-source/`.
+- **Next on delivery:** importer (slice, trim, pivots → `rig.json`, WebP), raster rig renderer using the existing poses/staging,
+  pivot calibration screen, re-measure performance, screenshots for art-direction review.

@@ -95,3 +95,18 @@ controls; selection = lift + gold glow + light rim.
 | Gabriel | tall, wings | white, gold | feathered wings, halo |
 | The Beast | massive | navy, gold, fur | horns, cape, gentle eyes |
 | The Narrator | medium, book | brown, gold | quill, open book, spectacles |
+
+## Production rules for raster assets (v2, approved technical direction)
+- **Modular characters:** each character = model sheet (reference) + body parts sheet + faces sheet (+ back hair for long hair).
+  Poses are rig data; never paint a character in a specific story pose.
+- **View angle:** three-quarter view facing RIGHT for every part and face; the engine mirrors for left. No asymmetric text/insignia.
+- **Scale:** an assembled adult ≈ 1400 px tall on the parts sheet; head ≈ 1/5.5 of the height; all sheets of one character at the same scale.
+- **Parts:** painted straight down, rounded joint caps, fully inside their box, no cast shadow on the background, no outlines of
+  neighbouring parts. Far-side limbs reuse the same images (darkened in code).
+- **Faces:** full heads with front hair and a short neck stub as the lowest point; same angle, size and light in all 12 cells.
+- **Environments:** background (opaque, no characters, no foreground frame) + foreground frame (transparent, edges only).
+  Mood lighting, colour grading and particles are code — never paint mood variants.
+- **Light:** warm key light from the upper left on characters; scene light follows the scene but must not contradict it strongly
+  (the rig adds a soft rim light in code).
+- **Transparency:** real alpha; fallback flat #FF00FF only when the tool cannot export alpha.
+- **Formats:** deliver PNG at the exact size (1024×1024, 1024×1536 or 1536×1024); the importer produces trimmed WebP.

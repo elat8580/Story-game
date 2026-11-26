@@ -1,0 +1,2002 @@
+{
+  "package": "Twisted Tales: Rewrite Destiny — S05 \"Happily Ever After\" vertical slice",
+  "version": 2,
+  "pipeline": "modular cut-out rig (body parts + face sheet per character), layered environments, code-driven poses and lighting",
+  "imageSizes": {
+    "square": [
+      1024,
+      1024
+    ],
+    "portrait": [
+      1024,
+      1536
+    ],
+    "landscape": [
+      1536,
+      1024
+    ]
+  },
+  "chromaKeyFallback": "#FF00FF",
+  "format": {
+    "deliver": "PNG, sRGB, 8-bit RGBA (transparent) or RGB (opaque)",
+    "shipped": "trimmed WebP q≈88 produced by the importer"
+  },
+  "viewAngle": "three-quarter view facing RIGHT for every character part and face; left-facing is produced by mirroring in code",
+  "rigSpace": {
+    "width": 1024,
+    "height": 1536,
+    "ground": [
+      512,
+      1500
+    ],
+    "headHeight": 270
+  },
+  "bones": [
+    {
+      "bone": "root",
+      "parent": null,
+      "at": [
+        512,
+        1500
+      ],
+      "note": "ground contact, centre between the feet"
+    },
+    {
+      "bone": "hip",
+      "parent": "root",
+      "at": [
+        512,
+        930
+      ],
+      "note": "pelvis; kneeling lowers it by ~230 px"
+    },
+    {
+      "bone": "torso",
+      "parent": "hip",
+      "at": [
+        512,
+        930
+      ],
+      "note": "rotates for leaning (−20°…+20°)"
+    },
+    {
+      "bone": "neck",
+      "parent": "torso",
+      "at": [
+        512,
+        520
+      ],
+      "note": "head pivot; tilt −15°…+20°"
+    },
+    {
+      "bone": "shoulder.near",
+      "parent": "torso",
+      "at": [
+        640,
+        560
+      ],
+      "note": "viewer-side shoulder"
+    },
+    {
+      "bone": "shoulder.far",
+      "parent": "torso",
+      "at": [
+        400,
+        560
+      ],
+      "note": "far shoulder (drawn behind, darkened 15 %)"
+    },
+    {
+      "bone": "elbow",
+      "parent": "shoulder",
+      "at": [
+        0,
+        210
+      ],
+      "note": "relative to the shoulder (upper arm length)"
+    },
+    {
+      "bone": "wrist",
+      "parent": "elbow",
+      "at": [
+        0,
+        190
+      ],
+      "note": "relative to the elbow (forearm length)"
+    },
+    {
+      "bone": "hip.near",
+      "parent": "hip",
+      "at": [
+        545,
+        935
+      ],
+      "note": "near leg"
+    },
+    {
+      "bone": "hip.far",
+      "parent": "hip",
+      "at": [
+        480,
+        935
+      ],
+      "note": "far leg (behind, darkened)"
+    },
+    {
+      "bone": "knee",
+      "parent": "hip.leg",
+      "at": [
+        0,
+        280
+      ],
+      "note": "thigh length"
+    },
+    {
+      "bone": "heel",
+      "parent": "knee",
+      "at": [
+        0,
+        270
+      ],
+      "note": "shin length"
+    }
+  ],
+  "bodyLayouts": {
+    "trousered": [
+      {
+        "name": "torso",
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 768,
+        "bone": "torso",
+        "z": 30,
+        "pivots": {
+          "neck": [
+            0.5,
+            0
+          ],
+          "shoulder_near": [
+            0.8,
+            0.1
+          ],
+          "shoulder_far": [
+            0.24,
+            0.1
+          ],
+          "hip": [
+            0.5,
+            0.8
+          ]
+        },
+        "note": "Neck stub at the very top, shoulders, coat/waistcoat down to the hips INCLUDING coat tails. NO arms, NO head, NO legs. Sleeve openings hidden by the shoulder seam."
+      },
+      {
+        "name": "upper_arm",
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 384,
+        "bone": "arm.upper",
+        "z": 40,
+        "pivots": {
+          "shoulder": [
+            0.5,
+            0.04
+          ],
+          "elbow": [
+            0.5,
+            0.96
+          ]
+        },
+        "note": "Upper arm in sleeve, hanging straight DOWN, shoulder end rounded at the top, elbow at the bottom."
+      },
+      {
+        "name": "forearm",
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 384,
+        "bone": "arm.fore",
+        "z": 41,
+        "pivots": {
+          "elbow": [
+            0.5,
+            0.04
+          ],
+          "wrist": [
+            0.5,
+            0.96
+          ]
+        },
+        "note": "Forearm in sleeve straight DOWN, rounded elbow cap at the top, cuff at the bottom, NO hand."
+      },
+      {
+        "name": "thigh",
+        "x": 512,
+        "y": 384,
+        "w": 256,
+        "h": 384,
+        "bone": "leg.thigh",
+        "z": 20,
+        "pivots": {
+          "hip": [
+            0.5,
+            0.04
+          ],
+          "knee": [
+            0.5,
+            0.96
+          ]
+        },
+        "note": "Upper leg in trousers straight DOWN, rounded hip cap at the top, knee at the bottom."
+      },
+      {
+        "name": "shin",
+        "x": 768,
+        "y": 384,
+        "w": 256,
+        "h": 384,
+        "bone": "leg.shin",
+        "z": 21,
+        "pivots": {
+          "knee": [
+            0.5,
+            0.03
+          ],
+          "heel": [
+            0.38,
+            0.97
+          ]
+        },
+        "note": "Lower leg straight DOWN with the boot; the toe points to the RIGHT."
+      },
+      {
+        "name": "hand_open",
+        "x": 0,
+        "y": 768,
+        "w": 256,
+        "h": 256,
+        "bone": "hand",
+        "z": 42,
+        "pivots": {
+          "wrist": [
+            0.5,
+            0.04
+          ]
+        },
+        "note": "Relaxed open hand, fingers pointing DOWN, back of the hand to the viewer, thumb on the right."
+      },
+      {
+        "name": "hand_fist",
+        "x": 256,
+        "y": 768,
+        "w": 256,
+        "h": 256,
+        "bone": "hand",
+        "z": 42,
+        "pivots": {
+          "wrist": [
+            0.5,
+            0.04
+          ]
+        },
+        "note": "Closed fist, wrist at the top."
+      },
+      {
+        "name": "hand_point",
+        "x": 512,
+        "y": 768,
+        "w": 256,
+        "h": 256,
+        "bone": "hand",
+        "z": 42,
+        "pivots": {
+          "wrist": [
+            0.5,
+            0.04
+          ]
+        },
+        "note": "Pointing hand, index finger extended DOWN."
+      },
+      {
+        "name": "hand_hold",
+        "x": 768,
+        "y": 768,
+        "w": 256,
+        "h": 256,
+        "bone": "hand",
+        "z": 42,
+        "pivots": {
+          "wrist": [
+            0.5,
+            0.04
+          ],
+          "grip": [
+            0.5,
+            0.7
+          ]
+        },
+        "note": "Hand gently curled as if holding a small object (ring / bouquet stem), empty grip."
+      },
+      {
+        "name": "accessory",
+        "x": 0,
+        "y": 1024,
+        "w": 512,
+        "h": 512,
+        "bone": "torso",
+        "z": 31,
+        "pivots": {
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        },
+        "note": "Signature accessory as a separate piece (e.g. Victor’s gold monocle on a chain). Leave empty if none.",
+        "optional": true
+      },
+      {
+        "name": "cape_back",
+        "x": 512,
+        "y": 1024,
+        "w": 512,
+        "h": 512,
+        "bone": "torso",
+        "z": 10,
+        "pivots": {
+          "neck": [
+            0.5,
+            0.02
+          ]
+        },
+        "note": "Cape / cloak hanging BEHIND the body (drawn behind everything). Leave empty if none.",
+        "optional": true
+      }
+    ],
+    "gowned": [
+      {
+        "name": "torso",
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512,
+        "bone": "torso",
+        "z": 30,
+        "pivots": {
+          "neck": [
+            0.5,
+            0
+          ],
+          "shoulder_near": [
+            0.8,
+            0.14
+          ],
+          "shoulder_far": [
+            0.22,
+            0.14
+          ],
+          "waist": [
+            0.5,
+            1
+          ]
+        },
+        "note": "Neck stub, neckline, bodice down to the WAIST. NO arms, NO head, NO skirt."
+      },
+      {
+        "name": "upper_arm",
+        "x": 0,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "bone": "arm.upper",
+        "z": 40,
+        "pivots": {
+          "shoulder": [
+            0.5,
+            0.05
+          ],
+          "elbow": [
+            0.5,
+            0.95
+          ]
+        },
+        "note": "Upper arm hanging straight DOWN with the sleeve (puff or long sleeve)."
+      },
+      {
+        "name": "forearm",
+        "x": 256,
+        "y": 512,
+        "w": 256,
+        "h": 256,
+        "bone": "arm.fore",
+        "z": 41,
+        "pivots": {
+          "elbow": [
+            0.5,
+            0.05
+          ],
+          "wrist": [
+            0.5,
+            0.95
+          ]
+        },
+        "note": "Forearm straight DOWN (bare skin or sleeve + cuff), NO hand."
+      },
+      {
+        "name": "skirt_stand",
+        "x": 512,
+        "y": 0,
+        "w": 512,
+        "h": 768,
+        "bone": "skirt",
+        "z": 25,
+        "pivots": {
+          "waist": [
+            0.5,
+            0
+          ],
+          "hem": [
+            0.5,
+            1
+          ]
+        },
+        "note": "Full skirt from the waist (top) to the floor (bottom), standing still, shoe tips just visible."
+      },
+      {
+        "name": "skirt_kneel",
+        "x": 0,
+        "y": 768,
+        "w": 512,
+        "h": 384,
+        "bone": "skirt",
+        "z": 25,
+        "pivots": {
+          "waist": [
+            0.5,
+            0
+          ],
+          "hem": [
+            0.5,
+            1
+          ]
+        },
+        "note": "Skirt pooled on the floor for a KNEELING pose, waist at the top centre."
+      },
+      {
+        "name": "skirt_flare",
+        "x": 512,
+        "y": 768,
+        "w": 512,
+        "h": 768,
+        "bone": "skirt",
+        "z": 25,
+        "pivots": {
+          "waist": [
+            0.5,
+            0
+          ],
+          "hem": [
+            0.5,
+            1
+          ]
+        },
+        "note": "Skirt swirling to the RIGHT (dancing / running), waist at the top centre."
+      },
+      {
+        "name": "hand_open",
+        "x": 0,
+        "y": 1152,
+        "w": 256,
+        "h": 192,
+        "bone": "hand",
+        "z": 42,
+        "pivots": {
+          "wrist": [
+            0.5,
+            0.05
+          ]
+        },
+        "note": "Relaxed open hand, fingers DOWN."
+      },
+      {
+        "name": "hand_fist",
+        "x": 256,
+        "y": 1152,
+        "w": 256,
+        "h": 192,
+        "bone": "hand",
+        "z": 42,
+        "pivots": {
+          "wrist": [
+            0.5,
+            0.05
+          ]
+        },
+        "note": "Closed hand / soft fist, wrist at the top."
+      },
+      {
+        "name": "hand_point",
+        "x": 0,
+        "y": 1344,
+        "w": 256,
+        "h": 192,
+        "bone": "hand",
+        "z": 42,
+        "pivots": {
+          "wrist": [
+            0.5,
+            0.05
+          ]
+        },
+        "note": "Pointing hand, index finger DOWN."
+      },
+      {
+        "name": "hand_hold",
+        "x": 256,
+        "y": 1344,
+        "w": 256,
+        "h": 192,
+        "bone": "hand",
+        "z": 42,
+        "pivots": {
+          "wrist": [
+            0.5,
+            0.05
+          ],
+          "grip": [
+            0.5,
+            0.7
+          ]
+        },
+        "note": "Hand curled as if holding a bouquet stem, empty grip."
+      }
+    ]
+  },
+  "faces": {
+    "grid": {
+      "cols": 4,
+      "rows": 3,
+      "cellW": 384,
+      "cellH": 341
+    },
+    "cells": [
+      "neutral",
+      "joy",
+      "love",
+      "sadness",
+      "anger",
+      "fear",
+      "jealousy",
+      "surprise",
+      "guilt",
+      "regret",
+      "hatred",
+      "blink"
+    ],
+    "pivots": {
+      "neck": [
+        0.5,
+        1
+      ],
+      "note": "The neck stub is the LOWEST opaque point; no hair may fall below it."
+    },
+    "acting": {
+      "neutral": "calm: relaxed brows, open eyes looking to the right, soft closed mouth",
+      "joy": "joy: eyes smiling into crescents, brows lifted, open happy smile showing upper teeth, cheeks raised and flushed, head slightly tilted up",
+      "love": "love: soft half-lidded eyes looking to the right, gentle closed smile, rosy cheeks, head tilted slightly forward",
+      "sadness": "sadness: inner brows raised, eyes lowered and glistening with a tear, corners of the mouth down, head lowered",
+      "anger": "anger: brows pulled down and together, narrowed eyes, clenched teeth visible, flared nostrils, chin forward",
+      "fear": "fear: eyes wide with small pupils, brows raised high, mouth open in a gasp, head pulled back",
+      "jealousy": "jealousy: eyes sliding sideways to the right in a suspicious glare, one brow lowered, lips pressed tight",
+      "surprise": "surprise: very wide eyes, brows arched high, round open mouth",
+      "guilt": "guilt: eyes looking down and away to the left, brows tilted up in the middle, small uneasy frown, slight blush",
+      "regret": "regret: eyes nearly closed, inner brows up, trembling down-turned mouth, a tear on the cheek",
+      "hatred": "hatred: deep furrowed brows, narrow eyes staring right, upper lip raised in a sneer",
+      "blink": "calm face exactly like \"neutral\" but with the eyes CLOSED (for blinking)"
+    }
+  },
+  "poses": {
+    "stand": {
+      "description": "standing, arms relaxed"
+    },
+    "lean_in": {
+      "description": "leans towards the beloved, hand on heart"
+    },
+    "shy": {
+      "description": "head down, hands clasped low"
+    },
+    "kneel_propose": {
+      "description": "one knee on the ground, offering the ring forward",
+      "needsPart": [
+        "hand_hold",
+        "skirt_kneel (gowns)"
+      ]
+    },
+    "receive_proposal": {
+      "description": "hands raised to the mouth in delight"
+    },
+    "wed": {
+      "description": "holds the partner’s hand, other hand holds the bouquet",
+      "needsPart": [
+        "hand_hold"
+      ]
+    },
+    "embrace": {
+      "description": "leans in, arms around the partner"
+    },
+    "kiss": {
+      "description": "leans close, head tilted"
+    },
+    "dance": {
+      "description": "stepping, one arm on the partner, one raised",
+      "needsPart": [
+        "skirt_flare (gowns)"
+      ]
+    },
+    "argue": {
+      "description": "leans forward pointing",
+      "needsPart": [
+        "hand_point",
+        "hand_fist"
+      ]
+    },
+    "glare": {
+      "description": "arms crossed, head turned to the rival"
+    },
+    "cry": {
+      "description": "slumped, hand to the face"
+    },
+    "laugh": {
+      "description": "leans back, hand on belly"
+    },
+    "celebrate": {
+      "description": "both arms up",
+      "needsPart": [
+        "hand_fist"
+      ]
+    },
+    "flee": {
+      "description": "running away",
+      "needsPart": [
+        "hand_fist",
+        "skirt_flare (gowns)"
+      ]
+    },
+    "cower": {
+      "description": "crouched, hands raised defensively"
+    },
+    "surprised": {
+      "description": "leans back, open hands raised"
+    },
+    "reject": {
+      "description": "turns away, palm out behind"
+    },
+    "reconcile": {
+      "description": "offers a handshake"
+    },
+    "give": {
+      "description": "offers an item forward",
+      "needsPart": [
+        "hand_hold"
+      ]
+    },
+    "cast": {
+      "description": "both hands forward, magic glow (code effect)"
+    },
+    "crowned": {
+      "description": "chin up, arms open"
+    },
+    "protect": {
+      "description": "arm out shielding someone"
+    },
+    "sign": {
+      "description": "leans over writing",
+      "needsPart": [
+        "hand_point"
+      ]
+    }
+  },
+  "s05Coverage": {
+    "poses": [
+      "stand",
+      "lean_in",
+      "embrace",
+      "kneel_propose",
+      "receive_proposal",
+      "wed",
+      "dance",
+      "argue",
+      "glare",
+      "cry",
+      "laugh",
+      "surprised",
+      "reject",
+      "reconcile"
+    ],
+    "emotions": [
+      "neutral",
+      "joy",
+      "love",
+      "sadness",
+      "surprise",
+      "jealousy",
+      "regret"
+    ]
+  },
+  "characters": [
+    {
+      "id": "adrian",
+      "name": "Adrian",
+      "body": "trousered",
+      "backHair": false,
+      "design": "young romantic nobleman (early twenties), slim and tall, soft jaw, warm blue eyes, wavy chestnut-brown hair falling over the forehead, royal-blue tailcoat with intricate gold embroidery along the front edges and cuffs, cream waistcoat with gold buttons, white silk cravat, cream breeches, dark brown riding boots with a gold rim",
+      "palette": "royal blue #2F5AA6, gold #E2B64E, cream #F3EAD8, chestnut #6B4126",
+      "silhouette": "slim, tall, wavy hair volume, coat tails behind",
+      "personality": "open, warm, impulsive, romantic; gestures are open and generous"
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "body": "gowned",
+      "backHair": true,
+      "design": "kind romantic young village woman (about twenty), petite with soft round features, green eyes, freckles, long wavy copper hair with a circlet of small pink and white flowers, rose-pink gown with a sweetheart neckline, short puff sleeves, cream floral embroidery along the hem",
+      "palette": "rose pink #E07A92, cream #FFF1E6, copper #C0602A, leaf green #5F9E5A",
+      "silhouette": "small, soft curves, long copper hair mass, bell skirt",
+      "personality": "gentle, honest, joyful; gestures are soft and close to the body"
+    },
+    {
+      "id": "victor",
+      "name": "Victor",
+      "body": "trousered",
+      "backHair": false,
+      "design": "ambitious aristocrat (about thirty), tall and narrow, sharp features, aquiline nose, high cheekbones, dark brown eyes, slicked-back black hair with a widow’s peak, wine-red knee-length frock coat with a high standing collar, double row of gold buttons, black cravat with a ruby pin, black trousers, polished black boots, gold monocle on a chain",
+      "palette": "wine #6A1A2C, black #1D1715, gold #C9A227, ivory #EFE6DA",
+      "silhouette": "tallest, narrow, stiff upright posture, long coat skirt",
+      "personality": "haughty, jealous, controlled; chin up, arms close, sharp gestures"
+    },
+    {
+      "id": "eleanor",
+      "name": "Eleanor",
+      "body": "gowned",
+      "backHair": false,
+      "design": "confident intelligent woman (mid twenties), upright posture, square jaw, fine nose, dark brown eyes, dark hair in an elegant high bun with two loose strands, emerald high-necked gown with an ivory lace collar, long fitted sleeves with ivory cuffs, small gold buttons down the bodice, gold belt with a little red book hanging from a chain",
+      "palette": "emerald #1E6B52, ivory #EFE3C8, gold #C9A227, dark brown #2A1C16",
+      "silhouette": "upright, tall bun, A-line skirt",
+      "personality": "independent, wise, reserved; precise, economical gestures"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ball",
+      "name": "Royal Ball",
+      "brief": "grand royal ballroom: high vaulted ceiling with gilded ribs, two crystal chandeliers with lit candles, three tall stained-glass windows (blue, violet, amber) in the back wall, cream marble columns with gold capitals receding in perspective, polished marble floor with soft reflections of the windows and candles",
+      "front": "heavy deep-red velvet curtains with gold tassels framing the left and right edges and a valance across the top",
+      "light": "warm golden candlelight from above, coloured light spilling from the windows onto the floor"
+    },
+    {
+      "id": "garden",
+      "name": "Castle Garden",
+      "brief": "romantic castle garden in late-afternoon sun: a stone path leading to a fountain, a rose-covered arch over the path, clipped hedges, flower beds, tall trees and a distant castle silhouette on a hill, butterflies",
+      "front": "blooming rose bushes in the bottom-left and bottom-right corners and leafy branches hanging into the top corners",
+      "light": "warm sunlight from the upper right, long soft shadows, golden haze"
+    },
+    {
+      "id": "wedding",
+      "name": "Wedding Cathedral",
+      "brief": "monumental fairytale cathedral nave: a large rose window above the altar, tall stained-glass windows, stone pillars receding, wooden pews with flower bouquets, a red carpet aisle leading to an altar with white candles and flowers, light shafts falling through the windows",
+      "front": "a floral garland of white and pink roses swagging across the top edge and two tall golden candle stands at the left and right edges",
+      "light": "soft heavenly light from the rose window, warm candle glow at the altar"
+    },
+    {
+      "id": "village",
+      "name": "Village",
+      "brief": "cosy medieval village square in daylight: half-timbered houses with steep red-brown roofs on both sides, a dirt path leading into the distance, a small tree, flower boxes, rolling green hills and a far church spire, fluffy clouds",
+      "front": "a wooden fence post in the bottom-left corner and an overhanging leafy branch in the top-right corner",
+      "light": "fresh midday light, gentle shadows"
+    }
+  ],
+  "items": [
+    {
+      "id": "ring",
+      "name": "Engagement Ring",
+      "brief": "a real gold engagement ring with a brilliant-cut diamond held by four prongs, polished gold with warm reflections, three-quarter view"
+    },
+    {
+      "id": "bouquet",
+      "name": "Bridal Bouquet",
+      "brief": "a bridal bouquet of red, pink and ivory roses with green leaves and baby’s breath, wrapped in cream paper with a red satin ribbon, stems at the bottom"
+    }
+  ],
+  "deliverables": [
+    {
+      "file": "adrian_model_sheet.png",
+      "dir": "art-source/characters/adrian",
+      "width": 1536,
+      "height": 1024,
+      "transparent": false,
+      "shipped": false,
+      "kind": "model_sheet",
+      "subject": "adrian",
+      "promptRef": "ASSET_PROMPTS.md#adrian_model_sheet.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nCHARACTER MODEL SHEET (turnaround) on a plain light parchment background: the same character shown full-body four times side by side, same scale, feet on one baseline: front view, three-quarter view facing RIGHT, side profile facing RIGHT, back view. Neutral standing pose, arms slightly away from the body, calm expression.\nCharacter: Adrian — young romantic nobleman (early twenties), slim and tall, soft jaw, warm blue eyes, wavy chestnut-brown hair falling over the forehead, royal-blue tailcoat with intricate gold embroidery along the front edges and cuffs, cream waistcoat with gold buttons, white silk cravat, cream breeches, dark brown riding boots with a gold rim.\nPalette: royal blue #2F5AA6, gold #E2B64E, cream #F3EAD8, chestnut #6B4126. Silhouette key: slim, tall, wavy hair volume, coat tails behind. Personality (show in posture): open, warm, impulsive, romantic; gestures are open and generous."
+    },
+    {
+      "file": "adrian_body_parts.png",
+      "dir": "art-source/characters/adrian",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "body_parts",
+      "subject": "adrian",
+      "layout": [
+        {
+          "name": "torso",
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 768,
+          "bone": "torso",
+          "z": 30,
+          "pivots": {
+            "neck": [
+              0.5,
+              0
+            ],
+            "shoulder_near": [
+              0.8,
+              0.1
+            ],
+            "shoulder_far": [
+              0.24,
+              0.1
+            ],
+            "hip": [
+              0.5,
+              0.8
+            ]
+          },
+          "note": "Neck stub at the very top, shoulders, coat/waistcoat down to the hips INCLUDING coat tails. NO arms, NO head, NO legs. Sleeve openings hidden by the shoulder seam."
+        },
+        {
+          "name": "upper_arm",
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 384,
+          "bone": "arm.upper",
+          "z": 40,
+          "pivots": {
+            "shoulder": [
+              0.5,
+              0.04
+            ],
+            "elbow": [
+              0.5,
+              0.96
+            ]
+          },
+          "note": "Upper arm in sleeve, hanging straight DOWN, shoulder end rounded at the top, elbow at the bottom."
+        },
+        {
+          "name": "forearm",
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 384,
+          "bone": "arm.fore",
+          "z": 41,
+          "pivots": {
+            "elbow": [
+              0.5,
+              0.04
+            ],
+            "wrist": [
+              0.5,
+              0.96
+            ]
+          },
+          "note": "Forearm in sleeve straight DOWN, rounded elbow cap at the top, cuff at the bottom, NO hand."
+        },
+        {
+          "name": "thigh",
+          "x": 512,
+          "y": 384,
+          "w": 256,
+          "h": 384,
+          "bone": "leg.thigh",
+          "z": 20,
+          "pivots": {
+            "hip": [
+              0.5,
+              0.04
+            ],
+            "knee": [
+              0.5,
+              0.96
+            ]
+          },
+          "note": "Upper leg in trousers straight DOWN, rounded hip cap at the top, knee at the bottom."
+        },
+        {
+          "name": "shin",
+          "x": 768,
+          "y": 384,
+          "w": 256,
+          "h": 384,
+          "bone": "leg.shin",
+          "z": 21,
+          "pivots": {
+            "knee": [
+              0.5,
+              0.03
+            ],
+            "heel": [
+              0.38,
+              0.97
+            ]
+          },
+          "note": "Lower leg straight DOWN with the boot; the toe points to the RIGHT."
+        },
+        {
+          "name": "hand_open",
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.04
+            ]
+          },
+          "note": "Relaxed open hand, fingers pointing DOWN, back of the hand to the viewer, thumb on the right."
+        },
+        {
+          "name": "hand_fist",
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.04
+            ]
+          },
+          "note": "Closed fist, wrist at the top."
+        },
+        {
+          "name": "hand_point",
+          "x": 512,
+          "y": 768,
+          "w": 256,
+          "h": 256,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.04
+            ]
+          },
+          "note": "Pointing hand, index finger extended DOWN."
+        },
+        {
+          "name": "hand_hold",
+          "x": 768,
+          "y": 768,
+          "w": 256,
+          "h": 256,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.04
+            ],
+            "grip": [
+              0.5,
+              0.7
+            ]
+          },
+          "note": "Hand gently curled as if holding a small object (ring / bouquet stem), empty grip."
+        },
+        {
+          "name": "accessory",
+          "x": 0,
+          "y": 1024,
+          "w": 512,
+          "h": 512,
+          "bone": "torso",
+          "z": 31,
+          "pivots": {
+            "anchor": [
+              0.5,
+              0.5
+            ]
+          },
+          "note": "Signature accessory as a separate piece (e.g. Victor’s gold monocle on a chain). Leave empty if none.",
+          "optional": true
+        },
+        {
+          "name": "cape_back",
+          "x": 512,
+          "y": 1024,
+          "w": 512,
+          "h": 512,
+          "bone": "torso",
+          "z": 10,
+          "pivots": {
+            "neck": [
+              0.5,
+              0.02
+            ]
+          },
+          "note": "Cape / cloak hanging BEHIND the body (drawn behind everything). Leave empty if none.",
+          "optional": true
+        }
+      ],
+      "promptRef": "ASSET_PROMPTS.md#adrian_body_parts.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nCUT-OUT ANIMATION PARTS SHEET for a 2D game rig, TRANSPARENT background (if transparency is impossible use a perfectly flat #FF00FF background).\nUse the attached model sheet \"adrian_model_sheet.png\" as the exact character reference (same face, hair, costume, colours). Character: Adrian — young romantic nobleman (early twenties), slim and tall, soft jaw, warm blue eyes, wavy chestnut-brown hair falling over the forehead, royal-blue tailcoat with intricate gold embroidery along the front edges and cuffs, cream waistcoat with gold buttons, white silk cravat, cream breeches, dark brown riding boots with a gold rim. Palette: royal blue #2F5AA6, gold #E2B64E, cream #F3EAD8, chestnut #6B4126.\nThree-quarter view facing RIGHT, the same scale for every part (a full assembled character would be about 1400 px tall). Every part is a separate, cleanly cut piece with soft painted edges, NO outlines of other parts, NO shadows cast on the background, nothing touching the edge of its box.\nPlace each part inside its box exactly as shown on the attached layout template \"trousered_body_template.png\":\n- torso (box x0 y0 512×768): Neck stub at the very top, shoulders, coat/waistcoat down to the hips INCLUDING coat tails. NO arms, NO head, NO legs. Sleeve openings hidden by the shoulder seam.\n- upper_arm (box x512 y0 256×384): Upper arm in sleeve, hanging straight DOWN, shoulder end rounded at the top, elbow at the bottom.\n- forearm (box x768 y0 256×384): Forearm in sleeve straight DOWN, rounded elbow cap at the top, cuff at the bottom, NO hand.\n- thigh (box x512 y384 256×384): Upper leg in trousers straight DOWN, rounded hip cap at the top, knee at the bottom.\n- shin (box x768 y384 256×384): Lower leg straight DOWN with the boot; the toe points to the RIGHT.\n- hand_open (box x0 y768 256×256): Relaxed open hand, fingers pointing DOWN, back of the hand to the viewer, thumb on the right.\n- hand_fist (box x256 y768 256×256): Closed fist, wrist at the top.\n- hand_point (box x512 y768 256×256): Pointing hand, index finger extended DOWN.\n- hand_hold (box x768 y768 256×256): Hand gently curled as if holding a small object (ring / bouquet stem), empty grip.\n- accessory (box x0 y1024 512×512): Signature accessory as a separate piece (e.g. Victor’s gold monocle on a chain). Leave empty if none.\n- cape_back (box x512 y1024 512×512): Cape / cloak hanging BEHIND the body (drawn behind everything). Leave empty if none.\nJoint ends (shoulder, elbow, hip, knee) are rounded caps so that rotated pieces overlap seamlessly."
+    },
+    {
+      "file": "adrian_faces.png",
+      "dir": "art-source/characters/adrian",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "shipped": true,
+      "kind": "faces",
+      "subject": "adrian",
+      "layout": {
+        "grid": {
+          "cols": 4,
+          "rows": 3,
+          "cellW": 384,
+          "cellH": 341
+        },
+        "cells": [
+          "neutral",
+          "joy",
+          "love",
+          "sadness",
+          "anger",
+          "fear",
+          "jealousy",
+          "surprise",
+          "guilt",
+          "regret",
+          "hatred",
+          "blink"
+        ]
+      },
+      "promptRef": "ASSET_PROMPTS.md#adrian_faces.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFACIAL EXPRESSION SHEET, TRANSPARENT background (fallback: flat #FF00FF).\nUse the attached model sheet \"adrian_model_sheet.png\" as the exact character reference (same face, hair, costume, colours). Character: Adrian — young romantic nobleman (early twenties), slim and tall, soft jaw, warm blue eyes, wavy chestnut-brown hair falling over the forehead, royal-blue tailcoat with intricate gold embroidery along the front edges and cuffs, cream waistcoat with gold buttons, white silk cravat, cream breeches, dark brown riding boots with a gold rim. Palette: royal blue #2F5AA6, gold #E2B64E, cream #F3EAD8, chestnut #6B4126.\nTwelve heads of the SAME character in a 4×3 grid (cells 384×341 px, see \"faces_template.png\"), every head the same size, the same three-quarter angle facing RIGHT, the same lighting and the same hairstyle, each centred in its cell with the short neck stub at the bottom centre as the lowest point. Head + hair + ears + short neck only (no shoulders, no collar). \nRow 1: calm: relaxed brows, open eyes looking to the right, soft closed mouth | joy: eyes smiling into crescents, brows lifted, open happy smile showing upper teeth, cheeks raised and flushed, head slightly tilted up | love: soft half-lidded eyes looking to the right, gentle closed smile, rosy cheeks, head tilted slightly forward | sadness: inner brows raised, eyes lowered and glistening with a tear, corners of the mouth down, head lowered\nRow 2: anger: brows pulled down and together, narrowed eyes, clenched teeth visible, flared nostrils, chin forward | fear: eyes wide with small pupils, brows raised high, mouth open in a gasp, head pulled back | jealousy: eyes sliding sideways to the right in a suspicious glare, one brow lowered, lips pressed tight | surprise: very wide eyes, brows arched high, round open mouth\nRow 3: guilt: eyes looking down and away to the left, brows tilted up in the middle, small uneasy frown, slight blush | regret: eyes nearly closed, inner brows up, trembling down-turned mouth, a tear on the cheek | hatred: deep furrowed brows, narrow eyes staring right, upper lip raised in a sneer | calm face exactly like \"neutral\" but with the eyes CLOSED (for blinking)\nThe emotions must read clearly through the eyes, brows, mouth and head angle."
+    },
+    {
+      "file": "rose_model_sheet.png",
+      "dir": "art-source/characters/rose",
+      "width": 1536,
+      "height": 1024,
+      "transparent": false,
+      "shipped": false,
+      "kind": "model_sheet",
+      "subject": "rose",
+      "promptRef": "ASSET_PROMPTS.md#rose_model_sheet.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nCHARACTER MODEL SHEET (turnaround) on a plain light parchment background: the same character shown full-body four times side by side, same scale, feet on one baseline: front view, three-quarter view facing RIGHT, side profile facing RIGHT, back view. Neutral standing pose, arms slightly away from the body, calm expression.\nCharacter: Rose — kind romantic young village woman (about twenty), petite with soft round features, green eyes, freckles, long wavy copper hair with a circlet of small pink and white flowers, rose-pink gown with a sweetheart neckline, short puff sleeves, cream floral embroidery along the hem.\nPalette: rose pink #E07A92, cream #FFF1E6, copper #C0602A, leaf green #5F9E5A. Silhouette key: small, soft curves, long copper hair mass, bell skirt. Personality (show in posture): gentle, honest, joyful; gestures are soft and close to the body."
+    },
+    {
+      "file": "rose_body_parts.png",
+      "dir": "art-source/characters/rose",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "body_parts",
+      "subject": "rose",
+      "layout": [
+        {
+          "name": "torso",
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "bone": "torso",
+          "z": 30,
+          "pivots": {
+            "neck": [
+              0.5,
+              0
+            ],
+            "shoulder_near": [
+              0.8,
+              0.14
+            ],
+            "shoulder_far": [
+              0.22,
+              0.14
+            ],
+            "waist": [
+              0.5,
+              1
+            ]
+          },
+          "note": "Neck stub, neckline, bodice down to the WAIST. NO arms, NO head, NO skirt."
+        },
+        {
+          "name": "upper_arm",
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256,
+          "bone": "arm.upper",
+          "z": 40,
+          "pivots": {
+            "shoulder": [
+              0.5,
+              0.05
+            ],
+            "elbow": [
+              0.5,
+              0.95
+            ]
+          },
+          "note": "Upper arm hanging straight DOWN with the sleeve (puff or long sleeve)."
+        },
+        {
+          "name": "forearm",
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256,
+          "bone": "arm.fore",
+          "z": 41,
+          "pivots": {
+            "elbow": [
+              0.5,
+              0.05
+            ],
+            "wrist": [
+              0.5,
+              0.95
+            ]
+          },
+          "note": "Forearm straight DOWN (bare skin or sleeve + cuff), NO hand."
+        },
+        {
+          "name": "skirt_stand",
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 768,
+          "bone": "skirt",
+          "z": 25,
+          "pivots": {
+            "waist": [
+              0.5,
+              0
+            ],
+            "hem": [
+              0.5,
+              1
+            ]
+          },
+          "note": "Full skirt from the waist (top) to the floor (bottom), standing still, shoe tips just visible."
+        },
+        {
+          "name": "skirt_kneel",
+          "x": 0,
+          "y": 768,
+          "w": 512,
+          "h": 384,
+          "bone": "skirt",
+          "z": 25,
+          "pivots": {
+            "waist": [
+              0.5,
+              0
+            ],
+            "hem": [
+              0.5,
+              1
+            ]
+          },
+          "note": "Skirt pooled on the floor for a KNEELING pose, waist at the top centre."
+        },
+        {
+          "name": "skirt_flare",
+          "x": 512,
+          "y": 768,
+          "w": 512,
+          "h": 768,
+          "bone": "skirt",
+          "z": 25,
+          "pivots": {
+            "waist": [
+              0.5,
+              0
+            ],
+            "hem": [
+              0.5,
+              1
+            ]
+          },
+          "note": "Skirt swirling to the RIGHT (dancing / running), waist at the top centre."
+        },
+        {
+          "name": "hand_open",
+          "x": 0,
+          "y": 1152,
+          "w": 256,
+          "h": 192,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.05
+            ]
+          },
+          "note": "Relaxed open hand, fingers DOWN."
+        },
+        {
+          "name": "hand_fist",
+          "x": 256,
+          "y": 1152,
+          "w": 256,
+          "h": 192,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.05
+            ]
+          },
+          "note": "Closed hand / soft fist, wrist at the top."
+        },
+        {
+          "name": "hand_point",
+          "x": 0,
+          "y": 1344,
+          "w": 256,
+          "h": 192,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.05
+            ]
+          },
+          "note": "Pointing hand, index finger DOWN."
+        },
+        {
+          "name": "hand_hold",
+          "x": 256,
+          "y": 1344,
+          "w": 256,
+          "h": 192,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.05
+            ],
+            "grip": [
+              0.5,
+              0.7
+            ]
+          },
+          "note": "Hand curled as if holding a bouquet stem, empty grip."
+        }
+      ],
+      "promptRef": "ASSET_PROMPTS.md#rose_body_parts.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nCUT-OUT ANIMATION PARTS SHEET for a 2D game rig, TRANSPARENT background (if transparency is impossible use a perfectly flat #FF00FF background).\nUse the attached model sheet \"rose_model_sheet.png\" as the exact character reference (same face, hair, costume, colours). Character: Rose — kind romantic young village woman (about twenty), petite with soft round features, green eyes, freckles, long wavy copper hair with a circlet of small pink and white flowers, rose-pink gown with a sweetheart neckline, short puff sleeves, cream floral embroidery along the hem. Palette: rose pink #E07A92, cream #FFF1E6, copper #C0602A, leaf green #5F9E5A.\nThree-quarter view facing RIGHT, the same scale for every part (a full assembled character would be about 1400 px tall). Every part is a separate, cleanly cut piece with soft painted edges, NO outlines of other parts, NO shadows cast on the background, nothing touching the edge of its box.\nPlace each part inside its box exactly as shown on the attached layout template \"gowned_body_template.png\":\n- torso (box x0 y0 512×512): Neck stub, neckline, bodice down to the WAIST. NO arms, NO head, NO skirt.\n- upper_arm (box x0 y512 256×256): Upper arm hanging straight DOWN with the sleeve (puff or long sleeve).\n- forearm (box x256 y512 256×256): Forearm straight DOWN (bare skin or sleeve + cuff), NO hand.\n- skirt_stand (box x512 y0 512×768): Full skirt from the waist (top) to the floor (bottom), standing still, shoe tips just visible.\n- skirt_kneel (box x0 y768 512×384): Skirt pooled on the floor for a KNEELING pose, waist at the top centre.\n- skirt_flare (box x512 y768 512×768): Skirt swirling to the RIGHT (dancing / running), waist at the top centre.\n- hand_open (box x0 y1152 256×192): Relaxed open hand, fingers DOWN.\n- hand_fist (box x256 y1152 256×192): Closed hand / soft fist, wrist at the top.\n- hand_point (box x0 y1344 256×192): Pointing hand, index finger DOWN.\n- hand_hold (box x256 y1344 256×192): Hand curled as if holding a bouquet stem, empty grip.\nJoint ends (shoulder, elbow, hip, knee) are rounded caps so that rotated pieces overlap seamlessly."
+    },
+    {
+      "file": "rose_faces.png",
+      "dir": "art-source/characters/rose",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "shipped": true,
+      "kind": "faces",
+      "subject": "rose",
+      "layout": {
+        "grid": {
+          "cols": 4,
+          "rows": 3,
+          "cellW": 384,
+          "cellH": 341
+        },
+        "cells": [
+          "neutral",
+          "joy",
+          "love",
+          "sadness",
+          "anger",
+          "fear",
+          "jealousy",
+          "surprise",
+          "guilt",
+          "regret",
+          "hatred",
+          "blink"
+        ]
+      },
+      "promptRef": "ASSET_PROMPTS.md#rose_faces.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFACIAL EXPRESSION SHEET, TRANSPARENT background (fallback: flat #FF00FF).\nUse the attached model sheet \"rose_model_sheet.png\" as the exact character reference (same face, hair, costume, colours). Character: Rose — kind romantic young village woman (about twenty), petite with soft round features, green eyes, freckles, long wavy copper hair with a circlet of small pink and white flowers, rose-pink gown with a sweetheart neckline, short puff sleeves, cream floral embroidery along the hem. Palette: rose pink #E07A92, cream #FFF1E6, copper #C0602A, leaf green #5F9E5A.\nTwelve heads of the SAME character in a 4×3 grid (cells 384×341 px, see \"faces_template.png\"), every head the same size, the same three-quarter angle facing RIGHT, the same lighting and the same hairstyle, each centred in its cell with the short neck stub at the bottom centre as the lowest point. Head + hair + ears + short neck only (no shoulders, no collar). Only the front locks of hair; the long hair behind the shoulders is a separate layer.\nRow 1: calm: relaxed brows, open eyes looking to the right, soft closed mouth | joy: eyes smiling into crescents, brows lifted, open happy smile showing upper teeth, cheeks raised and flushed, head slightly tilted up | love: soft half-lidded eyes looking to the right, gentle closed smile, rosy cheeks, head tilted slightly forward | sadness: inner brows raised, eyes lowered and glistening with a tear, corners of the mouth down, head lowered\nRow 2: anger: brows pulled down and together, narrowed eyes, clenched teeth visible, flared nostrils, chin forward | fear: eyes wide with small pupils, brows raised high, mouth open in a gasp, head pulled back | jealousy: eyes sliding sideways to the right in a suspicious glare, one brow lowered, lips pressed tight | surprise: very wide eyes, brows arched high, round open mouth\nRow 3: guilt: eyes looking down and away to the left, brows tilted up in the middle, small uneasy frown, slight blush | regret: eyes nearly closed, inner brows up, trembling down-turned mouth, a tear on the cheek | hatred: deep furrowed brows, narrow eyes staring right, upper lip raised in a sneer | calm face exactly like \"neutral\" but with the eyes CLOSED (for blinking)\nThe emotions must read clearly through the eyes, brows, mouth and head angle."
+    },
+    {
+      "file": "rose_hair_back.png",
+      "dir": "art-source/characters/rose",
+      "width": 1024,
+      "height": 1024,
+      "transparent": true,
+      "shipped": true,
+      "kind": "hair_back",
+      "subject": "rose",
+      "promptRef": "ASSET_PROMPTS.md#rose_hair_back.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nSINGLE CUT-OUT LAYER, TRANSPARENT background (fallback: flat #FF00FF).\nUse the attached model sheet \"rose_model_sheet.png\" as the exact character reference (same face, hair, costume, colours). Character: Rose — kind romantic young village woman (about twenty), petite with soft round features, green eyes, freckles, long wavy copper hair with a circlet of small pink and white flowers, rose-pink gown with a sweetheart neckline, short puff sleeves, cream floral embroidery along the hem. Palette: rose pink #E07A92, cream #FFF1E6, copper #C0602A, leaf green #5F9E5A.\nOnly the back mass of the long hair as it falls BEHIND the head and shoulders down to the waist, seen from the three-quarter view facing RIGHT; the top of the layer is the crown of the head (top centre), no face, no body. Centred, nothing touching the edges."
+    },
+    {
+      "file": "victor_model_sheet.png",
+      "dir": "art-source/characters/victor",
+      "width": 1536,
+      "height": 1024,
+      "transparent": false,
+      "shipped": false,
+      "kind": "model_sheet",
+      "subject": "victor",
+      "promptRef": "ASSET_PROMPTS.md#victor_model_sheet.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nCHARACTER MODEL SHEET (turnaround) on a plain light parchment background: the same character shown full-body four times side by side, same scale, feet on one baseline: front view, three-quarter view facing RIGHT, side profile facing RIGHT, back view. Neutral standing pose, arms slightly away from the body, calm expression.\nCharacter: Victor — ambitious aristocrat (about thirty), tall and narrow, sharp features, aquiline nose, high cheekbones, dark brown eyes, slicked-back black hair with a widow’s peak, wine-red knee-length frock coat with a high standing collar, double row of gold buttons, black cravat with a ruby pin, black trousers, polished black boots, gold monocle on a chain.\nPalette: wine #6A1A2C, black #1D1715, gold #C9A227, ivory #EFE6DA. Silhouette key: tallest, narrow, stiff upright posture, long coat skirt. Personality (show in posture): haughty, jealous, controlled; chin up, arms close, sharp gestures."
+    },
+    {
+      "file": "victor_body_parts.png",
+      "dir": "art-source/characters/victor",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "body_parts",
+      "subject": "victor",
+      "layout": [
+        {
+          "name": "torso",
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 768,
+          "bone": "torso",
+          "z": 30,
+          "pivots": {
+            "neck": [
+              0.5,
+              0
+            ],
+            "shoulder_near": [
+              0.8,
+              0.1
+            ],
+            "shoulder_far": [
+              0.24,
+              0.1
+            ],
+            "hip": [
+              0.5,
+              0.8
+            ]
+          },
+          "note": "Neck stub at the very top, shoulders, coat/waistcoat down to the hips INCLUDING coat tails. NO arms, NO head, NO legs. Sleeve openings hidden by the shoulder seam."
+        },
+        {
+          "name": "upper_arm",
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 384,
+          "bone": "arm.upper",
+          "z": 40,
+          "pivots": {
+            "shoulder": [
+              0.5,
+              0.04
+            ],
+            "elbow": [
+              0.5,
+              0.96
+            ]
+          },
+          "note": "Upper arm in sleeve, hanging straight DOWN, shoulder end rounded at the top, elbow at the bottom."
+        },
+        {
+          "name": "forearm",
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 384,
+          "bone": "arm.fore",
+          "z": 41,
+          "pivots": {
+            "elbow": [
+              0.5,
+              0.04
+            ],
+            "wrist": [
+              0.5,
+              0.96
+            ]
+          },
+          "note": "Forearm in sleeve straight DOWN, rounded elbow cap at the top, cuff at the bottom, NO hand."
+        },
+        {
+          "name": "thigh",
+          "x": 512,
+          "y": 384,
+          "w": 256,
+          "h": 384,
+          "bone": "leg.thigh",
+          "z": 20,
+          "pivots": {
+            "hip": [
+              0.5,
+              0.04
+            ],
+            "knee": [
+              0.5,
+              0.96
+            ]
+          },
+          "note": "Upper leg in trousers straight DOWN, rounded hip cap at the top, knee at the bottom."
+        },
+        {
+          "name": "shin",
+          "x": 768,
+          "y": 384,
+          "w": 256,
+          "h": 384,
+          "bone": "leg.shin",
+          "z": 21,
+          "pivots": {
+            "knee": [
+              0.5,
+              0.03
+            ],
+            "heel": [
+              0.38,
+              0.97
+            ]
+          },
+          "note": "Lower leg straight DOWN with the boot; the toe points to the RIGHT."
+        },
+        {
+          "name": "hand_open",
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.04
+            ]
+          },
+          "note": "Relaxed open hand, fingers pointing DOWN, back of the hand to the viewer, thumb on the right."
+        },
+        {
+          "name": "hand_fist",
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.04
+            ]
+          },
+          "note": "Closed fist, wrist at the top."
+        },
+        {
+          "name": "hand_point",
+          "x": 512,
+          "y": 768,
+          "w": 256,
+          "h": 256,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.04
+            ]
+          },
+          "note": "Pointing hand, index finger extended DOWN."
+        },
+        {
+          "name": "hand_hold",
+          "x": 768,
+          "y": 768,
+          "w": 256,
+          "h": 256,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.04
+            ],
+            "grip": [
+              0.5,
+              0.7
+            ]
+          },
+          "note": "Hand gently curled as if holding a small object (ring / bouquet stem), empty grip."
+        },
+        {
+          "name": "accessory",
+          "x": 0,
+          "y": 1024,
+          "w": 512,
+          "h": 512,
+          "bone": "torso",
+          "z": 31,
+          "pivots": {
+            "anchor": [
+              0.5,
+              0.5
+            ]
+          },
+          "note": "Signature accessory as a separate piece (e.g. Victor’s gold monocle on a chain). Leave empty if none.",
+          "optional": true
+        },
+        {
+          "name": "cape_back",
+          "x": 512,
+          "y": 1024,
+          "w": 512,
+          "h": 512,
+          "bone": "torso",
+          "z": 10,
+          "pivots": {
+            "neck": [
+              0.5,
+              0.02
+            ]
+          },
+          "note": "Cape / cloak hanging BEHIND the body (drawn behind everything). Leave empty if none.",
+          "optional": true
+        }
+      ],
+      "promptRef": "ASSET_PROMPTS.md#victor_body_parts.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nCUT-OUT ANIMATION PARTS SHEET for a 2D game rig, TRANSPARENT background (if transparency is impossible use a perfectly flat #FF00FF background).\nUse the attached model sheet \"victor_model_sheet.png\" as the exact character reference (same face, hair, costume, colours). Character: Victor — ambitious aristocrat (about thirty), tall and narrow, sharp features, aquiline nose, high cheekbones, dark brown eyes, slicked-back black hair with a widow’s peak, wine-red knee-length frock coat with a high standing collar, double row of gold buttons, black cravat with a ruby pin, black trousers, polished black boots, gold monocle on a chain. Palette: wine #6A1A2C, black #1D1715, gold #C9A227, ivory #EFE6DA.\nThree-quarter view facing RIGHT, the same scale for every part (a full assembled character would be about 1400 px tall). Every part is a separate, cleanly cut piece with soft painted edges, NO outlines of other parts, NO shadows cast on the background, nothing touching the edge of its box.\nPlace each part inside its box exactly as shown on the attached layout template \"trousered_body_template.png\":\n- torso (box x0 y0 512×768): Neck stub at the very top, shoulders, coat/waistcoat down to the hips INCLUDING coat tails. NO arms, NO head, NO legs. Sleeve openings hidden by the shoulder seam.\n- upper_arm (box x512 y0 256×384): Upper arm in sleeve, hanging straight DOWN, shoulder end rounded at the top, elbow at the bottom.\n- forearm (box x768 y0 256×384): Forearm in sleeve straight DOWN, rounded elbow cap at the top, cuff at the bottom, NO hand.\n- thigh (box x512 y384 256×384): Upper leg in trousers straight DOWN, rounded hip cap at the top, knee at the bottom.\n- shin (box x768 y384 256×384): Lower leg straight DOWN with the boot; the toe points to the RIGHT.\n- hand_open (box x0 y768 256×256): Relaxed open hand, fingers pointing DOWN, back of the hand to the viewer, thumb on the right.\n- hand_fist (box x256 y768 256×256): Closed fist, wrist at the top.\n- hand_point (box x512 y768 256×256): Pointing hand, index finger extended DOWN.\n- hand_hold (box x768 y768 256×256): Hand gently curled as if holding a small object (ring / bouquet stem), empty grip.\n- accessory (box x0 y1024 512×512): Signature accessory as a separate piece (e.g. Victor’s gold monocle on a chain). Leave empty if none.\n- cape_back (box x512 y1024 512×512): Cape / cloak hanging BEHIND the body (drawn behind everything). Leave empty if none.\nJoint ends (shoulder, elbow, hip, knee) are rounded caps so that rotated pieces overlap seamlessly."
+    },
+    {
+      "file": "victor_faces.png",
+      "dir": "art-source/characters/victor",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "shipped": true,
+      "kind": "faces",
+      "subject": "victor",
+      "layout": {
+        "grid": {
+          "cols": 4,
+          "rows": 3,
+          "cellW": 384,
+          "cellH": 341
+        },
+        "cells": [
+          "neutral",
+          "joy",
+          "love",
+          "sadness",
+          "anger",
+          "fear",
+          "jealousy",
+          "surprise",
+          "guilt",
+          "regret",
+          "hatred",
+          "blink"
+        ]
+      },
+      "promptRef": "ASSET_PROMPTS.md#victor_faces.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFACIAL EXPRESSION SHEET, TRANSPARENT background (fallback: flat #FF00FF).\nUse the attached model sheet \"victor_model_sheet.png\" as the exact character reference (same face, hair, costume, colours). Character: Victor — ambitious aristocrat (about thirty), tall and narrow, sharp features, aquiline nose, high cheekbones, dark brown eyes, slicked-back black hair with a widow’s peak, wine-red knee-length frock coat with a high standing collar, double row of gold buttons, black cravat with a ruby pin, black trousers, polished black boots, gold monocle on a chain. Palette: wine #6A1A2C, black #1D1715, gold #C9A227, ivory #EFE6DA.\nTwelve heads of the SAME character in a 4×3 grid (cells 384×341 px, see \"faces_template.png\"), every head the same size, the same three-quarter angle facing RIGHT, the same lighting and the same hairstyle, each centred in its cell with the short neck stub at the bottom centre as the lowest point. Head + hair + ears + short neck only (no shoulders, no collar). \nRow 1: calm: relaxed brows, open eyes looking to the right, soft closed mouth | joy: eyes smiling into crescents, brows lifted, open happy smile showing upper teeth, cheeks raised and flushed, head slightly tilted up | love: soft half-lidded eyes looking to the right, gentle closed smile, rosy cheeks, head tilted slightly forward | sadness: inner brows raised, eyes lowered and glistening with a tear, corners of the mouth down, head lowered\nRow 2: anger: brows pulled down and together, narrowed eyes, clenched teeth visible, flared nostrils, chin forward | fear: eyes wide with small pupils, brows raised high, mouth open in a gasp, head pulled back | jealousy: eyes sliding sideways to the right in a suspicious glare, one brow lowered, lips pressed tight | surprise: very wide eyes, brows arched high, round open mouth\nRow 3: guilt: eyes looking down and away to the left, brows tilted up in the middle, small uneasy frown, slight blush | regret: eyes nearly closed, inner brows up, trembling down-turned mouth, a tear on the cheek | hatred: deep furrowed brows, narrow eyes staring right, upper lip raised in a sneer | calm face exactly like \"neutral\" but with the eyes CLOSED (for blinking)\nThe emotions must read clearly through the eyes, brows, mouth and head angle."
+    },
+    {
+      "file": "eleanor_model_sheet.png",
+      "dir": "art-source/characters/eleanor",
+      "width": 1536,
+      "height": 1024,
+      "transparent": false,
+      "shipped": false,
+      "kind": "model_sheet",
+      "subject": "eleanor",
+      "promptRef": "ASSET_PROMPTS.md#eleanor_model_sheet.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nCHARACTER MODEL SHEET (turnaround) on a plain light parchment background: the same character shown full-body four times side by side, same scale, feet on one baseline: front view, three-quarter view facing RIGHT, side profile facing RIGHT, back view. Neutral standing pose, arms slightly away from the body, calm expression.\nCharacter: Eleanor — confident intelligent woman (mid twenties), upright posture, square jaw, fine nose, dark brown eyes, dark hair in an elegant high bun with two loose strands, emerald high-necked gown with an ivory lace collar, long fitted sleeves with ivory cuffs, small gold buttons down the bodice, gold belt with a little red book hanging from a chain.\nPalette: emerald #1E6B52, ivory #EFE3C8, gold #C9A227, dark brown #2A1C16. Silhouette key: upright, tall bun, A-line skirt. Personality (show in posture): independent, wise, reserved; precise, economical gestures."
+    },
+    {
+      "file": "eleanor_body_parts.png",
+      "dir": "art-source/characters/eleanor",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "body_parts",
+      "subject": "eleanor",
+      "layout": [
+        {
+          "name": "torso",
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512,
+          "bone": "torso",
+          "z": 30,
+          "pivots": {
+            "neck": [
+              0.5,
+              0
+            ],
+            "shoulder_near": [
+              0.8,
+              0.14
+            ],
+            "shoulder_far": [
+              0.22,
+              0.14
+            ],
+            "waist": [
+              0.5,
+              1
+            ]
+          },
+          "note": "Neck stub, neckline, bodice down to the WAIST. NO arms, NO head, NO skirt."
+        },
+        {
+          "name": "upper_arm",
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256,
+          "bone": "arm.upper",
+          "z": 40,
+          "pivots": {
+            "shoulder": [
+              0.5,
+              0.05
+            ],
+            "elbow": [
+              0.5,
+              0.95
+            ]
+          },
+          "note": "Upper arm hanging straight DOWN with the sleeve (puff or long sleeve)."
+        },
+        {
+          "name": "forearm",
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256,
+          "bone": "arm.fore",
+          "z": 41,
+          "pivots": {
+            "elbow": [
+              0.5,
+              0.05
+            ],
+            "wrist": [
+              0.5,
+              0.95
+            ]
+          },
+          "note": "Forearm straight DOWN (bare skin or sleeve + cuff), NO hand."
+        },
+        {
+          "name": "skirt_stand",
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 768,
+          "bone": "skirt",
+          "z": 25,
+          "pivots": {
+            "waist": [
+              0.5,
+              0
+            ],
+            "hem": [
+              0.5,
+              1
+            ]
+          },
+          "note": "Full skirt from the waist (top) to the floor (bottom), standing still, shoe tips just visible."
+        },
+        {
+          "name": "skirt_kneel",
+          "x": 0,
+          "y": 768,
+          "w": 512,
+          "h": 384,
+          "bone": "skirt",
+          "z": 25,
+          "pivots": {
+            "waist": [
+              0.5,
+              0
+            ],
+            "hem": [
+              0.5,
+              1
+            ]
+          },
+          "note": "Skirt pooled on the floor for a KNEELING pose, waist at the top centre."
+        },
+        {
+          "name": "skirt_flare",
+          "x": 512,
+          "y": 768,
+          "w": 512,
+          "h": 768,
+          "bone": "skirt",
+          "z": 25,
+          "pivots": {
+            "waist": [
+              0.5,
+              0
+            ],
+            "hem": [
+              0.5,
+              1
+            ]
+          },
+          "note": "Skirt swirling to the RIGHT (dancing / running), waist at the top centre."
+        },
+        {
+          "name": "hand_open",
+          "x": 0,
+          "y": 1152,
+          "w": 256,
+          "h": 192,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.05
+            ]
+          },
+          "note": "Relaxed open hand, fingers DOWN."
+        },
+        {
+          "name": "hand_fist",
+          "x": 256,
+          "y": 1152,
+          "w": 256,
+          "h": 192,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.05
+            ]
+          },
+          "note": "Closed hand / soft fist, wrist at the top."
+        },
+        {
+          "name": "hand_point",
+          "x": 0,
+          "y": 1344,
+          "w": 256,
+          "h": 192,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.05
+            ]
+          },
+          "note": "Pointing hand, index finger DOWN."
+        },
+        {
+          "name": "hand_hold",
+          "x": 256,
+          "y": 1344,
+          "w": 256,
+          "h": 192,
+          "bone": "hand",
+          "z": 42,
+          "pivots": {
+            "wrist": [
+              0.5,
+              0.05
+            ],
+            "grip": [
+              0.5,
+              0.7
+            ]
+          },
+          "note": "Hand curled as if holding a bouquet stem, empty grip."
+        }
+      ],
+      "promptRef": "ASSET_PROMPTS.md#eleanor_body_parts.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nCUT-OUT ANIMATION PARTS SHEET for a 2D game rig, TRANSPARENT background (if transparency is impossible use a perfectly flat #FF00FF background).\nUse the attached model sheet \"eleanor_model_sheet.png\" as the exact character reference (same face, hair, costume, colours). Character: Eleanor — confident intelligent woman (mid twenties), upright posture, square jaw, fine nose, dark brown eyes, dark hair in an elegant high bun with two loose strands, emerald high-necked gown with an ivory lace collar, long fitted sleeves with ivory cuffs, small gold buttons down the bodice, gold belt with a little red book hanging from a chain. Palette: emerald #1E6B52, ivory #EFE3C8, gold #C9A227, dark brown #2A1C16.\nThree-quarter view facing RIGHT, the same scale for every part (a full assembled character would be about 1400 px tall). Every part is a separate, cleanly cut piece with soft painted edges, NO outlines of other parts, NO shadows cast on the background, nothing touching the edge of its box.\nPlace each part inside its box exactly as shown on the attached layout template \"gowned_body_template.png\":\n- torso (box x0 y0 512×512): Neck stub, neckline, bodice down to the WAIST. NO arms, NO head, NO skirt.\n- upper_arm (box x0 y512 256×256): Upper arm hanging straight DOWN with the sleeve (puff or long sleeve).\n- forearm (box x256 y512 256×256): Forearm straight DOWN (bare skin or sleeve + cuff), NO hand.\n- skirt_stand (box x512 y0 512×768): Full skirt from the waist (top) to the floor (bottom), standing still, shoe tips just visible.\n- skirt_kneel (box x0 y768 512×384): Skirt pooled on the floor for a KNEELING pose, waist at the top centre.\n- skirt_flare (box x512 y768 512×768): Skirt swirling to the RIGHT (dancing / running), waist at the top centre.\n- hand_open (box x0 y1152 256×192): Relaxed open hand, fingers DOWN.\n- hand_fist (box x256 y1152 256×192): Closed hand / soft fist, wrist at the top.\n- hand_point (box x0 y1344 256×192): Pointing hand, index finger DOWN.\n- hand_hold (box x256 y1344 256×192): Hand curled as if holding a bouquet stem, empty grip.\nJoint ends (shoulder, elbow, hip, knee) are rounded caps so that rotated pieces overlap seamlessly."
+    },
+    {
+      "file": "eleanor_faces.png",
+      "dir": "art-source/characters/eleanor",
+      "width": 1536,
+      "height": 1024,
+      "transparent": true,
+      "shipped": true,
+      "kind": "faces",
+      "subject": "eleanor",
+      "layout": {
+        "grid": {
+          "cols": 4,
+          "rows": 3,
+          "cellW": 384,
+          "cellH": 341
+        },
+        "cells": [
+          "neutral",
+          "joy",
+          "love",
+          "sadness",
+          "anger",
+          "fear",
+          "jealousy",
+          "surprise",
+          "guilt",
+          "regret",
+          "hatred",
+          "blink"
+        ]
+      },
+      "promptRef": "ASSET_PROMPTS.md#eleanor_faces.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFACIAL EXPRESSION SHEET, TRANSPARENT background (fallback: flat #FF00FF).\nUse the attached model sheet \"eleanor_model_sheet.png\" as the exact character reference (same face, hair, costume, colours). Character: Eleanor — confident intelligent woman (mid twenties), upright posture, square jaw, fine nose, dark brown eyes, dark hair in an elegant high bun with two loose strands, emerald high-necked gown with an ivory lace collar, long fitted sleeves with ivory cuffs, small gold buttons down the bodice, gold belt with a little red book hanging from a chain. Palette: emerald #1E6B52, ivory #EFE3C8, gold #C9A227, dark brown #2A1C16.\nTwelve heads of the SAME character in a 4×3 grid (cells 384×341 px, see \"faces_template.png\"), every head the same size, the same three-quarter angle facing RIGHT, the same lighting and the same hairstyle, each centred in its cell with the short neck stub at the bottom centre as the lowest point. Head + hair + ears + short neck only (no shoulders, no collar). \nRow 1: calm: relaxed brows, open eyes looking to the right, soft closed mouth | joy: eyes smiling into crescents, brows lifted, open happy smile showing upper teeth, cheeks raised and flushed, head slightly tilted up | love: soft half-lidded eyes looking to the right, gentle closed smile, rosy cheeks, head tilted slightly forward | sadness: inner brows raised, eyes lowered and glistening with a tear, corners of the mouth down, head lowered\nRow 2: anger: brows pulled down and together, narrowed eyes, clenched teeth visible, flared nostrils, chin forward | fear: eyes wide with small pupils, brows raised high, mouth open in a gasp, head pulled back | jealousy: eyes sliding sideways to the right in a suspicious glare, one brow lowered, lips pressed tight | surprise: very wide eyes, brows arched high, round open mouth\nRow 3: guilt: eyes looking down and away to the left, brows tilted up in the middle, small uneasy frown, slight blush | regret: eyes nearly closed, inner brows up, trembling down-turned mouth, a tear on the cheek | hatred: deep furrowed brows, narrow eyes staring right, upper lip raised in a sneer | calm face exactly like \"neutral\" but with the eyes CLOSED (for blinking)\nThe emotions must read clearly through the eyes, brows, mouth and head angle."
+    },
+    {
+      "file": "ball_back.png",
+      "dir": "art-source/scenes/ball",
+      "width": 1024,
+      "height": 1536,
+      "transparent": false,
+      "shipped": true,
+      "kind": "scene_back",
+      "subject": "ball",
+      "promptRef": "ASSET_PROMPTS.md#ball_back.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.\nRoyal Ball: grand royal ballroom: high vaulted ceiling with gilded ribs, two crystal chandeliers with lit candles, three tall stained-glass windows (blue, violet, amber) in the back wall, cream marble columns with gold capitals receding in perspective, polished marble floor with soft reflections of the windows and candles.\nLighting: warm golden candlelight from above, coloured light spilling from the windows onto the floor.\nComposition (see \"scene_composition_guide.png\"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (heavy deep-red velvet curtains with gold tassels framing the left and right edges and a valance across the top) — they are a separate layer."
+    },
+    {
+      "file": "ball_front.png",
+      "dir": "art-source/scenes/ball",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "scene_front",
+      "subject": "ball",
+      "promptRef": "ASSET_PROMPTS.md#ball_front.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as \"ball_back.png\" (attached).\nOnly: heavy deep-red velvet curtains with gold tassels framing the left and right edges and a valance across the top. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer)."
+    },
+    {
+      "file": "garden_back.png",
+      "dir": "art-source/scenes/garden",
+      "width": 1024,
+      "height": 1536,
+      "transparent": false,
+      "shipped": true,
+      "kind": "scene_back",
+      "subject": "garden",
+      "promptRef": "ASSET_PROMPTS.md#garden_back.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.\nCastle Garden: romantic castle garden in late-afternoon sun: a stone path leading to a fountain, a rose-covered arch over the path, clipped hedges, flower beds, tall trees and a distant castle silhouette on a hill, butterflies.\nLighting: warm sunlight from the upper right, long soft shadows, golden haze.\nComposition (see \"scene_composition_guide.png\"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (blooming rose bushes in the bottom-left and bottom-right corners and leafy branches hanging into the top corners) — they are a separate layer."
+    },
+    {
+      "file": "garden_front.png",
+      "dir": "art-source/scenes/garden",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "scene_front",
+      "subject": "garden",
+      "promptRef": "ASSET_PROMPTS.md#garden_front.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as \"garden_back.png\" (attached).\nOnly: blooming rose bushes in the bottom-left and bottom-right corners and leafy branches hanging into the top corners. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer)."
+    },
+    {
+      "file": "wedding_back.png",
+      "dir": "art-source/scenes/wedding",
+      "width": 1024,
+      "height": 1536,
+      "transparent": false,
+      "shipped": true,
+      "kind": "scene_back",
+      "subject": "wedding",
+      "promptRef": "ASSET_PROMPTS.md#wedding_back.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.\nWedding Cathedral: monumental fairytale cathedral nave: a large rose window above the altar, tall stained-glass windows, stone pillars receding, wooden pews with flower bouquets, a red carpet aisle leading to an altar with white candles and flowers, light shafts falling through the windows.\nLighting: soft heavenly light from the rose window, warm candle glow at the altar.\nComposition (see \"scene_composition_guide.png\"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (a floral garland of white and pink roses swagging across the top edge and two tall golden candle stands at the left and right edges) — they are a separate layer."
+    },
+    {
+      "file": "wedding_front.png",
+      "dir": "art-source/scenes/wedding",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "scene_front",
+      "subject": "wedding",
+      "promptRef": "ASSET_PROMPTS.md#wedding_front.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as \"wedding_back.png\" (attached).\nOnly: a floral garland of white and pink roses swagging across the top edge and two tall golden candle stands at the left and right edges. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer)."
+    },
+    {
+      "file": "village_back.png",
+      "dir": "art-source/scenes/village",
+      "width": 1024,
+      "height": 1536,
+      "transparent": false,
+      "shipped": true,
+      "kind": "scene_back",
+      "subject": "village",
+      "promptRef": "ASSET_PROMPTS.md#village_back.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.\nVillage: cosy medieval village square in daylight: half-timbered houses with steep red-brown roofs on both sides, a dirt path leading into the distance, a small tree, flower boxes, rolling green hills and a far church spire, fluffy clouds.\nLighting: fresh midday light, gentle shadows.\nComposition (see \"scene_composition_guide.png\"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (a wooden fence post in the bottom-left corner and an overhanging leafy branch in the top-right corner) — they are a separate layer."
+    },
+    {
+      "file": "village_front.png",
+      "dir": "art-source/scenes/village",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "scene_front",
+      "subject": "village",
+      "promptRef": "ASSET_PROMPTS.md#village_front.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as \"village_back.png\" (attached).\nOnly: a wooden fence post in the bottom-left corner and an overhanging leafy branch in the top-right corner. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer)."
+    },
+    {
+      "file": "ring.png",
+      "dir": "art-source/items",
+      "width": 1024,
+      "height": 1024,
+      "transparent": true,
+      "shipped": true,
+      "kind": "item",
+      "subject": "ring",
+      "promptRef": "ASSET_PROMPTS.md#ring.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nSINGLE GAME OBJECT, TRANSPARENT background (fallback: flat #FF00FF). Engagement Ring: a real gold engagement ring with a brilliant-cut diamond held by four prongs, polished gold with warm reflections, three-quarter view. Centred, filling about 70 % of the canvas, consistent upper-left key light, rich material detail, no cast shadow on the background. It must stay readable when shown as small as 24 px."
+    },
+    {
+      "file": "bouquet.png",
+      "dir": "art-source/items",
+      "width": 1024,
+      "height": 1024,
+      "transparent": true,
+      "shipped": true,
+      "kind": "item",
+      "subject": "bouquet",
+      "promptRef": "ASSET_PROMPTS.md#bouquet.png",
+      "prompt": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nSINGLE GAME OBJECT, TRANSPARENT background (fallback: flat #FF00FF). Bridal Bouquet: a bridal bouquet of red, pink and ivory roses with green leaves and baby’s breath, wrapped in cream paper with a red satin ribbon, stems at the bottom. Centred, filling about 70 % of the canvas, consistent upper-left key light, rich material detail, no cast shadow on the background. It must stay readable when shown as small as 24 px."
+    }
+  ],
+  "counts": {
+    "generations": 23,
+    "shipped": 19,
+    "referenceOnly": 4
+  }
+}

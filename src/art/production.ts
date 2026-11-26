@@ -1,0 +1,396 @@
+/**
+ * Production manifest v2 — MODULAR raster pipeline (approved technical direction).
+ *
+ * Instead of one painting per pose × emotion, every character is delivered as:
+ *   1. a model sheet (reference only, never shipped),
+ *   2. a BODY PARTS sheet (cut-out rig parts in fixed rectangles),
+ *   3. a FACES sheet (11 emotions + blink, full painted heads),
+ *   4. optionally a BACK HAIR layer (long hair that falls behind the body).
+ * Poses are rig data (joint angles) — zero images. Mood lighting is code — zero images.
+ * Environments are a full background painting + a transparent foreground frame.
+ *
+ * This file is the single source of truth: scripts/production-package.ts turns it into
+ * MANIFEST_S05.json, ASSET_PROMPTS.md, layout templates and the ZIP for the art team;
+ * scripts/validate-delivery.ts checks delivered files against it.
+ */
+import type { Emotion } from '../engine/types';
+import { POSES, type Pose } from '../story/staging';
+
+// ---------------------------------------------------------------------------
+// Image-generator constraints (ChatGPT image generation supports these sizes)
+// ---------------------------------------------------------------------------
+export const SIZES = {
+  square: [1024, 1024],
+  portrait: [1024, 1536],
+  landscape: [1536, 1024],
+} as const;
+
+/** If true transparency is not available, use this flat key colour; the importer removes it. */
+export const CHROMA_KEY = '#FF00FF';
+
+export interface Rect {
+  name: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** How the importer finds pivots inside the part's opaque bounding box. */
+  pivots: Record<string, [number, number]>; // fractions of the trimmed bbox (0..1)
+  /** Which rig bone the part is attached to. */
+  bone: string;
+  /** Draw order inside the character (higher = in front). */
+  z: number;
+  /** Rendering note for the artist. */
+  note: string;
+  optional?: boolean;
+}
+
+/** Parts sheet for characters wearing trousers/coats (Adrian, Victor). Portrait 1024×1536. */
+export const BODY_TROUSERED: Rect[] = [
+  { name: 'torso', x: 0, y: 0, w: 512, h: 768, bone: 'torso', z: 30, pivots: { neck: [0.5, 0], shoulder_near: [0.8, 0.1], shoulder_far: [0.24, 0.1], hip: [0.5, 0.8] }, note: 'Neck stub at the very top, shoulders, coat/waistcoat down to the hips INCLUDING coat tails. NO arms, NO head, NO legs. Sleeve openings hidden by the shoulder seam.' },
+  { name: 'upper_arm', x: 512, y: 0, w: 256, h: 384, bone: 'arm.upper', z: 40, pivots: { shoulder: [0.5, 0.04], elbow: [0.5, 0.96] }, note: 'Upper arm in sleeve, hanging straight DOWN, shoulder end rounded at the top, elbow at the bottom.' },
+  { name: 'forearm', x: 768, y: 0, w: 256, h: 384, bone: 'arm.fore', z: 41, pivots: { elbow: [0.5, 0.04], wrist: [0.5, 0.96] }, note: 'Forearm in sleeve straight DOWN, rounded elbow cap at the top, cuff at the bottom, NO hand.' },
+  { name: 'thigh', x: 512, y: 384, w: 256, h: 384, bone: 'leg.thigh', z: 20, pivots: { hip: [0.5, 0.04], knee: [0.5, 0.96] }, note: 'Upper leg in trousers straight DOWN, rounded hip cap at the top, knee at the bottom.' },
+  { name: 'shin', x: 768, y: 384, w: 256, h: 384, bone: 'leg.shin', z: 21, pivots: { knee: [0.5, 0.03], heel: [0.38, 0.97] }, note: 'Lower leg straight DOWN with the boot; the toe points to the RIGHT.' },
+  { name: 'hand_open', x: 0, y: 768, w: 256, h: 256, bone: 'hand', z: 42, pivots: { wrist: [0.5, 0.04] }, note: 'Relaxed open hand, fingers pointing DOWN, back of the hand to the viewer, thumb on the right.' },
+  { name: 'hand_fist', x: 256, y: 768, w: 256, h: 256, bone: 'hand', z: 42, pivots: { wrist: [0.5, 0.04] }, note: 'Closed fist, wrist at the top.' },
+  { name: 'hand_point', x: 512, y: 768, w: 256, h: 256, bone: 'hand', z: 42, pivots: { wrist: [0.5, 0.04] }, note: 'Pointing hand, index finger extended DOWN.' },
+  { name: 'hand_hold', x: 768, y: 768, w: 256, h: 256, bone: 'hand', z: 42, pivots: { wrist: [0.5, 0.04], grip: [0.5, 0.7] }, note: 'Hand gently curled as if holding a small object (ring / bouquet stem), empty grip.' },
+  { name: 'accessory', x: 0, y: 1024, w: 512, h: 512, bone: 'torso', z: 31, pivots: { anchor: [0.5, 0.5] }, note: 'Signature accessory as a separate piece (e.g. Victor’s gold monocle on a chain). Leave empty if none.', optional: true },
+  { name: 'cape_back', x: 512, y: 1024, w: 512, h: 512, bone: 'torso', z: 10, pivots: { neck: [0.5, 0.02] }, note: 'Cape / cloak hanging BEHIND the body (drawn behind everything). Leave empty if none.', optional: true },
+];
+
+/** Parts sheet for characters wearing gowns (Rose, Eleanor). Portrait 1024×1536. */
+export const BODY_GOWNED: Rect[] = [
+  { name: 'torso', x: 0, y: 0, w: 512, h: 512, bone: 'torso', z: 30, pivots: { neck: [0.5, 0], shoulder_near: [0.8, 0.14], shoulder_far: [0.22, 0.14], waist: [0.5, 1] }, note: 'Neck stub, neckline, bodice down to the WAIST. NO arms, NO head, NO skirt.' },
+  { name: 'upper_arm', x: 0, y: 512, w: 256, h: 256, bone: 'arm.upper', z: 40, pivots: { shoulder: [0.5, 0.05], elbow: [0.5, 0.95] }, note: 'Upper arm hanging straight DOWN with the sleeve (puff or long sleeve).' },
+  { name: 'forearm', x: 256, y: 512, w: 256, h: 256, bone: 'arm.fore', z: 41, pivots: { elbow: [0.5, 0.05], wrist: [0.5, 0.95] }, note: 'Forearm straight DOWN (bare skin or sleeve + cuff), NO hand.' },
+  { name: 'skirt_stand', x: 512, y: 0, w: 512, h: 768, bone: 'skirt', z: 25, pivots: { waist: [0.5, 0], hem: [0.5, 1] }, note: 'Full skirt from the waist (top) to the floor (bottom), standing still, shoe tips just visible.' },
+  { name: 'skirt_kneel', x: 0, y: 768, w: 512, h: 384, bone: 'skirt', z: 25, pivots: { waist: [0.5, 0], hem: [0.5, 1] }, note: 'Skirt pooled on the floor for a KNEELING pose, waist at the top centre.' },
+  { name: 'skirt_flare', x: 512, y: 768, w: 512, h: 768, bone: 'skirt', z: 25, pivots: { waist: [0.5, 0], hem: [0.5, 1] }, note: 'Skirt swirling to the RIGHT (dancing / running), waist at the top centre.' },
+  { name: 'hand_open', x: 0, y: 1152, w: 256, h: 192, bone: 'hand', z: 42, pivots: { wrist: [0.5, 0.05] }, note: 'Relaxed open hand, fingers DOWN.' },
+  { name: 'hand_fist', x: 256, y: 1152, w: 256, h: 192, bone: 'hand', z: 42, pivots: { wrist: [0.5, 0.05] }, note: 'Closed hand / soft fist, wrist at the top.' },
+  { name: 'hand_point', x: 0, y: 1344, w: 256, h: 192, bone: 'hand', z: 42, pivots: { wrist: [0.5, 0.05] }, note: 'Pointing hand, index finger DOWN.' },
+  { name: 'hand_hold', x: 256, y: 1344, w: 256, h: 192, bone: 'hand', z: 42, pivots: { wrist: [0.5, 0.05], grip: [0.5, 0.7] }, note: 'Hand curled as if holding a bouquet stem, empty grip.' },
+];
+
+/** Faces sheet: landscape 1536×1024, 4 columns × 3 rows, cells 384×341. */
+export const FACE_CELLS: (Emotion | 'blink')[] = ['neutral', 'joy', 'love', 'sadness', 'anger', 'fear', 'jealousy', 'surprise', 'guilt', 'regret', 'hatred', 'blink'];
+export const FACE_GRID = { cols: 4, rows: 3, cellW: 384, cellH: 341 };
+export const FACE_PIVOTS = { neck: [0.5, 1] as [number, number], note: 'The neck stub is the LOWEST opaque point; no hair may fall below it.' };
+
+export const EMOTION_ACTING: Record<Emotion | 'blink', string> = {
+  neutral: 'calm: relaxed brows, open eyes looking to the right, soft closed mouth',
+  joy: 'joy: eyes smiling into crescents, brows lifted, open happy smile showing upper teeth, cheeks raised and flushed, head slightly tilted up',
+  love: 'love: soft half-lidded eyes looking to the right, gentle closed smile, rosy cheeks, head tilted slightly forward',
+  sadness: 'sadness: inner brows raised, eyes lowered and glistening with a tear, corners of the mouth down, head lowered',
+  anger: 'anger: brows pulled down and together, narrowed eyes, clenched teeth visible, flared nostrils, chin forward',
+  fear: 'fear: eyes wide with small pupils, brows raised high, mouth open in a gasp, head pulled back',
+  jealousy: 'jealousy: eyes sliding sideways to the right in a suspicious glare, one brow lowered, lips pressed tight',
+  surprise: 'surprise: very wide eyes, brows arched high, round open mouth',
+  guilt: 'guilt: eyes looking down and away to the left, brows tilted up in the middle, small uneasy frown, slight blush',
+  regret: 'regret: eyes nearly closed, inner brows up, trembling down-turned mouth, a tear on the cheek',
+  hatred: 'hatred: deep furrowed brows, narrow eyes staring right, upper lip raised in a sneer',
+  blink: 'calm face exactly like "neutral" but with the eyes CLOSED (for blinking)',
+};
+
+/** Pose catalogue — rig data, no images. `needsPart` lists special parts the pose uses. */
+export const POSE_CATALOGUE: Record<Pose, { description: string; needsPart?: string[] }> = {
+  stand: { description: 'standing, arms relaxed' },
+  lean_in: { description: 'leans towards the beloved, hand on heart' },
+  shy: { description: 'head down, hands clasped low' },
+  kneel_propose: { description: 'one knee on the ground, offering the ring forward', needsPart: ['hand_hold', 'skirt_kneel (gowns)'] },
+  receive_proposal: { description: 'hands raised to the mouth in delight' },
+  wed: { description: 'holds the partner’s hand, other hand holds the bouquet', needsPart: ['hand_hold'] },
+  embrace: { description: 'leans in, arms around the partner' },
+  kiss: { description: 'leans close, head tilted' },
+  dance: { description: 'stepping, one arm on the partner, one raised', needsPart: ['skirt_flare (gowns)'] },
+  argue: { description: 'leans forward pointing', needsPart: ['hand_point', 'hand_fist'] },
+  glare: { description: 'arms crossed, head turned to the rival' },
+  cry: { description: 'slumped, hand to the face' },
+  laugh: { description: 'leans back, hand on belly' },
+  celebrate: { description: 'both arms up', needsPart: ['hand_fist'] },
+  flee: { description: 'running away', needsPart: ['hand_fist', 'skirt_flare (gowns)'] },
+  cower: { description: 'crouched, hands raised defensively' },
+  surprised: { description: 'leans back, open hands raised' },
+  reject: { description: 'turns away, palm out behind' },
+  reconcile: { description: 'offers a handshake' },
+  give: { description: 'offers an item forward', needsPart: ['hand_hold'] },
+  cast: { description: 'both hands forward, magic glow (code effect)' },
+  crowned: { description: 'chin up, arms open' },
+  protect: { description: 'arm out shielding someone' },
+  sign: { description: 'leans over writing', needsPart: ['hand_point'] },
+};
+
+/** Poses / emotions that can actually occur in S05 (exhaustive search over all 1- and 2-panel stories, scripts/s05-coverage.ts). */
+export const S05_COVERAGE = {
+  poses: ['stand', 'lean_in', 'embrace', 'kneel_propose', 'receive_proposal', 'wed', 'dance', 'argue', 'glare', 'cry', 'laugh', 'surprised', 'reject', 'reconcile'] as Pose[],
+  emotions: ['neutral', 'joy', 'love', 'sadness', 'surprise', 'jealousy', 'regret'] as Emotion[],
+};
+
+// ---------------------------------------------------------------------------
+// Rig anchors (shared skeleton). Units: px in the 1024×1536 "assembled character" space,
+// feet at the bottom centre; the importer scales delivered parts into this space.
+// ---------------------------------------------------------------------------
+export const RIG_SPACE = { width: 1024, height: 1536, ground: [512, 1500] as [number, number], headHeight: 270 };
+export const RIG_BONES = [
+  { bone: 'root', parent: null, at: [512, 1500], note: 'ground contact, centre between the feet' },
+  { bone: 'hip', parent: 'root', at: [512, 930], note: 'pelvis; kneeling lowers it by ~230 px' },
+  { bone: 'torso', parent: 'hip', at: [512, 930], note: 'rotates for leaning (−20°…+20°)' },
+  { bone: 'neck', parent: 'torso', at: [512, 520], note: 'head pivot; tilt −15°…+20°' },
+  { bone: 'shoulder.near', parent: 'torso', at: [640, 560], note: 'viewer-side shoulder' },
+  { bone: 'shoulder.far', parent: 'torso', at: [400, 560], note: 'far shoulder (drawn behind, darkened 15 %)' },
+  { bone: 'elbow', parent: 'shoulder', at: [0, 210], note: 'relative to the shoulder (upper arm length)' },
+  { bone: 'wrist', parent: 'elbow', at: [0, 190], note: 'relative to the elbow (forearm length)' },
+  { bone: 'hip.near', parent: 'hip', at: [545, 935], note: 'near leg' },
+  { bone: 'hip.far', parent: 'hip', at: [480, 935], note: 'far leg (behind, darkened)' },
+  { bone: 'knee', parent: 'hip.leg', at: [0, 280], note: 'thigh length' },
+  { bone: 'heel', parent: 'knee', at: [0, 270], note: 'shin length' },
+];
+
+// ---------------------------------------------------------------------------
+// S05 content
+// ---------------------------------------------------------------------------
+export const STYLE_PROMPT =
+  'Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, ' +
+  'rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, ' +
+  'stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, ' +
+  'inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.';
+
+export interface CharacterSpec {
+  id: string;
+  name: string;
+  body: 'trousered' | 'gowned';
+  backHair: boolean;
+  design: string;
+  palette: string;
+  silhouette: string;
+  personality: string;
+}
+
+export const S05_CHARACTERS: CharacterSpec[] = [
+  {
+    id: 'adrian',
+    name: 'Adrian',
+    body: 'trousered',
+    backHair: false,
+    design:
+      'young romantic nobleman (early twenties), slim and tall, soft jaw, warm blue eyes, wavy chestnut-brown hair falling over the forehead, ' +
+      'royal-blue tailcoat with intricate gold embroidery along the front edges and cuffs, cream waistcoat with gold buttons, white silk cravat, ' +
+      'cream breeches, dark brown riding boots with a gold rim',
+    palette: 'royal blue #2F5AA6, gold #E2B64E, cream #F3EAD8, chestnut #6B4126',
+    silhouette: 'slim, tall, wavy hair volume, coat tails behind',
+    personality: 'open, warm, impulsive, romantic; gestures are open and generous',
+  },
+  {
+    id: 'rose',
+    name: 'Rose',
+    body: 'gowned',
+    backHair: true,
+    design:
+      'kind romantic young village woman (about twenty), petite with soft round features, green eyes, freckles, long wavy copper hair with a circlet of small pink and white flowers, ' +
+      'rose-pink gown with a sweetheart neckline, short puff sleeves, cream floral embroidery along the hem',
+    palette: 'rose pink #E07A92, cream #FFF1E6, copper #C0602A, leaf green #5F9E5A',
+    silhouette: 'small, soft curves, long copper hair mass, bell skirt',
+    personality: 'gentle, honest, joyful; gestures are soft and close to the body',
+  },
+  {
+    id: 'victor',
+    name: 'Victor',
+    body: 'trousered',
+    backHair: false,
+    design:
+      'ambitious aristocrat (about thirty), tall and narrow, sharp features, aquiline nose, high cheekbones, dark brown eyes, slicked-back black hair with a widow’s peak, ' +
+      'wine-red knee-length frock coat with a high standing collar, double row of gold buttons, black cravat with a ruby pin, black trousers, polished black boots, gold monocle on a chain',
+    palette: 'wine #6A1A2C, black #1D1715, gold #C9A227, ivory #EFE6DA',
+    silhouette: 'tallest, narrow, stiff upright posture, long coat skirt',
+    personality: 'haughty, jealous, controlled; chin up, arms close, sharp gestures',
+  },
+  {
+    id: 'eleanor',
+    name: 'Eleanor',
+    body: 'gowned',
+    backHair: false,
+    design:
+      'confident intelligent woman (mid twenties), upright posture, square jaw, fine nose, dark brown eyes, dark hair in an elegant high bun with two loose strands, ' +
+      'emerald high-necked gown with an ivory lace collar, long fitted sleeves with ivory cuffs, small gold buttons down the bodice, gold belt with a little red book hanging from a chain',
+    palette: 'emerald #1E6B52, ivory #EFE3C8, gold #C9A227, dark brown #2A1C16',
+    silhouette: 'upright, tall bun, A-line skirt',
+    personality: 'independent, wise, reserved; precise, economical gestures',
+  },
+];
+
+export interface SceneSpec {
+  id: string;
+  name: string;
+  brief: string;
+  front: string;
+  light: string;
+}
+
+export const S05_SCENES: SceneSpec[] = [
+  {
+    id: 'ball',
+    name: 'Royal Ball',
+    brief:
+      'grand royal ballroom: high vaulted ceiling with gilded ribs, two crystal chandeliers with lit candles, three tall stained-glass windows (blue, violet, amber) in the back wall, ' +
+      'cream marble columns with gold capitals receding in perspective, polished marble floor with soft reflections of the windows and candles',
+    front: 'heavy deep-red velvet curtains with gold tassels framing the left and right edges and a valance across the top',
+    light: 'warm golden candlelight from above, coloured light spilling from the windows onto the floor',
+  },
+  {
+    id: 'garden',
+    name: 'Castle Garden',
+    brief:
+      'romantic castle garden in late-afternoon sun: a stone path leading to a fountain, a rose-covered arch over the path, clipped hedges, flower beds, ' +
+      'tall trees and a distant castle silhouette on a hill, butterflies',
+    front: 'blooming rose bushes in the bottom-left and bottom-right corners and leafy branches hanging into the top corners',
+    light: 'warm sunlight from the upper right, long soft shadows, golden haze',
+  },
+  {
+    id: 'wedding',
+    name: 'Wedding Cathedral',
+    brief:
+      'monumental fairytale cathedral nave: a large rose window above the altar, tall stained-glass windows, stone pillars receding, wooden pews with flower bouquets, ' +
+      'a red carpet aisle leading to an altar with white candles and flowers, light shafts falling through the windows',
+    front: 'a floral garland of white and pink roses swagging across the top edge and two tall golden candle stands at the left and right edges',
+    light: 'soft heavenly light from the rose window, warm candle glow at the altar',
+  },
+  {
+    id: 'village',
+    name: 'Village',
+    brief:
+      'cosy medieval village square in daylight: half-timbered houses with steep red-brown roofs on both sides, a dirt path leading into the distance, a small tree, flower boxes, ' +
+      'rolling green hills and a far church spire, fluffy clouds',
+    front: 'a wooden fence post in the bottom-left corner and an overhanging leafy branch in the top-right corner',
+    light: 'fresh midday light, gentle shadows',
+  },
+];
+
+export const S05_ITEMS = [
+  { id: 'ring', name: 'Engagement Ring', brief: 'a real gold engagement ring with a brilliant-cut diamond held by four prongs, polished gold with warm reflections, three-quarter view' },
+  { id: 'bouquet', name: 'Bridal Bouquet', brief: 'a bridal bouquet of red, pink and ivory roses with green leaves and baby’s breath, wrapped in cream paper with a red satin ribbon, stems at the bottom' },
+];
+
+// ---------------------------------------------------------------------------
+// Deliverables
+// ---------------------------------------------------------------------------
+export interface Deliverable {
+  file: string; // delivered file name
+  dir: string; // target directory in the repo
+  width: number;
+  height: number;
+  transparent: boolean;
+  shipped: boolean; // false = reference only
+  kind: 'model_sheet' | 'body_parts' | 'faces' | 'hair_back' | 'scene_back' | 'scene_front' | 'item';
+  subject: string;
+  layout?: Rect[] | { grid: typeof FACE_GRID; cells: string[] };
+  prompt: string;
+}
+
+const refLine = (c: CharacterSpec) =>
+  `Use the attached model sheet "${c.id}_model_sheet.png" as the exact character reference (same face, hair, costume, colours). Character: ${c.name} — ${c.design}. Palette: ${c.palette}.`;
+
+export function s05Deliverables(): Deliverable[] {
+  const out: Deliverable[] = [];
+  for (const c of S05_CHARACTERS) {
+    const dir = `art-source/characters/${c.id}`;
+    out.push({
+      file: `${c.id}_model_sheet.png`,
+      dir,
+      width: 1536,
+      height: 1024,
+      transparent: false,
+      shipped: false,
+      kind: 'model_sheet',
+      subject: c.id,
+      prompt: `${STYLE_PROMPT}\n\nCHARACTER MODEL SHEET (turnaround) on a plain light parchment background: the same character shown full-body four times side by side, same scale, feet on one baseline: front view, three-quarter view facing RIGHT, side profile facing RIGHT, back view. Neutral standing pose, arms slightly away from the body, calm expression.\nCharacter: ${c.name} — ${c.design}.\nPalette: ${c.palette}. Silhouette key: ${c.silhouette}. Personality (show in posture): ${c.personality}.`,
+    });
+    const layout = c.body === 'trousered' ? BODY_TROUSERED : BODY_GOWNED;
+    out.push({
+      file: `${c.id}_body_parts.png`,
+      dir,
+      width: 1024,
+      height: 1536,
+      transparent: true,
+      shipped: true,
+      kind: 'body_parts',
+      subject: c.id,
+      layout,
+      prompt: `${STYLE_PROMPT}\n\nCUT-OUT ANIMATION PARTS SHEET for a 2D game rig, TRANSPARENT background (if transparency is impossible use a perfectly flat ${CHROMA_KEY} background).\n${refLine(c)}\nThree-quarter view facing RIGHT, the same scale for every part (a full assembled character would be about 1400 px tall). Every part is a separate, cleanly cut piece with soft painted edges, NO outlines of other parts, NO shadows cast on the background, nothing touching the edge of its box.\nPlace each part inside its box exactly as shown on the attached layout template "${c.body}_body_template.png":\n${layout
+        .map((r) => `- ${r.name} (box x${r.x} y${r.y} ${r.w}×${r.h}): ${r.note}`)
+        .join('\n')}\nJoint ends (shoulder, elbow, hip, knee) are rounded caps so that rotated pieces overlap seamlessly.`,
+    });
+    out.push({
+      file: `${c.id}_faces.png`,
+      dir,
+      width: 1536,
+      height: 1024,
+      transparent: true,
+      shipped: true,
+      kind: 'faces',
+      subject: c.id,
+      layout: { grid: FACE_GRID, cells: FACE_CELLS },
+      prompt: `${STYLE_PROMPT}\n\nFACIAL EXPRESSION SHEET, TRANSPARENT background (fallback: flat ${CHROMA_KEY}).\n${refLine(c)}\nTwelve heads of the SAME character in a 4×3 grid (cells 384×341 px, see "faces_template.png"), every head the same size, the same three-quarter angle facing RIGHT, the same lighting and the same hairstyle, each centred in its cell with the short neck stub at the bottom centre as the lowest point. Head + hair + ears + short neck only (no shoulders, no collar). ${c.backHair ? 'Only the front locks of hair; the long hair behind the shoulders is a separate layer.' : ''}\nRow 1: ${FACE_CELLS.slice(0, 4).map((e) => EMOTION_ACTING[e]).join(' | ')}\nRow 2: ${FACE_CELLS.slice(4, 8).map((e) => EMOTION_ACTING[e]).join(' | ')}\nRow 3: ${FACE_CELLS.slice(8, 12).map((e) => EMOTION_ACTING[e]).join(' | ')}\nThe emotions must read clearly through the eyes, brows, mouth and head angle.`,
+    });
+    if (c.backHair)
+      out.push({
+        file: `${c.id}_hair_back.png`,
+        dir,
+        width: 1024,
+        height: 1024,
+        transparent: true,
+        shipped: true,
+        kind: 'hair_back',
+        subject: c.id,
+        prompt: `${STYLE_PROMPT}\n\nSINGLE CUT-OUT LAYER, TRANSPARENT background (fallback: flat ${CHROMA_KEY}).\n${refLine(c)}\nOnly the back mass of the long hair as it falls BEHIND the head and shoulders down to the waist, seen from the three-quarter view facing RIGHT; the top of the layer is the crown of the head (top centre), no face, no body. Centred, nothing touching the edges.`,
+      });
+  }
+  for (const s of S05_SCENES) {
+    const dir = `art-source/scenes/${s.id}`;
+    out.push({
+      file: `${s.id}_back.png`,
+      dir,
+      width: 1024,
+      height: 1536,
+      transparent: false,
+      shipped: true,
+      kind: 'scene_back',
+      subject: s.id,
+      prompt: `${STYLE_PROMPT}\n\nGAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.\n${s.name}: ${s.brief}.\nLighting: ${s.light}.\nComposition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (${s.front}) — they are a separate layer.`,
+    });
+    out.push({
+      file: `${s.id}_front.png`,
+      dir,
+      width: 1024,
+      height: 1536,
+      transparent: true,
+      shipped: true,
+      kind: 'scene_front',
+      subject: s.id,
+      prompt: `${STYLE_PROMPT}\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat ${CHROMA_KEY}). Same scene, palette and lighting as "${s.id}_back.png" (attached).\nOnly: ${s.front}. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).`,
+    });
+  }
+  for (const it of S05_ITEMS)
+    out.push({
+      file: `${it.id}.png`,
+      dir: 'art-source/items',
+      width: 1024,
+      height: 1024,
+      transparent: true,
+      shipped: true,
+      kind: 'item',
+      subject: it.id,
+      prompt: `${STYLE_PROMPT}\n\nSINGLE GAME OBJECT, TRANSPARENT background (fallback: flat ${CHROMA_KEY}). ${it.name}: ${it.brief}. Centred, filling about 70 % of the canvas, consistent upper-left key light, rich material detail, no cast shadow on the background. It must stay readable when shown as small as 24 px.`,
+    });
+  return out;
+}
+
+/** Production estimate: modular pipeline vs. one image per pose/emotion (old manifest). */
+export function productionEstimate(characters = 30, scenes = 40, items = 7, longHair = 10, special = 4) {
+  const perPoseCharacter = 24 + 11 + 1; // old: 24 pose paintings + 11 faces + card
+  const oldTotal = characters * perPoseCharacter + scenes * (3 + 7) + items;
+  const modularShipped = characters * 2 + longHair + special * 2 + scenes * 2 + items; // parts + faces (+hair) (+ extra sheets for non-humanoids)
+  const modularGenerations = modularShipped + characters; // + model sheets (reference)
+  return { oldTotal, modularShipped, modularGenerations, poses: POSES.length };
+}
