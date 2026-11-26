@@ -347,6 +347,9 @@ export interface InitialSetup {
   curses?: { who: string; curse: string }[];
   identities?: { who: string; shown: string }[];
   knows?: { who: string; fact: string }[];
+  /** Pre-story events (panel -1), known by the listed characters. */
+  events?: { type: string; actor: string; target?: string; other?: string; data?: Record<string, string | number | boolean>; knownBy: string[] }[];
+  notes?: Record<string, string[]>;
   relations?: { a: string; b: string; aff?: number; trust?: number; jeal?: number; love?: boolean; mutual?: boolean }[];
   flags?: { who: string; flag: string }[];
   emotions?: { who: string; emotion: Emotion }[];

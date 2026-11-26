@@ -154,4 +154,9 @@ export const EVENT_SFX: Record<string, Sfx> = {
   lie_exposed: 'magic',
   identity_revealed: 'magic',
   read_letter: 'page',
+  cursed: 'danger',
+  curse_broken: 'magic',
+  curse_reflected: 'thunder',
+  mirror_revealed: 'magic',
+  drank_potion: 'magic',
 };

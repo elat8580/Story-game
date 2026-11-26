@@ -82,6 +82,12 @@ export function createInitialWorld(level: LevelDef, db: ContentDB): WorldState {
   for (const c of init.curses ?? []) addUnique(world.chars[c.who].curses, c.curse);
   for (const i of init.identities ?? []) world.chars[i.who].identity.shown = i.shown;
   for (const k of init.knows ?? []) addUnique(world.chars[k.who].knows, k.fact);
+  (init.events ?? []).forEach((e, i) => {
+    const id = `-1.${i}`;
+    world.events.push({ id, type: e.type, panel: -1, actor: e.actor, witnesses: e.knownBy, ...(e.target && { target: e.target }), ...(e.other && { other: e.other }), ...(e.data && { data: e.data }) });
+    for (const w of e.knownBy) addUnique(world.chars[w].knows, id);
+  });
+  if (init.notes) world.notes = structuredClone(init.notes);
 
   for (const r of init.relations ?? []) {
     const pairs: [string, string][] = r.mutual ? [[r.a, r.b], [r.b, r.a]] : [[r.a, r.b]];

@@ -9,12 +9,14 @@ import { baseViolations, romanceReactions, runReactions, updateFriendships, type
 import { romance, tavernGossip } from './romance';
 import { royal } from './royal';
 import { secrets } from './secrets';
+import { magic } from './magic';
 
 export const MODULES: RuleModule[] = [
   romance,
   { reactions: romanceReactions, violations: baseViolations, afterScene: [tavernGossip] },
   royal,
   secrets,
+  magic,
 ];
 
 const merge = <T,>(pick: (m: RuleModule) => Record<string, T> | undefined) =>

@@ -177,3 +177,84 @@ function Library({ p }: P) {
 }
 
 Object.assign(MORE_ART, { library: Library });
+
+function WitchHut({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <path d="M0 0 H160 V30 Q120 18 80 26 T0 22 Z" fill="#1d2818" />
+      <rect x={0} y={74} width={160} height={26} fill={p.ground} />
+      <path d="M20 74 V40 L50 20 L80 40 V74 Z" fill="#5b4a3a" stroke={INK} strokeWidth={0.8} />
+      <path d="M14 42 L50 14 L86 42" fill="none" stroke="#2c2016" strokeWidth={5} />
+      <rect x={34} y={50} width={10} height={10} fill={p.accent} opacity={0.8} stroke={INK} strokeWidth={0.5} />
+      <path d="M100 74 q20 -16 40 0 Z" fill="#2b2b2b" stroke={INK} strokeWidth={0.8} />
+      <ellipse cx={120} cy={66} rx={20} ry={4} fill={p.accent} opacity={0.85} />
+      {[112, 120, 128].map((x, i) => (
+        <circle key={x} cx={x} cy={56 - i * 4} r={2 + i} fill={p.accent} opacity={0.5} />
+      ))}
+      <path d="M106 80 l4 -6 l4 6 M126 80 l4 -6 l4 6" stroke="#e0603a" strokeWidth={2} fill="none" />
+    </>
+  );
+}
+
+function Laboratory({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <rect x={0} y={20} width={160} height={4} fill="#5b3a1e" />
+      {[16, 36, 56, 110, 132].map((x, i) => (
+        <g key={x} stroke={INK} strokeWidth={0.6}>
+          <path d={`M${x - 3} 6 h6 v6 l4 8 h-14 l4 -8 Z`} fill={['#5fd0c8', '#e0405a', '#f2c94c', '#7fc16b', '#8a5cf0'][i]} />
+        </g>
+      ))}
+      <rect x={0} y={70} width={160} height={30} fill={p.ground} />
+      <rect x={30} y={56} width={100} height={6} fill="#6b4226" stroke={INK} strokeWidth={0.6} />
+      <path d="M60 56 v-14 h6 v14 M58 42 h10" fill="none" stroke={INK} strokeWidth={1} />
+      <path d="M90 56 q-10 0 -10 -10 q0 -8 10 -10 q10 2 10 10 q0 10 -10 10 Z" fill={p.accent} opacity={0.7} stroke={INK} strokeWidth={0.8} />
+      <path d="M86 30 q4 -6 8 0" fill="none" stroke={p.accent} strokeWidth={1.2} />
+      <rect x={104} y={44} width={18} height={12} fill="#e9dcc0" stroke={INK} strokeWidth={0.5} />
+    </>
+  );
+}
+
+function MagicMirror({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <path d="M0 0 Q20 40 0 80 Z M160 0 Q140 40 160 80 Z" fill="#5a2a6a" />
+      <rect x={0} y={80} width={160} height={20} fill={p.ground} />
+      <ellipse cx={80} cy={46} rx={26} ry={36} fill="#c9a227" stroke={INK} strokeWidth={1} />
+      <ellipse cx={80} cy={46} rx={20} ry={30} fill={p.accent} stroke={INK} strokeWidth={0.8} />
+      <path d="M68 30 q8 -10 18 -4" stroke="#fff" strokeWidth={2} fill="none" opacity={0.8} />
+      <path d="M72 70 q8 4 16 0" stroke="#fff" strokeWidth={1} fill="none" opacity={0.6} />
+      <path d="M76 8 l4 -6 l4 6 Z" fill="#c9a227" stroke={INK} strokeWidth={0.6} />
+      {[[40, 20], [120, 26], [30, 60], [130, 60]].map(([x, y], i) => (
+        <path key={i} d={`M${x} ${y} l1.4 3 l3 1.4 l-3 1.4 l-1.4 3 l-1.4 -3 l-3 -1.4 l3 -1.4 Z`} fill="#fff3b0" />
+      ))}
+    </>
+  );
+}
+
+function MagicCircle({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {Array.from({ length: 12 }, (_, i) => (
+        <circle key={i} cx={(i * 37) % 160} cy={(i * 19) % 40} r={0.8} fill="#fff" />
+      ))}
+      <rect x={0} y={60} width={160} height={40} fill={p.ground} />
+      <ellipse cx={80} cy={80} rx={56} ry={14} fill="none" stroke={p.accent} strokeWidth={2} />
+      <ellipse cx={80} cy={80} rx={44} ry={10} fill="none" stroke={p.accent} strokeWidth={1} />
+      <path d="M80 70 L92 88 L66 76 H94 L68 88 Z" fill="none" stroke={p.accent} strokeWidth={1} />
+      {[[30, 78], [130, 78], [80, 66], [56, 90], [104, 90]].map(([x, y], i) => (
+        <g key={i}>
+          <rect x={x - 1.5} y={y - 8} width={3} height={8} fill="#f4efe3" />
+          <path d={`M${x} ${y - 12} q2 2 0 4 q-2 -2 0 -4 Z`} fill="#f2c94c" />
+        </g>
+      ))}
+      <ellipse cx={80} cy={80} rx={56} ry={14} fill={p.accent} opacity={0.12} />
+    </>
+  );
+}
+
+Object.assign(MORE_ART, { witch_hut: WitchHut, laboratory: Laboratory, magic_mirror: MagicMirror, magic_circle: MagicCircle });

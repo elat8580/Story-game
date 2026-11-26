@@ -101,6 +101,14 @@ export const EVENT_VISUALS: Record<string, Rule> = {
   truth_revealed: { actor: 'shine', target: 'sweat', other: 'exclaim', mood: 'gossip' },
   wrote_letter: { actor: 'speech' },
   read_letter: { actor: 'exclaim' },
+  // chapter 5
+  cursed: { actor: 'swirl', target: 'storm', mood: 'danger' },
+  spell_misfired: { actor: 'sweat', target: 'exclaim' },
+  curse_broken: { actor: 'shine', target: 'sparkle', mood: 'peace' },
+  curse_reflected: { actor: 'shine', target: 'swirl', mood: 'storm' },
+  mirror_revealed: { actor: 'blush', target: 'hearts', mood: 'romance' },
+  ritual_failed: { actor: 'storm' },
+  drank_potion: { actor: 'swirl' },
 };
 
 /** Mood priority: the most dramatic event of the panel decides. */

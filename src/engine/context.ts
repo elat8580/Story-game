@@ -43,11 +43,16 @@ export class PanelContext {
     return this.items.includes(item);
   }
 
-  /** All ordered pairs of distinct present characters, deterministic order. */
+  /** Present characters who can take part (not under a sleeping or stone curse). */
+  awake(): string[] {
+    return this.actors.filter((a) => !this.world.chars[a].curses.some((c) => c === 'eternal_sleep' || c === 'stone'));
+  }
+
+  /** All ordered pairs of distinct present, awake characters, deterministic order. */
   pairs(): [string, string][] {
+    const act = this.awake();
     const out: [string, string][] = [];
-    for (let i = 0; i < this.actors.length; i++)
-      for (let j = i + 1; j < this.actors.length; j++) out.push([this.actors[i], this.actors[j]]);
+    for (let i = 0; i < act.length; i++) for (let j = i + 1; j < act.length; j++) out.push([act[i], act[j]]);
     return out;
   }
 

@@ -29,6 +29,11 @@ export const SCENES: SceneDef[] = [
   { id: 'secret_chamber', rule: 'secret_chamber', tags: ['private'], palette: { sky: '#2a1d14', ground: '#3d2a1c', accent: '#d98a3a' } },
   // Chapter 4
   { id: 'library', rule: 'library', tags: ['calm'], palette: { sky: '#6b4a2e', ground: '#4a3220', accent: '#e9c46a' } },
+  // Chapter 5
+  { id: 'witch_hut', rule: 'witch_hut', tags: ['magic'], palette: { sky: '#2c3a26', ground: '#3b2f22', accent: '#7fd36b' } },
+  { id: 'laboratory', rule: 'laboratory', tags: ['magic', 'calm'], palette: { sky: '#2b3550', ground: '#3d3a40', accent: '#5fd0c8' } },
+  { id: 'magic_mirror', rule: 'magic_mirror', tags: ['magic'], palette: { sky: '#3a2650', ground: '#2a1d3a', accent: '#c9e6ff' } },
+  { id: 'magic_circle', rule: 'magic_circle', tags: ['magic'], palette: { sky: '#1c1838', ground: '#2b2440', accent: '#e0be55' } },
 ];
 
 export const ITEMS: ItemDef[] = [
@@ -37,6 +42,7 @@ export const ITEMS: ItemDef[] = [
   { id: 'bouquet', rule: 'bouquet' },
   { id: 'letter', rule: 'letter' },
   { id: 'mask', rule: 'mask' },
+  { id: 'love_potion', rule: 'love_potion' },
 ];
 
 const byId = <T extends { id: string }>(xs: T[]) => Object.fromEntries(xs.map((x) => [x.id, x])) as Record<string, T>;

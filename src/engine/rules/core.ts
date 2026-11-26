@@ -199,7 +199,8 @@ export function declarations(ctx: PanelContext) {
         ctx.emit('held_back', a, { target: b, other: watcher });
         continue;
       }
-      const shy = [a, b].find((x) => ctx.has(x, 'shy'));
+      // A shy heart whose love was already revealed (e.g. by the mirror) no longer needs courage.
+      const shy = [a, b].find((x) => ctx.has(x, 'shy') && !ctx.world.notes[`revealed:${x}>${x === a ? b : a}`]);
       if (shy && !assisted) {
         ctx.feel(shy, 'sadness');
         ctx.emit('too_shy', shy, { target: shy === a ? b : a });

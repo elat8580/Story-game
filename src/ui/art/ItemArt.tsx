@@ -51,6 +51,14 @@ const ART: Record<string, JSX.Element> = {
       <path d="M50 42 q-2 -12 6 -18" fill="none" stroke="#e0405a" strokeWidth={3} />
     </g>
   ),
+  love_potion: (
+    <g stroke={INK} strokeWidth={1.4}>
+      <path d="M42 20 h16 v14 q18 8 18 28 q0 22 -26 22 q-26 0 -26 -22 q0 -20 18 -28 Z" fill="#f2a6c8" opacity={0.9} />
+      <path d="M30 58 q20 8 40 0 q2 22 -20 22 q-22 0 -20 -22 Z" fill="#d8465e" />
+      <rect x={40} y={14} width={20} height={7} rx={2} fill="#8a5a2b" />
+      <path d="M50 52 c-3 -5 -10 -2 -8 3 c1 3 8 7 8 7 c0 0 7 -4 8 -7 c2 -5 -5 -8 -8 -3 Z" fill="#fff" strokeWidth={0.8} />
+    </g>
+  ),
 };
 
 export const ItemArt = memo(function ItemArt({ id, size = 48 }: { id: string; size?: number }) {
