@@ -9,7 +9,7 @@ export function Complete({ levelId }: { levelId: string }) {
   const progress = useApp((s) => s.save.levels[levelId]);
   const level = LEVELS_BY_ID[levelId];
   const idx = LEVELS.findIndex((l) => l.id === levelId);
-  const next = LEVELS[idx + 1];
+  const next = level.custom ? undefined : LEVELS[idx + 1];
   const seals = progress?.seals;
   return (
     <div className="screen complete">
@@ -40,9 +40,15 @@ export function Complete({ levelId }: { levelId: string }) {
           <button className="btn secondary" onClick={() => go({ name: 'playback', levelId })}>
             {t('complete.replay')}
           </button>
-          <button className="btn secondary" onClick={() => go({ name: 'book' })}>
-            {t('complete.to_book')}
-          </button>
+          {level.custom ? (
+            <button className="btn secondary" onClick={() => go({ name: 'editor' })}>
+              {t('complete.to_editor')}
+            </button>
+          ) : (
+            <button className="btn secondary" onClick={() => go({ name: 'book' })}>
+              {t('complete.to_book')}
+            </button>
+          )}
         </div>
       </Frame>
     </div>

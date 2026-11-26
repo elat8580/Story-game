@@ -18,8 +18,10 @@ Every event is witnessed by everyone present; witnesses learn the fact. Absent c
 That is why the same betrayal changes behaviour only for those who saw it or heard it later.
 
 ## Love
-`canFallFor(a,b)`: not already in love, aff > −2, and by love style: *instant* always · *slow* trust ≥ 2 ·
-*status* b's rank ≥ noble · *never* no. Someone in a relationship only falls for someone else if *ambitious* and the newcomer outranks the partner.
+`canFallFor(a,b)`: not already in love with b, aff > −2, and by love style: *instant* always · *slow* trust ≥ 2 ·
+*status* b's rank ≥ noble · *never* no. **One heart at a time:** a character who already has a partner *or already loves someone*
+does not fall for anyone else — unless *ambitious* and the newcomer outranks the current partner/beloved.
+Pairs are evaluated in slot order, so with an instant heart, whoever stands next to them first is noticed first.
 Falling: love = true, aff +3, emotion love. Mutual love is **declared** in romantic scenes (or anywhere with a letter/bouquet);
 a *shy* character needs a confession scene (Balcony) or a token, otherwise `too_shy`. One-sided declarations get `rejected`.
 A new couple breaks any existing relationship (`left_for_another`).

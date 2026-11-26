@@ -331,6 +331,76 @@ function Accessory({ s, w, behind }: { s: PortraitSpec; w: number; behind: boole
   }
 }
 
+/** Arm poses per emotion — body language reads even at thumbnail size. */
+type Pose = 'down' | 'up' | 'heart' | 'shield' | 'hips' | 'droop' | 'wide' | 'crossed';
+const POSE: Record<Emotion, Pose> = {
+  neutral: 'down',
+  joy: 'up',
+  love: 'heart',
+  fear: 'shield',
+  anger: 'hips',
+  hatred: 'hips',
+  sadness: 'droop',
+  regret: 'droop',
+  guilt: 'droop',
+  surprise: 'wide',
+  jealousy: 'crossed',
+};
+
+function Arms({ s, w, emotion }: { s: PortraitSpec; w: number; emotion: Emotion }) {
+  const L = 50 - w + 2;
+  const R = 50 + w - 2;
+  const y = 66;
+  // [left path, right path, left hand, right hand]
+  const P: Record<Pose, [string, string, [number, number], [number, number]]> = {
+    down: [`M${L} ${y} Q${L - 5} ${y + 18} ${L - 3} ${y + 34}`, `M${R} ${y} Q${R + 5} ${y + 18} ${R + 3} ${y + 34}`, [L - 3, y + 36], [R + 3, y + 36]],
+    up: [`M${L} ${y} Q${L - 10} ${y - 8} ${L - 12} ${y - 24}`, `M${R} ${y} Q${R + 10} ${y - 8} ${R + 12} ${y - 24}`, [L - 12, y - 26], [R + 12, y - 26]],
+    heart: [`M${L} ${y} Q${L - 5} ${y + 18} ${L - 3} ${y + 34}`, `M${R} ${y} Q${R + 4} ${y + 16} 54 ${y + 12}`, [L - 3, y + 36], [53, y + 12]],
+    shield: [`M${L} ${y} Q${L - 8} ${y + 10} ${L + 4} ${y - 6}`, `M${R} ${y} Q${R + 8} ${y + 10} ${R - 4} ${y - 6}`, [L + 5, y - 8], [R - 5, y - 8]],
+    hips: [`M${L} ${y} L${L - 11} ${y + 14} L${L - 1} ${y + 26}`, `M${R} ${y} L${R + 11} ${y + 14} L${R + 1} ${y + 26}`, [L, y + 27], [R, y + 27]],
+    droop: [`M${L} ${y} Q${L - 1} ${y + 20} ${L + 6} ${y + 36}`, `M${R} ${y} Q${R + 1} ${y + 20} ${R - 6} ${y + 36}`, [L + 7, y + 38], [R - 7, y + 38]],
+    wide: [`M${L} ${y} Q${L - 14} ${y + 2} ${L - 20} ${y - 4}`, `M${R} ${y} Q${R + 14} ${y + 2} ${R + 20} ${y - 4}`, [L - 21, y - 5], [R + 21, y - 5]],
+    crossed: [`M${L} ${y} Q${L + 2} ${y + 16} ${R - 6} ${y + 14}`, `M${R} ${y} Q${R - 2} ${y + 20} ${L + 6} ${y + 18}`, [R - 5, y + 14], [L + 5, y + 18]],
+  };
+  const [a, b, ha, hb] = P[POSE[emotion]];
+  const hand = s.head === 'wolf' || s.head === 'beast' || s.head === 'dragon' ? s.skin : s.skin;
+  return (
+    <g className={`arms pose-${POSE[emotion]}`} strokeLinecap="round" fill="none">
+      {[a, b].map((d, i) => (
+        <g key={i}>
+          <path d={d} stroke={INK} strokeWidth={8.6} />
+          <path d={d} stroke={s.outfit.color} strokeWidth={6} />
+        </g>
+      ))}
+      <circle cx={ha[0]} cy={ha[1]} r={3.6} fill={hand} stroke={INK} strokeWidth={1.2} />
+      <circle cx={hb[0]} cy={hb[1]} r={3.6} fill={hand} stroke={INK} strokeWidth={1.2} />
+    </g>
+  );
+}
+
+/** Personality idle animation chosen from traits (priority order). */
+export function idleStyle(def: CharacterDef): string {
+  const t = def.traits;
+  if (def.portrait.translucent || def.species === 'ghost') return 'float';
+  if (t.includes('cowardly')) return 'tremble';
+  if (t.includes('shy')) return 'sway';
+  if (t.includes('magical') || def.species === 'angel') return 'shimmer';
+  if (t.includes('beastly')) return 'heave';
+  if (t.includes('proud') || t.includes('ambitious')) return 'proud';
+  if (t.includes('naive') || t.includes('curious')) return 'bounce';
+  return 'breathe';
+}
+
+function Sparkles() {
+  return (
+    <g className="sparkles" fill="#fff3b0" stroke="#c9a227" strokeWidth={0.4}>
+      <path d="M18 40 l1.2 3 l3 1.2 l-3 1.2 l-1.2 3 l-1.2 -3 l-3 -1.2 l3 -1.2 Z" />
+      <path d="M84 70 l1 2.4 l2.4 1 l-2.4 1 l-1 2.4 l-1 -2.4 l-2.4 -1 l2.4 -1 Z" />
+      <path d="M22 96 l0.8 2 l2 0.8 l-2 0.8 l-0.8 2 l-0.8 -2 l-2 -0.8 l2 -0.8 Z" />
+    </g>
+  );
+}
+
 interface Props {
   def: CharacterDef;
   emotion?: Emotion;
@@ -348,7 +418,7 @@ export const Portrait = memo(function Portrait({ def, emotion = 'neutral', size 
       viewBox="0 0 100 140"
       width={size}
       height={size * 1.4}
-      className={`portrait emo-${emotion}`}
+      className={`portrait emo-${emotion} idle-${idleStyle(def)}`}
       role="img"
       aria-label={title}
       style={{ opacity: s.translucent ? 0.82 : 1, overflow: 'visible' }}
@@ -356,7 +426,9 @@ export const Portrait = memo(function Portrait({ def, emotion = 'neutral', size 
       <ellipse cx={50} cy={137} rx={w + 10} ry={3} fill="#000" opacity={0.18} />
       <Accessory s={s} w={w} behind />
       <Hair s={s} r={r} back />
+      <g className="body-idle">
       <Body s={s} w={w} h={h} />
+      <Arms s={s} w={w} emotion={emotion} />
       {/* neck */}
       <rect x={46} y={56} width={8} height={7} fill={s.skin} stroke={INK} strokeWidth={1.2} />
       <SpecialHead s={s} r={r} />
@@ -378,6 +450,8 @@ export const Portrait = memo(function Portrait({ def, emotion = 'neutral', size 
       {s.accessory === 'fangs' && <path d="M47 56 l1 3 l1 -3 M51 56 l1 3 l1 -3" fill="#fff" stroke={INK} strokeWidth={0.6} />}
       <Headwear s={s} r={r} />
       <Accessory s={s} w={w} behind={false} />
+      </g>
+      {idleStyle(def) === 'shimmer' && <Sparkles />}
       <EmotionMark emotion={emotion} />
     </svg>
   );

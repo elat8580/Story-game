@@ -1,10 +1,26 @@
 import type { LevelDef } from '../../engine/types';
+import { registerTexts } from '../../i18n';
 import { CHAPTER_1 } from './chapter1';
 
-/** All playable levels. New chapters are appended here as data only. */
+/** Campaign levels. New chapters are appended here as data only. */
 export const LEVELS: LevelDef[] = [...CHAPTER_1];
 
+/** All playable levels by id, including editor-made levels registered at runtime. */
 export const LEVELS_BY_ID: Record<string, LevelDef> = Object.fromEntries(LEVELS.map((l) => [l.id, l]));
+
+/** Register (or replace) an editor level so the game screen can play-test it. */
+export function registerCustomLevel(level: LevelDef) {
+  if (LEVELS.some((l) => l.id === level.id)) throw new Error(`"${level.id}" is a campaign level id`);
+  LEVELS_BY_ID[level.id] = { ...level, custom: true };
+  for (const [lang, tx] of Object.entries(level.texts ?? {})) {
+    registerTexts(lang, {
+      [`level.${level.id}.title`]: tx.title,
+      [`level.${level.id}.goal`]: tx.goal,
+      [`level.${level.id}.hint1`]: tx.hint1,
+      [`level.${level.id}.hint2`]: tx.hint2,
+    });
+  }
+}
 
 /** Panel-count ranges per chapter from the design brief (validator enforces them). */
 export const PANEL_RANGE: Record<number, [number, number]> = {

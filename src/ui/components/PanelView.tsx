@@ -6,6 +6,9 @@ import { Portrait } from '../art/Portrait';
 import { ItemArt } from '../art/ItemArt';
 import { SceneArt } from '../art/SceneArt';
 import { useDragSource } from '../hooks/useDrag';
+import { BondBadge, EffectLayer, MoodOverlay } from '../art/Effects';
+import { bondBadge, panelVisuals, type Effect } from '../../story/visualState';
+import { Fragment } from 'react';
 import { useName, useT } from '../hooks/useT';
 
 interface PieceProps {
@@ -13,30 +16,33 @@ interface PieceProps {
   id: string;
   state: WorldState | null;
   interactive: boolean;
+  effects: Effect[];
   onTap: (panel: number, id: string) => void;
 }
 
-function PlacedPiece({ panel, id, state, interactive, onTap }: PieceProps) {
+function PlacedPiece({ panel, id, state, interactive, effects, onTap }: PieceProps) {
   const name = useName();
   const t = useT();
   const drag = useDragSource({ kind: 'piece', id, from: panel }, () => onTap(panel, id));
   const isChar = !!DB.characters[id];
   const emotion = isChar ? state?.chars[id]?.emotion ?? 'neutral' : undefined;
-  const content = isChar ? (
-    <Portrait def={DB.characters[id]} emotion={emotion} size={46} title={name(id)} />
-  ) : (
-    <ItemArt id={id} size={34} />
+  const content = (
+    <>
+      {isChar ? <Portrait def={DB.characters[id]} emotion={emotion} size={46} title={name(id)} /> : <ItemArt id={id} size={34} />}
+      <EffectLayer effects={effects} />
+    </>
   );
+  const fled = effects.includes('run') ? 'fled' : '';
   if (!interactive)
     return (
-      <div className={`piece ${isChar ? 'char' : 'item'}`}>
+      <div className={`piece ${isChar ? 'char' : 'item'} ${fled}`}>
         {content}
         <span className="piece-name">{name(id)}</span>
       </div>
     );
   return (
     <div
-      className={`piece ${isChar ? 'char' : 'item'} draggable`}
+      className={`piece ${isChar ? 'char' : 'item'} draggable ${fled}`}
       role="button"
       tabIndex={0}
       aria-label={t('a11y.remove', { name: name(id) })}
@@ -85,6 +91,7 @@ export const PanelView = memo(function PanelView({
     return { id: e.id, text: t(c.key, p) };
   });
   const more = events.length - captions.length;
+  const visuals = panelVisuals(events);
 
   return (
     <div
@@ -101,13 +108,30 @@ export const PanelView = memo(function PanelView({
         }
       }}
     >
-      <div className="panel-art">{scene && <SceneArt scene={scene} className="scene-svg" />}</div>
+      <div className="panel-art">
+        {scene && <SceneArt scene={scene} className="scene-svg" />}
+        {scene && <MoodOverlay mood={visuals.mood} />}
+      </div>
       <div className="panel-num">{index + 1}</div>
       {scene && <div className="panel-scene-name">{t(`scene.${scene.id}.name`)}</div>}
       <div className="panel-stage">
-        {pieces.map((id) => (
-          <PlacedPiece key={id} panel={index} id={id} state={state} interactive={interactive} onTap={onTapPiece ?? (() => undefined)} />
-        ))}
+        {pieces.map((id, k) => {
+          const prev = pieces[k - 1];
+          const badge = prev && DB.characters[prev] && DB.characters[id] ? bondBadge(state, prev, id) : null;
+          return (
+            <Fragment key={id}>
+              {badge && <BondBadge badge={badge} label={t(`bond.${badge}`)} />}
+              <PlacedPiece
+                panel={index}
+                id={id}
+                state={state}
+                interactive={interactive}
+                effects={visuals.effects[id] ?? []}
+                onTap={onTapPiece ?? (() => undefined)}
+              />
+            </Fragment>
+          );
+        })}
       </div>
       {!scene && pieces.length === 0 && <div className="panel-placeholder">{t('game.panel_empty')}</div>}
       {skipped === 'no_scene' && pieces.length > 0 && <div className="panel-warning">{t('game.panel_needs_scene')}</div>}

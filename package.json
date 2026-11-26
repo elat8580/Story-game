@@ -1,7 +1,7 @@
 {
   "name": "twisted-tales",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "test": "vitest run",
     "validate": "vitest run tests/levels.test.ts",
     "typecheck": "tsc -b --noEmit",
-    "e2e": "node tests/e2e/smoke.cjs"
+    "e2e": "node tests/e2e/smoke.cjs && node tests/e2e/editor.cjs"
   },
   "dependencies": {
     "react": "^18.3.1",

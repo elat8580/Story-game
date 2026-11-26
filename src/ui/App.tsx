@@ -8,6 +8,9 @@ import { Characters, Scenes } from './screens/Library';
 import { MainMenu } from './screens/MainMenu';
 import { Playback } from './screens/Playback';
 import { Settings } from './screens/Settings';
+import { Editor } from './screens/Editor';
+import { ArtSheet } from './screens/ArtSheet';
+import { DEV } from './dev';
 
 export function App() {
   const ready = useApp((s) => s.ready);
@@ -37,6 +40,8 @@ export function App() {
       {screen.name === 'characters' && <Characters />}
       {screen.name === 'scenes' && <Scenes />}
       {screen.name === 'settings' && <Settings />}
+      {DEV && screen.name === 'editor' && <Editor />}
+      {DEV && screen.name === 'artsheet' && <ArtSheet />}
     </div>
   );
 }

@@ -40,11 +40,12 @@ export function canFallFor(ctx: PanelContext, a: string, b: string): boolean {
   const def = ctx.def(a);
   if (def.loveStyle === 'never') return false;
   if (r.aff <= -2) return false; // you do not fall for someone you resent
-  const partner = ctx.partner(a);
-  if (partner && partner !== b) {
-    // Only ambition makes a committed heart wander — towards higher rank.
+  // A heart that is already taken — by a partner or by an existing love — does not
+  // wander. Only ambition makes it stray, and only towards higher rank.
+  const taken = ctx.partner(a) ?? Object.keys(ctx.world.chars[a].rel).find((x) => x !== b && ctx.world.chars[a].rel[x].love) ?? null;
+  if (taken && taken !== b) {
     const ambitious = ctx.has(a, 'ambitious');
-    const higher = roleRank(ctx.world.chars[b].role) > roleRank(ctx.world.chars[partner].role);
+    const higher = roleRank(ctx.world.chars[b].role) > roleRank(ctx.world.chars[taken].role);
     if (!(ambitious && higher)) return false;
   }
   switch (def.loveStyle) {

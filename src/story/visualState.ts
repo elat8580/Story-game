@@ -1,0 +1,105 @@
+import type { StoryEvent, WorldState } from '../engine/types';
+import { pairKey } from '../engine/world';
+
+/**
+ * Pure mapping from simulation output to visual state (layer 5 input).
+ * Keeps the renderer free of story logic and makes visuals testable.
+ */
+export type Effect =
+  | 'hearts'
+  | 'crack'
+  | 'dust'
+  | 'sparkle'
+  | 'run'
+  | 'sweat'
+  | 'vow'
+  | 'snap'
+  | 'exclaim'
+  | 'storm'
+  | 'aura'
+  | 'swirl'
+  | 'speech'
+  | 'shine'
+  | 'blush';
+
+export type SceneMood = 'none' | 'romance' | 'celebration' | 'ruined' | 'storm' | 'danger' | 'gossip' | 'peace';
+
+export type Badge = 'couple' | 'engaged' | 'married' | 'friends' | 'enemies' | 'crush' | 'broken';
+
+type Rule = { actor?: Effect; target?: Effect; other?: Effect; mood?: SceneMood };
+
+export const EVENT_VISUALS: Record<string, Rule> = {
+  fell_in_love: { actor: 'hearts', mood: 'romance' },
+  too_shy: { actor: 'blush' },
+  rejected: { target: 'crack' },
+  became_couple: { actor: 'hearts', target: 'hearts', mood: 'romance' },
+  left_for_another: { actor: 'run', target: 'crack' },
+  engaged: { actor: 'sparkle', target: 'sparkle', mood: 'celebration' },
+  proposal_refused: { target: 'crack' },
+  broke_up: { actor: 'crack', target: 'crack', mood: 'storm' },
+  alone: { actor: 'sweat' },
+  brawl: { actor: 'dust', target: 'dust', mood: 'storm' },
+  toasted: { actor: 'sparkle', target: 'sparkle' },
+  gossip_spread: { actor: 'speech', mood: 'gossip' },
+  danger: { mood: 'danger' },
+  fled: { actor: 'run' },
+  abandoned: { target: 'exclaim' },
+  lost_in_forest: { actor: 'sweat' },
+  rescued: { actor: 'shine', target: 'sparkle' },
+  fought_together: { actor: 'shine', target: 'shine' },
+  faced_danger: { actor: 'shine' },
+  promised: { actor: 'vow', target: 'vow' },
+  wedding_not_ready: { actor: 'exclaim' },
+  wedding_objection: { actor: 'exclaim', target: 'crack', other: 'crack', mood: 'ruined' },
+  married: { actor: 'hearts', target: 'hearts', mood: 'celebration' },
+  argued: { actor: 'storm', target: 'storm', mood: 'storm' },
+  reconcile_sabotaged: { actor: 'swirl', target: 'storm', other: 'storm' },
+  reconciled: { actor: 'shine', target: 'shine', other: 'sparkle', mood: 'peace' },
+  reconcile_failed: { actor: 'storm', target: 'storm' },
+  promise_broken: { actor: 'snap', target: 'crack' },
+  jealous: { actor: 'aura' },
+  heartache: { actor: 'crack' },
+  became_friends: { actor: 'sparkle', target: 'sparkle', mood: 'peace' },
+  friendship_ended: { actor: 'crack', target: 'crack' },
+};
+
+/** Mood priority: the most dramatic event of the panel decides. */
+const MOOD_RANK: SceneMood[] = ['none', 'peace', 'gossip', 'romance', 'danger', 'storm', 'celebration', 'ruined'];
+
+export function panelVisuals(events: StoryEvent[]) {
+  const effects: Record<string, Effect[]> = {};
+  let mood: SceneMood = 'none';
+  const add = (who: string | undefined, e: Effect | undefined) => {
+    if (!who || !e) return;
+    const list = (effects[who] ??= []);
+    if (!list.includes(e)) list.push(e);
+  };
+  for (const ev of events) {
+    const r = EVENT_VISUALS[ev.type];
+    if (!r) continue;
+    add(ev.actor, r.actor);
+    add(ev.target, r.target);
+    add(ev.other, r.other);
+    if (r.mood && MOOD_RANK.indexOf(r.mood) > MOOD_RANK.indexOf(mood)) mood = r.mood;
+  }
+  // Fled characters run off-stage: drop their other effects.
+  return { effects, mood };
+}
+
+/** Relationship badge between two neighbouring characters in a panel. */
+export function bondBadge(w: WorldState | null, a: string, b: string): Badge | null {
+  if (!w || !w.chars[a] || !w.chars[b]) return null;
+  const r = w.romances[pairKey(a, b)];
+  if (r) {
+    if (r.status === 'married') return 'married';
+    if (r.status === 'engaged') return 'engaged';
+    if (r.status === 'together') return 'couple';
+    if (r.status === 'broken') return 'broken';
+  }
+  if (w.friendships[pairKey(a, b)]?.status === 'friends') return 'friends';
+  const ab = w.chars[a].rel[b];
+  const ba = w.chars[b].rel[a];
+  if ((ab?.aff ?? 0) <= -2 && (ba?.aff ?? 0) <= -2) return 'enemies';
+  if (ab?.love || ba?.love) return 'crush';
+  return null;
+}

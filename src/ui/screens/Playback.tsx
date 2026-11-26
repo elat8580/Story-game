@@ -6,7 +6,7 @@ import { useApp } from '../../store/appStore';
 import { visibleEvents } from '../../story/narrate';
 import { PanelView } from '../components/PanelView';
 import { useT } from '../hooks/useT';
-import { play } from '../../audio/sfx';
+import { EVENT_SFX, play } from '../../audio/sfx';
 
 /** Plays the finished story as an animated comic, panel by panel. */
 export function Playback({ levelId }: { levelId: string }) {
@@ -25,9 +25,15 @@ export function Playback({ levelId }: { levelId: string }) {
       return;
     }
     play('page');
-    const h = setTimeout(() => setStep((s) => s + 1), reduced ? 2600 : 3200);
-    return () => clearTimeout(h);
-  }, [step, used.length, go, levelId, reduced]);
+    // One sound per caption, timed with the caption reveal animation.
+    const evs = visibleEvents(sim.panelEvents[used[step].i]).slice(0, 6);
+    const timers = evs.map((e, k) => setTimeout(() => play(EVENT_SFX[e.type] ?? 'event'), 350 + k * 600));
+    const h = setTimeout(() => setStep((s) => s + 1), Math.max(reduced ? 2600 : 3200, 900 + evs.length * 600));
+    return () => {
+      clearTimeout(h);
+      timers.forEach(clearTimeout);
+    };
+  }, [step, used, sim, go, levelId, reduced]);
 
   if (!board) return null;
   const cur = used[Math.min(step, used.length - 1)];

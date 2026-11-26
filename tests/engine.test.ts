@@ -101,3 +101,25 @@ describe('memory and knowledge', () => {
     expect(s.romances['adrian|rose'].status).toBe('engaged');
   });
 });
+
+describe('one heart at a time', () => {
+  it('a romantic who just fell in love does not fall for a second person in the same scene', () => {
+    const l = LEVELS_BY_ID.S05;
+    const s = simulate(l, [P('ball', 'adrian', 'rose', 'victor')], DB).final;
+    expect(s.chars.rose.rel.adrian.love).toBe(true);
+    expect(s.chars.rose.rel.victor?.love ?? false).toBe(false);
+    expect(s.chars.adrian.rel.victor?.love ?? false).toBe(false);
+    expect(s.romances['adrian|rose'].status).toBe('together');
+    expect(s.chars.victor.emotion).toBe('jealousy');
+  });
+  it('slot order decides whom an instant heart notices first', () => {
+    const l = LEVELS_BY_ID.S05;
+    const s = simulate(l, [P('ball', 'rose', 'victor', 'adrian')], DB).final;
+    expect(s.romances['rose|victor']?.status).toBe('together');
+  });
+  it('ambition still lets a taken heart stray upwards', () => {
+    const lv = { ...LEVELS_BY_ID.S01, cast: ['victor', 'rose', 'aurora'], initial: { relations: [{ a: 'victor', b: 'rose', aff: 2, love: true }] } };
+    const s = simulate(lv, [P('ball', 'victor', 'aurora')], DB).final;
+    expect(s.chars.victor.rel.aurora.love).toBe(true);
+  });
+});

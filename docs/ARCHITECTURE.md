@@ -49,3 +49,23 @@ the empty board wins, `parPanels` does not match, or a brute-force search finds 
 ## Persistence
 `persistence/db.ts` is a tiny IndexedDB key-value wrapper (in-memory fallback). It stores one versioned save file:
 progress, seals, drafts (your board is restored when you reopen a level), settings and discovered characters/scenes.
+
+## Visual state (phase 3)
+`story/visualState.ts` maps simulation output to visuals as a **pure function** (tested): per-character reaction effects
+(hearts, cracked heart, dust cloud, vow ribbon, snapped chain, jealous aura, …), a scene *mood* overlay chosen by the most dramatic
+event (romance petals, celebration confetti, ruined wedding, storm/rain, eyes in the dark, gossip bubbles, peace glow) and relationship
+badges between neighbouring characters (crush, couple, engaged, married, friends, enemies, broken).
+Portraits get arm poses per emotion (11) and a personality idle animation from traits (tremble, sway, proud, float, shimmer, heave, bounce, breathe).
+Playback plays a synthesised sound cue per event (`audio/sfx.ts › EVENT_SFX`).
+
+## Level editor (phase 4, internal)
+Reachable only with `?dev` (main menu → Level editor / Art sheet). Files: `ui/screens/Editor.tsx`, `editor/editorOps.ts`,
+`editor/storage.ts`, `engine/levelSchema.ts`.
+- create / duplicate campaign level / edit id, mode, chapter, order, difficulty, panels, slots, par
+- EN + CS title, goal and both hints (carried in the level's `texts`, registered into the i18n overlay at runtime)
+- cast, scenes and items as toggles; initial relationships table
+- win condition: JSON editor with templates and live structural validation (unknown keys, unbound `$vars`)
+- test bench: build a board, see WIN/NOT WIN live, per-panel world-state inspector and full event history
+- save bench boards as reference solutions or counterexamples; each is re-checked live (✓/✗)
+- full validator (incl. brute-force par check); save to IndexedDB; play-test in the real game screen; export/import JSON
+Editor levels never enter the campaign (`custom: true`); campaign ids cannot be overwritten.

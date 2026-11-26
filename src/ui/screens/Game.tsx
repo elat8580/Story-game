@@ -17,7 +17,7 @@ import { useDragSource, useDragStore, type DragPayload } from '../hooks/useDrag'
 import { useName, useT } from '../hooks/useT';
 import { Icon } from '../components/Icon';
 
-const DEV = typeof location !== 'undefined' && new URLSearchParams(location.search).has('dev');
+import { DEV } from '../dev';
 
 export function Game({ levelId }: { levelId: string }) {
   const t = useT();
@@ -157,7 +157,7 @@ export function Game({ levelId }: { levelId: string }) {
   return (
     <div className="screen game">
       <header className="game-top">
-        <button className="icon-btn" onClick={() => go({ name: 'book' })} aria-label={t('common.back')}>
+        <button className="icon-btn" onClick={() => go(level.custom ? { name: 'editor' } : { name: 'book' })} aria-label={t('common.back')}>
           <Icon name="back" />
         </button>
         <div className="goal">

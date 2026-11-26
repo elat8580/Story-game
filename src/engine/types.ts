@@ -348,6 +348,16 @@ export interface LevelDef {
   /** Boards that look plausible but must NOT win (guards against over-permissive rules). */
   counterexamples: Board[];
   /** Localisation keys are derived from the id: level.<id>.title / .goal / .hint1 / .hint2 */
+  /** Editor-made levels carry their own texts and are not part of the campaign. */
+  custom?: boolean;
+  texts?: Record<string, LevelTexts>;
+}
+
+export interface LevelTexts {
+  title: string;
+  goal: string;
+  hint1: string;
+  hint2: string;
 }
 
 export interface ContentDB {

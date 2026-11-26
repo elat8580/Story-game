@@ -2,7 +2,7 @@
  * Original procedural sound effects synthesised with WebAudio (no samples,
  * no licensing concerns). Music arrives in phase 9.
  */
-export type Sfx = 'place' | 'remove' | 'page' | 'success' | 'deny' | 'hint' | 'event';
+export type Sfx = 'place' | 'remove' | 'page' | 'success' | 'deny' | 'hint' | 'event' | 'love' | 'break' | 'fanfare' | 'thunder' | 'danger' | 'magic';
 
 let ctx: AudioContext | null = null;
 let enabled = true;
@@ -89,8 +89,53 @@ export function play(s: Sfx) {
     case 'event':
       tone(c, 523, 0, 0.18, 'sine', 0.06);
       break;
+    case 'love':
+      [659, 784, 988].forEach((f, i) => tone(c, f, i * 0.09, 0.4, 'sine', 0.07));
+      break;
+    case 'break':
+      tone(c, 392, 0, 0.25, 'triangle', 0.08);
+      tone(c, 370, 0.18, 0.4, 'triangle', 0.07);
+      tone(c, 220, 0.36, 0.5, 'sine', 0.06);
+      break;
+    case 'fanfare':
+      [523, 523, 784, 659, 1047].forEach((f, i) => tone(c, f, i * 0.13, 0.35, 'sawtooth', 0.035));
+      break;
+    case 'thunder':
+      rustle(c, 0.5);
+      tone(c, 80, 0, 0.5, 'sine', 0.12);
+      break;
+    case 'danger':
+      tone(c, 110, 0, 0.6, 'sawtooth', 0.04);
+      tone(c, 117, 0, 0.6, 'sawtooth', 0.04);
+      break;
+    case 'magic':
+      [1319, 1568, 1976, 2349].forEach((f, i) => tone(c, f, i * 0.05, 0.25, 'sine', 0.04));
+      break;
     case 'success':
       [523, 659, 784, 1047, 1319].forEach((f, i) => tone(c, f, i * 0.11, 0.5, 'triangle', 0.09));
       break;
   }
 }
+
+/** Sound cue for a story event during comic playback. */
+export const EVENT_SFX: Record<string, Sfx> = {
+  fell_in_love: 'love',
+  became_couple: 'love',
+  engaged: 'magic',
+  married: 'fanfare',
+  rejected: 'break',
+  broke_up: 'break',
+  left_for_another: 'break',
+  promise_broken: 'break',
+  heartache: 'break',
+  friendship_ended: 'break',
+  argued: 'thunder',
+  brawl: 'thunder',
+  wedding_objection: 'thunder',
+  danger: 'danger',
+  fled: 'deny',
+  rescued: 'fanfare',
+  promised: 'magic',
+  reconciled: 'magic',
+  became_friends: 'love',
+};

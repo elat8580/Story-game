@@ -4,12 +4,12 @@ import { useT } from '../hooks/useT';
 import { Icon } from './Icon';
 
 /** Developer-only view (?dev): world state after each panel and the event history. */
-export function Inspector({ sim, level, onClose }: { sim: SimulationResult; level: LevelDef; onClose: () => void }) {
+export function Inspector({ sim, level, onClose, inline }: { sim: SimulationResult; level: LevelDef; onClose?: () => void; inline?: boolean }) {
   const t = useT();
   const [panel, setPanel] = useState(Math.max(0, sim.lastPanel));
   const w = sim.snapshots[panel] ?? sim.initial;
   return (
-    <div className="inspector" role="dialog" aria-label={t('game.inspector')}>
+    <div className={`inspector ${inline ? 'inline' : ''}`} role={inline ? 'region' : 'dialog'} aria-label={t('game.inspector')}>
       <div className="inspector-head">
         <strong>{t('dev.state_after', { n: panel + 1 })}</strong>
         <div>
@@ -19,9 +19,11 @@ export function Inspector({ sim, level, onClose }: { sim: SimulationResult; leve
             </button>
           ))}
         </div>
-        <button className="icon-btn" onClick={onClose} aria-label={t('common.close')}>
-          <Icon name="close" size={18} />
-        </button>
+        {onClose && (
+          <button className="icon-btn" onClick={onClose} aria-label={t('common.close')}>
+            <Icon name="close" size={18} />
+          </button>
+        )}
       </div>
       <table>
         <thead>

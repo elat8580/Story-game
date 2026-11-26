@@ -6,6 +6,7 @@ import { Icon } from '../components/Icon';
 import { Frame } from '../components/Ornament';
 import { useT } from '../hooks/useT';
 import { play } from '../../audio/sfx';
+import { DEV } from '../dev';
 
 const PARADE = ['adrian', 'rose', 'victor', 'eleanor', 'cedric', 'roland', 'oliver', 'felix'];
 
@@ -56,6 +57,16 @@ export function MainMenu() {
         <span>{t('menu.progress', { done, total: LEVELS.length })}</span>
       </div>
       <p className="proto-note">{t('menu.prototype_note')}</p>
+      {DEV && (
+        <div className="menu-row dev-tools" aria-label={t('dev.menu')}>
+          <button className="btn secondary" onClick={nav({ name: 'editor' })}>
+            {t('dev.editor')}
+          </button>
+          <button className="btn secondary" onClick={nav({ name: 'artsheet' })}>
+            {t('dev.artsheet')}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

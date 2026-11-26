@@ -1,5 +1,6 @@
 import { create } from 'zustand';
-import { LEVELS, LEVELS_BY_ID } from '../data/levels';
+import { LEVELS, LEVELS_BY_ID, registerCustomLevel } from '../data/levels';
+import { loadEditorLevels } from '../editor/storage';
 import type { Board } from '../engine/types';
 import { detectLang, translate } from '../i18n';
 import { defaultSave, loadSave, writeSave, type LevelProgress, type SaveData, type Settings } from '../persistence/progress';
@@ -12,7 +13,9 @@ export type Screen =
   | { name: 'complete'; levelId: string }
   | { name: 'characters' }
   | { name: 'scenes' }
-  | { name: 'settings' };
+  | { name: 'settings' }
+  | { name: 'editor' }
+  | { name: 'artsheet' };
 
 interface AppState {
   ready: boolean;
@@ -44,6 +47,14 @@ export const useApp = create<AppState>((set, get) => ({
   lastSeals: null,
   async init() {
     const save = await loadSave(detectLang());
+    // Editor levels are registered so play-tests survive a reload (dev only, never in the campaign).
+    for (const l of await loadEditorLevels().catch(() => [])) {
+      try {
+        registerCustomLevel(l);
+      } catch {
+        /* id clash with a newer campaign level: ignore */
+      }
+    }
     set({ save, ready: true });
   },
   go(screen) {
