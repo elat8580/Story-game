@@ -32,13 +32,13 @@ const SP = process.argv[2] || 'e2e-shots'; require('fs').mkdirSync(SP + '/shots'
   await panel0.click({ position: { x: 20, y: 40 } });
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${SP}/shots/3-game-won.png` });
-  const goal = await page.locator('.goal-state').innerText();
+  const goal = await page.locator('.story-seal span').innerText();
   console.log('goal state:', goal);
   // undo / redo
   await page.getByRole('button', { name: 'Undo' }).click();
-  console.log('after undo:', await page.locator('.goal-state').innerText());
+  console.log('after undo:', await page.locator('.story-seal span').innerText());
   await page.getByRole('button', { name: 'Redo' }).click();
-  console.log('after redo:', await page.locator('.goal-state').innerText());
+  console.log('after redo:', await page.locator('.story-seal span').innerText());
   await page.getByRole('button', { name: 'Read the story' }).click();
   await page.waitForSelector('.playback-stage');
   await page.waitForTimeout(900);
@@ -87,7 +87,7 @@ const SP = process.argv[2] || 'e2e-shots'; require('fs').mkdirSync(SP + '/shots'
   await page.locator('.level-card').nth(1).click();
   const t0 = Date.now();
   await page.locator('.card').first().click();
-  for (let i = 0; i < 10; i++) { await page.locator('[data-drop-panel="2"]').click(); await page.locator('.tool').first().click(); }
+  for (let i = 0; i < 10; i++) { await page.locator('[data-drop-panel="2"]').click(); await page.locator('.toolbar .medallion').first().click(); }
   console.log('20 edits at 6x CPU throttle (ms):', Date.now() - t0);
   if (errors.length) { console.log('errors:', JSON.stringify(errors)); process.exitCode = 1; } else console.log('errors: none');
   await browser.close();

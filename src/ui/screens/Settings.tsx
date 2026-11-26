@@ -43,6 +43,16 @@ export function Settings() {
         {toggle('haptics', t('settings.haptics'))}
         {toggle('reducedMotion', t('settings.motion'))}
         <div className="setting-row">
+          <span>{t('settings.quality')}</span>
+          <div className="seg">
+            {(['high', 'low'] as const).map((q) => (
+              <button key={q} className={settings.quality === q ? 'on' : ''} aria-pressed={settings.quality === q} onClick={() => set('quality', q)}>
+                {t(`settings.quality_${q}`)}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="setting-row">
           <span>{confirm ? t('settings.reset_confirm') : t('settings.reset_progress')}</span>
           <button
             className="btn danger"

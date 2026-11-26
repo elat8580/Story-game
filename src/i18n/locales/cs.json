@@ -826,5 +826,8 @@
   "event.deal_struck_revenge": "{a} prodává duši za pomstu.",
   "event.deal_struck_comfort": "{a} prodává duši za štěstí, které není skutečné.",
   "event.soul_rescued": "{a} se odváží do pekla a vysvobodí duši: {b}!",
-  "event.soul_claimed": "{a} si bere duši: {b}."
+  "event.soul_claimed": "{a} si bere duši: {b}.",
+  "settings.quality": "Kvalita grafiky",
+  "settings.quality_high": "Vysoká",
+  "settings.quality_low": "Úspora baterie"
 }

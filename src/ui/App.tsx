@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { configureFeedback } from '../audio/sfx';
 import { useApp } from '../store/appStore';
+import { ArtDefs } from '../art/defs';
 import { Book } from './screens/Book';
 import { Complete } from './screens/Complete';
 import { Game } from './screens/Game';
@@ -31,7 +32,8 @@ export function App() {
   if (!ready) return <div className="loading" aria-busy="true" />;
 
   return (
-    <div className="app" data-mode="story" key={screen.name + ('levelId' in screen ? screen.levelId : '')}>
+    <div className={`app quality-${settings.quality ?? 'high'}`} data-mode="story" key={screen.name + ('levelId' in screen ? screen.levelId : '')}>
+      <ArtDefs />
       {screen.name === 'menu' && <MainMenu />}
       {screen.name === 'book' && <Book />}
       {screen.name === 'game' && <Game levelId={screen.levelId} />}

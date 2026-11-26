@@ -37,7 +37,7 @@ const URL = (process.env.URL || 'http://localhost:4173/') + '?dev';
   await page.locator('.ed-card').nth(4).screenshot({ path: `${SP}/shots/p4-editor-bench.png` });
   await page.getByRole('button', { name: 'Play-test' }).click();
   await page.waitForSelector('.game');
-  console.log('play-test title:', await page.locator('.goal h2').innerText());
+  console.log('play-test title:', await page.locator('.title-cartouche h2').innerText());
   await page.getByRole('button', { name: 'Back' }).click();
   console.log('back lands in editor:', await page.locator('.editor').count() === 1);
   // reload → custom level persisted

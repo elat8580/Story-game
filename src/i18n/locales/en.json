@@ -826,5 +826,8 @@
   "event.deal_struck_revenge": "{a} sells their soul for revenge.",
   "event.deal_struck_comfort": "{a} sells their soul for a happiness that is not real.",
   "event.soul_rescued": "{a} braves hell and frees {b}'s soul!",
-  "event.soul_claimed": "{a} claims {b}'s soul."
+  "event.soul_claimed": "{a} claims {b}'s soul.",
+  "settings.quality": "Graphics quality",
+  "settings.quality_high": "High",
+  "settings.quality_low": "Battery saver"
 }

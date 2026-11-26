@@ -1,7 +1,7 @@
 import { DB } from '../../data/world';
-import { Portrait } from '../art/Portrait';
-import { ItemArt } from '../art/ItemArt';
-import { SceneArt } from '../art/SceneArt';
+import { CharacterArt } from '../../art/characters';
+import { ObjectArt } from '../../art/objects';
+import { SceneStage } from '../../art/scenes/SceneStage';
 import { useDragStore } from '../hooks/useDrag';
 import { Icon } from './Icon';
 
@@ -15,11 +15,11 @@ export function DragGhost() {
       {payload.kind === 'panel' && <Icon name="grip" size={32} />}
       {payload.kind === 'scene' && DB.scenes[id] && (
         <div className="ghost-scene">
-          <SceneArt scene={DB.scenes[id]} className="scene-svg" />
+          <SceneStage sceneId={id} thumb particles={false} />
         </div>
       )}
-      {payload.kind === 'piece' && DB.characters[id] && <Portrait def={DB.characters[id]} size={52} />}
-      {payload.kind === 'piece' && DB.items[id] && <ItemArt id={id} size={44} />}
+      {payload.kind === 'piece' && DB.characters[id] && <CharacterArt id={id} height={96} paint={false} />}
+      {payload.kind === 'piece' && DB.items[id] && <ObjectArt id={id} size={52} />}
     </div>
   );
 }

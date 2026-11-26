@@ -2,56 +2,54 @@ import { memo } from 'react';
 import { DB } from '../../data/world';
 import type { Panel, StoryEvent, WorldState } from '../../engine/types';
 import { captionOf } from '../../story/narrate';
-import { Portrait } from '../art/Portrait';
-import { ItemArt } from '../art/ItemArt';
-import { SceneArt } from '../art/SceneArt';
-import { useDragSource } from '../hooks/useDrag';
-import { BondBadge, EffectLayer, MoodOverlay } from '../art/Effects';
+import { stagePanel, type Staged } from '../../story/staging';
 import { bondBadge, panelVisuals, type Effect } from '../../story/visualState';
-import { Fragment } from 'react';
+import { CharacterArt } from '../../art/characters';
+import { ObjectArt } from '../../art/objects';
+import { SceneStage } from '../../art/scenes/SceneStage';
+import { BondBadge, EffectLayer } from '../art/Effects';
+import { useDragSource } from '../hooks/useDrag';
 import { useName, useT } from '../hooks/useT';
+import { useApp } from '../../store/appStore';
 
-interface PieceProps {
+interface ActorProps {
   panel: number;
-  id: string;
+  s: Staged;
   state: WorldState | null;
   interactive: boolean;
   effects: Effect[];
   onTap: (panel: number, id: string) => void;
+  paint: boolean;
 }
 
-function PlacedPiece({ panel, id, state, interactive, effects, onTap }: PieceProps) {
+/** One character on the stage: positioned, posed, draggable/removable. */
+function Actor({ panel, s, state, interactive, effects, onTap, paint }: ActorProps) {
+  const name = useName();
+  const t = useT();
+  const drag = useDragSource({ kind: 'piece', id: s.id, from: panel }, () => onTap(panel, s.id));
+  const emotion = state?.chars[s.id]?.emotion ?? 'neutral';
+  const ghost = state?.chars[s.id] && !state.chars[s.id].alive;
+  const asleep = state?.chars[s.id]?.curses.includes('eternal_sleep');
+  const props = interactive
+    ? { role: 'button', tabIndex: 0, 'aria-label': t('a11y.remove', { name: name(s.id) }), ...drag, onClick: (e: React.MouseEvent) => e.stopPropagation() }
+    : {};
+  return (
+    <div className={`actor ${interactive ? 'draggable' : ''} ${ghost ? 'is-ghost' : ''} ${asleep ? 'is-asleep' : ''} ${effects.includes('run') ? 'fled' : ''}`} style={{ left: `${s.x * 100}%` }} {...props}>
+      <CharacterArt id={s.id} emotion={emotion} pose={s.pose} facing={s.facing} holding={s.holding} title={name(s.id)} paint={paint} />
+      <EffectLayer effects={effects.filter((e) => e !== 'run')} />
+      <span className="actor-name">{name(s.id)}</span>
+    </div>
+  );
+}
+
+function PropToken({ panel, id, interactive, onTap }: { panel: number; id: string; interactive: boolean; onTap: (p: number, id: string) => void }) {
   const name = useName();
   const t = useT();
   const drag = useDragSource({ kind: 'piece', id, from: panel }, () => onTap(panel, id));
-  const isChar = !!DB.characters[id];
-  const emotion = isChar ? state?.chars[id]?.emotion ?? 'neutral' : undefined;
-  const content = (
-    <>
-      {isChar ? <Portrait def={DB.characters[id]} emotion={emotion} size={46} title={name(id)} /> : <ItemArt id={id} size={34} />}
-      <EffectLayer effects={effects} />
-    </>
-  );
-  const fled = effects.includes('run') ? 'fled' : '';
-  if (!interactive)
-    return (
-      <div className={`piece ${isChar ? 'char' : 'item'} ${fled}`}>
-        {content}
-        <span className="piece-name">{name(id)}</span>
-      </div>
-    );
   return (
-    <div
-      className={`piece ${isChar ? 'char' : 'item'} draggable ${fled}`}
-      role="button"
-      tabIndex={0}
-      aria-label={t('a11y.remove', { name: name(id) })}
-      {...drag}
-      onClick={(e) => e.stopPropagation()}
-    >
-      {content}
-      <span className="piece-name">{name(id)}</span>
-    </div>
+    <span className="prop-token" title={name(id)} {...(interactive ? { role: 'button', tabIndex: 0, 'aria-label': t('a11y.remove', { name: name(id) }), ...drag, onClick: (e: React.MouseEvent) => e.stopPropagation() } : {})}>
+      <ObjectArt id={id} size={22} />
+    </span>
   );
 }
 
@@ -60,6 +58,8 @@ interface Props {
   panel: Panel;
   state: WorldState | null;
   events: StoryEvent[];
+  /** All events of the panel incl. quiet ones (for staging). */
+  allEvents?: StoryEvent[];
   skipped?: 'empty' | 'no_scene' | 'no_actors';
   over?: boolean;
   interactive?: boolean;
@@ -73,17 +73,23 @@ export const PanelView = memo(function PanelView({
   panel,
   state,
   events,
+  allEvents,
   skipped,
   over,
   interactive = false,
   onTapPanel,
   onTapPiece,
-  maxCaptions = 3,
+  maxCaptions = 2,
 }: Props) {
   const t = useT();
   const name = useName();
+  const quality = useApp((s) => s.save.settings.quality ?? 'high');
   const scene = panel.scene ? DB.scenes[panel.scene] : null;
   const pieces = panel.slots.filter((s): s is string => !!s);
+  const chars = pieces.filter((p) => DB.characters[p]);
+  const items = pieces.filter((p) => DB.items[p]);
+  const visuals = panelVisuals(events);
+  const staged = stagePanel(chars, items, allEvents ?? events, state, scene?.rule ?? null);
   const captions = events.slice(0, maxCaptions).map((e) => {
     const c = captionOf(e);
     const p: Record<string, string> = {};
@@ -91,7 +97,22 @@ export const PanelView = memo(function PanelView({
     return { id: e.id, text: t(c.key, p) };
   });
   const more = events.length - captions.length;
-  const visuals = panelVisuals(events);
+  const tap = onTapPiece ?? (() => undefined);
+
+  const actors = staged.map((s) => (
+    <Actor key={s.id} panel={index} s={s} state={state} interactive={interactive} effects={visuals.effects[s.id] ?? []} onTap={tap} paint={quality === 'high'} />
+  ));
+  const badges = staged
+    .filter((s) => s.target && staged.findIndex((o) => o.id === s.target) > staged.indexOf(s))
+    .map((s) => {
+      const o = staged.find((x) => x.id === s.target)!;
+      const b = bondBadge(state, s.id, o.id);
+      return b ? (
+        <span key={`${s.id}-${o.id}`} className="stage-badge" style={{ left: `${((s.x + o.x) / 2) * 100}%` }}>
+          <BondBadge badge={b} label={t(`bond.${b}`)} />
+        </span>
+      ) : null;
+    });
 
   return (
     <div
@@ -108,42 +129,37 @@ export const PanelView = memo(function PanelView({
         }
       }}
     >
-      <div className="panel-art">
-        {scene && <SceneArt scene={scene} className="scene-svg" />}
-        {scene && <MoodOverlay mood={visuals.mood} />}
-      </div>
+      {scene ? (
+        <SceneStage sceneId={scene.id} mood={visuals.mood} particles={quality === 'high'} crowd={staged.length >= 3}>
+          {actors}
+          {badges}
+        </SceneStage>
+      ) : (
+        <div className="stage stage-empty">
+          <div className="stage-actors">{actors}</div>
+        </div>
+      )}
+      <div className="panel-frame" aria-hidden />
       <div className="panel-num">{index + 1}</div>
       {scene && <div className="panel-scene-name">{t(`scene.${scene.id}.name`)}</div>}
-      <div className="panel-stage">
-        {pieces.map((id, k) => {
-          const prev = pieces[k - 1];
-          const badge = prev && DB.characters[prev] && DB.characters[id] ? bondBadge(state, prev, id) : null;
-          return (
-            <Fragment key={id}>
-              {badge && <BondBadge badge={badge} label={t(`bond.${badge}`)} />}
-              <PlacedPiece
-                panel={index}
-                id={id}
-                state={state}
-                interactive={interactive}
-                effects={visuals.effects[id] ?? []}
-                onTap={onTapPiece ?? (() => undefined)}
-              />
-            </Fragment>
-          );
-        })}
-      </div>
+      {items.length > 0 && (
+        <div className="prop-tray">
+          {items.map((id) => (
+            <PropToken key={id} panel={index} id={id} interactive={interactive} onTap={tap} />
+          ))}
+        </div>
+      )}
       {!scene && pieces.length === 0 && <div className="panel-placeholder">{t('game.panel_empty')}</div>}
       {skipped === 'no_scene' && pieces.length > 0 && <div className="panel-warning">{t('game.panel_needs_scene')}</div>}
       {skipped === 'no_actors' && scene && <div className="panel-warning">{t('game.panel_needs_actor')}</div>}
       {captions.length > 0 && (
         <div className="captions">
-          {captions.map((c) => (
+          {captions.map((c, i) => (
             <p key={c.id} className="caption">
+              {i === 0 && more > 0 && <span className="caption-more">+{more}</span>}
               {c.text}
             </p>
           ))}
-          {more > 0 && <p className="caption more">+{more}</p>}
         </div>
       )}
     </div>

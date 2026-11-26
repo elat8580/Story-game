@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { DB } from '../../data/world';
 import type { LevelDef } from '../../engine/types';
-import { Portrait } from '../art/Portrait';
-import { ItemArt } from '../art/ItemArt';
-import { SceneArt } from '../art/SceneArt';
+import { CharacterArt } from '../../art/characters';
+import { ObjectArt } from '../../art/objects';
+import { SceneStage } from '../../art/scenes/SceneStage';
 import { useDragSource } from '../hooks/useDrag';
 import { useName, useT } from '../hooks/useT';
 
@@ -25,9 +25,9 @@ function Card({ id, kind, selected, onSelect }: { id: string; kind: Tab; selecte
       {...drag}
     >
       <div className="card-art">
-        {kind === 'scenes' && <SceneArt scene={DB.scenes[id]} className="scene-svg" />}
-        {kind === 'characters' && <Portrait def={DB.characters[id]} size={40} />}
-        {kind === 'items' && <ItemArt id={id} size={40} />}
+        {kind === 'scenes' && <SceneStage sceneId={id} thumb particles={false} />}
+        {kind === 'characters' && <CharacterArt id={id} crop="bust" paint={false} />}
+        {kind === 'items' && <ObjectArt id={id} size={54} />}
       </div>
       <div className="card-name">{name(id)}</div>
     </div>

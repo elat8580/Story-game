@@ -16,6 +16,8 @@ export interface Settings {
   sound: boolean;
   haptics: boolean;
   reducedMotion: boolean;
+  /** 'low' disables painterly filters and particles (weak devices). */
+  quality: 'high' | 'low';
 }
 
 export interface SaveData {
@@ -29,11 +31,19 @@ export interface SaveData {
 
 export const SAVE_KEY = 'save-v1';
 
+/** Weak devices (few cores / little memory) start in battery-saver graphics (measured: keeps 60 fps at 4× CPU slowdown). */
+export function defaultQuality(): 'high' | 'low' {
+  if (typeof navigator === 'undefined') return 'high';
+  const cores = navigator.hardwareConcurrency ?? 8;
+  const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+  return cores <= 4 || mem <= 3 ? 'low' : 'high';
+}
+
 export function defaultSave(lang: Lang): SaveData {
   return {
     version: 1,
     levels: {},
-    settings: { lang, sound: true, haptics: true, reducedMotion: false },
+    settings: { lang, sound: true, haptics: true, reducedMotion: false, quality: defaultQuality() },
     seenCharacters: [],
     seenScenes: [],
   };
