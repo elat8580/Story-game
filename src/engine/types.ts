@@ -1,0 +1,370 @@
+/**
+ * Twisted Tales — core data model.
+ *
+ * Everything in this file is plain, serialisable data. The engine never
+ * touches the DOM, audio or randomness, so the same board always produces
+ * the same story (see docs/ARCHITECTURE.md, "Determinism").
+ */
+
+// ---------------------------------------------------------------------------
+// Static content definitions (authored data)
+// ---------------------------------------------------------------------------
+
+export type Emotion =
+  | 'neutral'
+  | 'joy'
+  | 'sadness'
+  | 'love'
+  | 'hatred'
+  | 'fear'
+  | 'jealousy'
+  | 'surprise'
+  | 'guilt'
+  | 'regret'
+  | 'anger';
+
+export type Trait =
+  | 'romantic'
+  | 'shy'
+  | 'independent'
+  | 'ambitious'
+  | 'proud'
+  | 'kind'
+  | 'manipulative'
+  | 'naive'
+  | 'brave'
+  | 'loyal'
+  | 'cowardly'
+  | 'greedy'
+  | 'jealous'
+  | 'wise'
+  | 'curious'
+  | 'deceitful'
+  | 'honest'
+  | 'vengeful'
+  | 'charming'
+  | 'magical'
+  | 'immortal'
+  | 'undead'
+  | 'beastly'
+  | 'holy'
+  | 'lonely'
+  | 'clumsy'
+  | 'meta';
+
+/**
+ * How a character falls in love.
+ * - instant: can fall in love on first meeting in a romantic setting.
+ * - slow: needs trust >= 2 towards the other person first.
+ * - status: only falls for someone of noble rank or higher.
+ * - never: does not fall in love (without supernatural help).
+ */
+export type LoveStyle = 'instant' | 'slow' | 'status' | 'never';
+
+export type SocialRole =
+  | 'peasant'
+  | 'commoner'
+  | 'servant'
+  | 'knight'
+  | 'noble'
+  | 'royal'
+  | 'monarch'
+  | 'official'
+  | 'outcast'
+  | 'creature'
+  | 'cosmic';
+
+export type Species =
+  | 'human'
+  | 'ghost'
+  | 'vampire'
+  | 'werewolf'
+  | 'dragon'
+  | 'demon'
+  | 'angel'
+  | 'death'
+  | 'beast'
+  | 'timekeeper'
+  | 'meta';
+
+export type Headwear =
+  | 'none'
+  | 'crown'
+  | 'tiara'
+  | 'helmet'
+  | 'hood'
+  | 'witchhat'
+  | 'horns'
+  | 'halo'
+  | 'tophat'
+  | 'cap'
+  | 'flower'
+  | 'deerstalker'
+  | 'wig';
+
+export type HairStyle = 'short' | 'long' | 'bun' | 'wild' | 'bald' | 'braid' | 'slick' | 'curly';
+export type Outfit = 'tunic' | 'gown' | 'armor' | 'robe' | 'coat' | 'cloak' | 'dress' | 'suit' | 'rags';
+export type Accessory =
+  | 'none'
+  | 'monocle'
+  | 'cape'
+  | 'sword'
+  | 'staff'
+  | 'scythe'
+  | 'wings'
+  | 'tail'
+  | 'book'
+  | 'glasses'
+  | 'pipe'
+  | 'hourglass'
+  | 'quill'
+  | 'gavel'
+  | 'tray'
+  | 'fangs';
+
+/** Parameters for the procedural vector portrait renderer. */
+export interface PortraitSpec {
+  skin: string;
+  hair: { style: HairStyle; color: string };
+  outfit: { style: Outfit; color: string; accent: string };
+  headwear: Headwear;
+  accessory: Accessory;
+  /** Silhouette width/height multipliers make characters recognisable at a glance. */
+  build: 'slim' | 'regular' | 'broad' | 'small' | 'tall';
+  /** Optional non-human head shape. */
+  head?: 'human' | 'skull' | 'wolf' | 'dragon' | 'beast' | 'mask';
+  eyes?: string;
+  translucent?: boolean;
+}
+
+export interface CharacterDef {
+  id: string;
+  traits: Trait[];
+  role: SocialRole;
+  species: Species;
+  loveStyle: LoveStyle;
+  /** Default motivation key (localised under motive.<key>). */
+  motivation: string;
+  portrait: PortraitSpec;
+}
+
+export type SceneTag =
+  | 'romantic'
+  | 'confession'
+  | 'social'
+  | 'gossip'
+  | 'danger'
+  | 'promise'
+  | 'ceremony'
+  | 'conflict'
+  | 'peace'
+  | 'proposal'
+  | 'separation'
+  | 'calm';
+
+export interface SceneDef {
+  id: string;
+  /** Key of the rule handler in engine/rules.ts — scenes are data, rules are code. */
+  rule: string;
+  tags: SceneTag[];
+  /** Visual palette for the backdrop renderer. */
+  palette: { sky: string; ground: string; accent: string };
+}
+
+export interface ItemDef {
+  id: string;
+  /** Key of the item handler in engine/rules.ts. */
+  rule: string;
+}
+
+// ---------------------------------------------------------------------------
+// Board (player input)
+// ---------------------------------------------------------------------------
+
+export interface Panel {
+  scene: string | null;
+  /** Characters and items placed into the panel, in slot order. */
+  slots: (string | null)[];
+}
+
+export type Board = Panel[];
+
+// ---------------------------------------------------------------------------
+// World state (simulation output)
+// ---------------------------------------------------------------------------
+
+export interface Relation {
+  /** -5 (hatred) .. 5 (adoration) */
+  aff: number;
+  /** -5 .. 5 */
+  trust: number;
+  /** 0 .. 5 */
+  jeal: number;
+  /** One-sided romantic feeling. */
+  love: boolean;
+}
+
+export type FamilyRelation = 'parent' | 'child' | 'sibling' | 'spouse' | 'cousin';
+
+export interface CharState {
+  id: string;
+  alive: boolean;
+  ghost: boolean;
+  emotion: Emotion;
+  flags: string[];
+  rel: Record<string, Relation>;
+  /** Fact ids (event ids) this character knows about. */
+  knows: string[];
+  family: Record<string, FamilyRelation>;
+  role: SocialRole;
+  motivation: string;
+  effects: string[];
+  curses: string[];
+  identity: { real: string; shown: string };
+  /** Event ids this character took part in. */
+  history: string[];
+  timeline: string;
+  /** Characters already met. */
+  met: string[];
+}
+
+export type RomanceStatus = 'together' | 'engaged' | 'married' | 'broken';
+export type FriendshipStatus = 'friends' | 'broken';
+
+export interface RomanceBond {
+  a: string;
+  b: string;
+  status: RomanceStatus;
+}
+
+export interface FriendBond {
+  a: string;
+  b: string;
+  status: FriendshipStatus;
+}
+
+export interface Promise {
+  id: string;
+  from: string;
+  to: string;
+  kind: 'stand_by';
+  broken: boolean;
+  panel: number;
+}
+
+export interface StoryEvent {
+  /** `${panel}.${seq}` — stable, deterministic. */
+  id: string;
+  type: string;
+  panel: number;
+  actor: string;
+  target?: string;
+  /** Third party involved (rescuer, rival, mediator …). */
+  other?: string;
+  data?: Record<string, string | number | boolean>;
+  witnesses: string[];
+  /** Hidden events are simulated but not shown as captions. */
+  quiet?: boolean;
+}
+
+export interface WorldState {
+  chars: Record<string, CharState>;
+  romances: Record<string, RomanceBond>;
+  friendships: Record<string, FriendBond>;
+  promises: Promise[];
+  events: StoryEvent[];
+}
+
+// ---------------------------------------------------------------------------
+// Levels and win conditions
+// ---------------------------------------------------------------------------
+
+/** A reference to a character: either a literal id or a `$variable`. */
+export type Ref = string;
+
+export interface EventPattern {
+  type: string | string[];
+  actor?: Ref;
+  target?: Ref;
+  other?: Ref;
+  data?: Record<string, string | number | boolean>;
+  /** Restrict to the last non-empty panel of the story. */
+  inLastPanel?: boolean;
+}
+
+interface CondBase {
+  /** Localisation key of a hint shown when this clause is the first one failing. */
+  hint?: string;
+}
+
+export type Condition = CondBase &
+  (
+    | { all: Condition[] }
+    | { any: Condition[] }
+    | { not: Condition }
+    | { exists: { vars: string[]; where: Condition } }
+    | { romance: { a: Ref; b: Ref; status: RomanceStatus[] } }
+    | { friends: { a: Ref; b: Ref } }
+    | { loves: { a: Ref; b: Ref } }
+    | { emotion: { who: Ref; is: Emotion[] } }
+    | { alive: { who: Ref; is: boolean } }
+    | { flag: { who: Ref; flag: string; initial?: boolean } }
+    | { initialRel: { a: Ref; b: Ref; maxAff?: number; minAff?: number } }
+    | { event: EventPattern }
+    | { before: [EventPattern, EventPattern] }
+    | { promise: { from?: Ref; to?: Ref; broken: boolean } }
+  );
+
+export interface InitialSetup {
+  relations?: { a: string; b: string; aff?: number; trust?: number; jeal?: number; love?: boolean; mutual?: boolean }[];
+  flags?: { who: string; flag: string }[];
+  emotions?: { who: string; emotion: Emotion }[];
+  romances?: RomanceBond[];
+  friendships?: FriendBond[];
+  family?: { a: string; b: string; rel: FamilyRelation }[];
+}
+
+export type LevelMode = 'story' | 'devil' | 'achievement';
+
+export interface LevelDef {
+  id: string;
+  mode: LevelMode;
+  chapter: number;
+  /** 1-based position inside the chapter. */
+  index: number;
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  panels: number;
+  /** Max characters + items per panel. */
+  slotsPerPanel: number;
+  cast: string[];
+  scenes: string[];
+  items: string[];
+  initial?: InitialSetup;
+  win: Condition;
+  /** Fewest panels needed — earns the "Economy" seal. */
+  parPanels: number;
+  /** Verified solutions (all must pass in tests and in the validator). */
+  solutions: Board[];
+  /** Boards that look plausible but must NOT win (guards against over-permissive rules). */
+  counterexamples: Board[];
+  /** Localisation keys are derived from the id: level.<id>.title / .goal / .hint1 / .hint2 */
+}
+
+export interface ContentDB {
+  characters: Record<string, CharacterDef>;
+  scenes: Record<string, SceneDef>;
+  items: Record<string, ItemDef>;
+}
+
+export interface SimulationResult {
+  /** Snapshot after each panel (index aligned with board; skipped panels repeat the previous state). */
+  snapshots: WorldState[];
+  initial: WorldState;
+  final: WorldState;
+  /** Events grouped by panel index. */
+  panelEvents: StoryEvent[][];
+  /** Index of the last panel that contributed to the story, or -1. */
+  lastPanel: number;
+  /** Panels that were skipped and why (e.g. no scene). */
+  skipped: { panel: number; reason: 'empty' | 'no_scene' | 'no_actors' }[];
+}

@@ -1,0 +1,96 @@
+/**
+ * Original procedural sound effects synthesised with WebAudio (no samples,
+ * no licensing concerns). Music arrives in phase 9.
+ */
+export type Sfx = 'place' | 'remove' | 'page' | 'success' | 'deny' | 'hint' | 'event';
+
+let ctx: AudioContext | null = null;
+let enabled = true;
+let haptics = true;
+
+export function configureFeedback(opts: { sound: boolean; haptics: boolean }) {
+  enabled = opts.sound;
+  haptics = opts.haptics;
+}
+
+function ac(): AudioContext | null {
+  if (typeof window === 'undefined') return null;
+  const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AC) return null;
+  ctx ??= new AC();
+  if (ctx.state === 'suspended') void ctx.resume();
+  return ctx;
+}
+
+function tone(c: AudioContext, freq: number, start: number, dur: number, type: OscillatorType, gain = 0.12) {
+  const o = c.createOscillator();
+  const g = c.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, c.currentTime + start);
+  g.gain.setValueAtTime(0, c.currentTime + start);
+  g.gain.linearRampToValueAtTime(gain, c.currentTime + start + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + start + dur);
+  o.connect(g).connect(c.destination);
+  o.start(c.currentTime + start);
+  o.stop(c.currentTime + start + dur + 0.02);
+}
+
+function rustle(c: AudioContext, dur = 0.25) {
+  const buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+  const data = buf.getChannelData(0);
+  // Deterministic pseudo-noise (LCG) — the game avoids Math.random everywhere.
+  let seed = 1234567;
+  for (let i = 0; i < data.length; i++) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    data[i] = ((seed / 0x7fffffff) * 2 - 1) * (1 - i / data.length);
+  }
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  const f = c.createBiquadFilter();
+  f.type = 'bandpass';
+  f.frequency.value = 2400;
+  const g = c.createGain();
+  g.gain.value = 0.18;
+  src.connect(f).connect(g).connect(c.destination);
+  src.start();
+}
+
+const VIBRATE: Partial<Record<Sfx, number | number[]>> = { place: 8, remove: 6, deny: [10, 40, 10], success: [15, 60, 30] };
+
+export function play(s: Sfx) {
+  if (haptics && typeof navigator !== 'undefined' && 'vibrate' in navigator && VIBRATE[s]) {
+    try {
+      navigator.vibrate(VIBRATE[s]!);
+    } catch {
+      /* unsupported */
+    }
+  }
+  if (!enabled) return;
+  const c = ac();
+  if (!c) return;
+  switch (s) {
+    case 'place':
+      tone(c, 660, 0, 0.12, 'triangle');
+      tone(c, 990, 0.04, 0.1, 'sine', 0.06);
+      break;
+    case 'remove':
+      tone(c, 440, 0, 0.1, 'triangle', 0.08);
+      tone(c, 330, 0.05, 0.1, 'triangle', 0.06);
+      break;
+    case 'page':
+      rustle(c);
+      break;
+    case 'deny':
+      tone(c, 160, 0, 0.18, 'square', 0.05);
+      break;
+    case 'hint':
+      [880, 1175, 1568].forEach((f, i) => tone(c, f, i * 0.08, 0.3, 'sine', 0.07));
+      break;
+    case 'event':
+      tone(c, 523, 0, 0.18, 'sine', 0.06);
+      break;
+    case 'success':
+      [523, 659, 784, 1047, 1319].forEach((f, i) => tone(c, f, i * 0.11, 0.5, 'triangle', 0.09));
+      break;
+  }
+}

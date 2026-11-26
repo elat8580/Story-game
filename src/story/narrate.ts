@@ -1,0 +1,14 @@
+import type { StoryEvent } from '../engine/types';
+
+/** Map a simulated event to a caption key + params (presentation layer only). */
+export function captionOf(e: StoryEvent): { key: string; ids: Record<string, string> } {
+  let key = `event.${e.type}`;
+  if (e.type === 'fell_in_love' && e.data?.firstSight) key = 'event.fell_in_love_first';
+  if (e.type === 'reconciled' && e.other) key = 'event.reconciled_mediated';
+  const ids: Record<string, string> = { a: e.actor };
+  if (e.target) ids.b = e.target;
+  if (e.other) ids.c = e.other;
+  return { key, ids };
+}
+
+export const visibleEvents = (evs: StoryEvent[]) => evs.filter((e) => !e.quiet);

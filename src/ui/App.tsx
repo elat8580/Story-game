@@ -1,0 +1,42 @@
+import { useEffect } from 'react';
+import { configureFeedback } from '../audio/sfx';
+import { useApp } from '../store/appStore';
+import { Book } from './screens/Book';
+import { Complete } from './screens/Complete';
+import { Game } from './screens/Game';
+import { Characters, Scenes } from './screens/Library';
+import { MainMenu } from './screens/MainMenu';
+import { Playback } from './screens/Playback';
+import { Settings } from './screens/Settings';
+
+export function App() {
+  const ready = useApp((s) => s.ready);
+  const screen = useApp((s) => s.screen);
+  const settings = useApp((s) => s.save.settings);
+  const init = useApp((s) => s.init);
+
+  useEffect(() => {
+    void init();
+  }, [init]);
+
+  useEffect(() => {
+    configureFeedback({ sound: settings.sound, haptics: settings.haptics });
+    document.documentElement.lang = settings.lang;
+    document.documentElement.classList.toggle('reduced-motion', settings.reducedMotion);
+  }, [settings]);
+
+  if (!ready) return <div className="loading" aria-busy="true" />;
+
+  return (
+    <div className="app" data-mode="story" key={screen.name + ('levelId' in screen ? screen.levelId : '')}>
+      {screen.name === 'menu' && <MainMenu />}
+      {screen.name === 'book' && <Book />}
+      {screen.name === 'game' && <Game levelId={screen.levelId} />}
+      {screen.name === 'playback' && <Playback levelId={screen.levelId} />}
+      {screen.name === 'complete' && <Complete levelId={screen.levelId} />}
+      {screen.name === 'characters' && <Characters />}
+      {screen.name === 'scenes' && <Scenes />}
+      {screen.name === 'settings' && <Settings />}
+    </div>
+  );
+}

@@ -1,0 +1,36 @@
+import type { ContentDB, ItemDef, SceneDef } from '../engine/types';
+import { CHARACTERS } from './characters';
+
+/**
+ * Scenes implemented with full rules so far. The remaining scenes of the
+ * design (see docs/CONTENT_PLAN.md) are added together with the levels
+ * that use them, each with its own handler and tests.
+ */
+export const SCENES: SceneDef[] = [
+  { id: 'garden', rule: 'garden', tags: ['romantic', 'calm'], palette: { sky: '#bfe3d0', ground: '#5f9e5a', accent: '#d8465e' } },
+  { id: 'ball', rule: 'ball', tags: ['romantic', 'social'], palette: { sky: '#3b2a5c', ground: '#c9a86a', accent: '#f4d27a' } },
+  { id: 'balcony', rule: 'balcony', tags: ['romantic', 'confession'], palette: { sky: '#1d2d5c', ground: '#c7bfae', accent: '#f6e6a8' } },
+  { id: 'village', rule: 'village', tags: ['social', 'calm'], palette: { sky: '#cfe4f2', ground: '#9bb36a', accent: '#b5643c' } },
+  { id: 'tavern', rule: 'tavern', tags: ['social', 'gossip'], palette: { sky: '#4a2e1c', ground: '#6b4428', accent: '#f0a73c' } },
+  { id: 'forest', rule: 'forest', tags: ['danger'], palette: { sky: '#1e3326', ground: '#2c4a2e', accent: '#e6d36b' } },
+  { id: 'bridge', rule: 'bridge', tags: ['promise', 'calm'], palette: { sky: '#f3c6a0', ground: '#4f7fa8', accent: '#8d6b4a' } },
+  { id: 'engagement', rule: 'engagement', tags: ['proposal', 'ceremony'], palette: { sky: '#f7d8e0', ground: '#e9c9a1', accent: '#d4af37' } },
+  { id: 'wedding', rule: 'wedding', tags: ['ceremony'], palette: { sky: '#f6f0e4', ground: '#d8c7a6', accent: '#e9a3b5' } },
+  { id: 'argument', rule: 'argument', tags: ['conflict'], palette: { sky: '#5b5f6e', ground: '#3d3a40', accent: '#e05a3a' } },
+  { id: 'reconciliation', rule: 'reconciliation', tags: ['peace'], palette: { sky: '#f8c98a', ground: '#a7b86a', accent: '#f39a5b' } },
+  { id: 'breakup', rule: 'breakup', tags: ['separation'], palette: { sky: '#7d8796', ground: '#4b5563', accent: '#8fb4d9' } },
+];
+
+export const ITEMS: ItemDef[] = [
+  { id: 'ring', rule: 'ring' },
+  { id: 'love_letter', rule: 'love_letter' },
+  { id: 'bouquet', rule: 'bouquet' },
+];
+
+const byId = <T extends { id: string }>(xs: T[]) => Object.fromEntries(xs.map((x) => [x.id, x])) as Record<string, T>;
+
+export const DB: ContentDB = {
+  characters: byId(CHARACTERS),
+  scenes: byId(SCENES),
+  items: byId(ITEMS),
+};

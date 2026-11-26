@@ -1,0 +1,106 @@
+import type { CharacterDef, ContentDB, Emotion, SceneDef, StoryEvent, Trait, WorldState } from './types';
+import { addUnique, clamp, partnerOf, rel } from './world';
+
+/**
+ * Everything a rule handler may read or change while one panel is evaluated.
+ * Rules only express *intent* through this API; bookkeeping (event ids,
+ * witnesses, knowledge, history) is handled here so it is always consistent.
+ */
+export class PanelContext {
+  /** Characters newly learning facts in this panel: charId -> fact ids. */
+  readonly learned: Record<string, string[]> = {};
+  private seq = 0;
+
+  constructor(
+    readonly world: WorldState,
+    readonly db: ContentDB,
+    readonly panel: number,
+    readonly scene: SceneDef,
+    /** Present, living characters in slot order. */
+    readonly actors: string[],
+    readonly items: string[],
+    /** Events emitted in this panel. */
+    readonly events: StoryEvent[] = [],
+  ) {}
+
+  def(id: string): CharacterDef {
+    return this.db.characters[id];
+  }
+
+  has(id: string, t: Trait): boolean {
+    return this.db.characters[id].traits.includes(t);
+  }
+
+  hasTag(tag: SceneDef['tags'][number]) {
+    return this.scene.tags.includes(tag);
+  }
+
+  hasItem(item: string) {
+    return this.items.includes(item);
+  }
+
+  /** All ordered pairs of distinct present characters, deterministic order. */
+  pairs(): [string, string][] {
+    const out: [string, string][] = [];
+    for (let i = 0; i < this.actors.length; i++)
+      for (let j = i + 1; j < this.actors.length; j++) out.push([this.actors[i], this.actors[j]]);
+    return out;
+  }
+
+  rel(a: string, b: string) {
+    return rel(this.world, a, b);
+  }
+
+  adjust(a: string, b: string, d: { aff?: number; trust?: number; jeal?: number }) {
+    const r = rel(this.world, a, b);
+    if (d.aff) r.aff = clamp(r.aff + d.aff, -5, 5);
+    if (d.trust) r.trust = clamp(r.trust + d.trust, -5, 5);
+    if (d.jeal) r.jeal = clamp(r.jeal + d.jeal, 0, 5);
+  }
+
+  feel(id: string, e: Emotion) {
+    this.world.chars[id].emotion = e;
+  }
+
+  partner(id: string) {
+    return partnerOf(this.world, id);
+  }
+
+  /** Record an event. Witnesses default to every character present. */
+  emit(
+    type: string,
+    actor: string,
+    opts: Partial<Pick<StoryEvent, 'target' | 'other' | 'data' | 'quiet' | 'witnesses'>> = {},
+  ): StoryEvent {
+    const ev: StoryEvent = {
+      id: `${this.panel}.${this.seq++}`,
+      type,
+      panel: this.panel,
+      actor,
+      witnesses: opts.witnesses ?? [...this.actors],
+      ...(opts.target !== undefined && { target: opts.target }),
+      ...(opts.other !== undefined && { other: opts.other }),
+      ...(opts.data !== undefined && { data: opts.data }),
+      ...(opts.quiet && { quiet: true }),
+    };
+    this.events.push(ev);
+    this.world.events.push(ev);
+    for (const p of [ev.actor, ev.target, ev.other]) {
+      if (p && this.world.chars[p]) addUnique(this.world.chars[p].history, ev.id);
+    }
+    for (const w of ev.witnesses) this.learn(w, ev.id);
+    return ev;
+  }
+
+  /** A character learns a fact (no-op if already known). */
+  learn(who: string, factId: string) {
+    const c = this.world.chars[who];
+    if (!c || c.knows.includes(factId)) return;
+    c.knows.push(factId);
+    (this.learned[who] ??= []).push(factId);
+  }
+
+  fact(id: string): StoryEvent | undefined {
+    return this.world.events.find((e) => e.id === id);
+  }
+}
