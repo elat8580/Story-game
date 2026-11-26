@@ -81,7 +81,9 @@ export function canFallFor(ctx: PanelContext, a: string, b: string): boolean {
   // Mortals do not fall for Death itself.
   if (ctx.db.characters[b].species === 'death' && ca.alive && !ctx.has(a, 'immortal') && !ctx.has(a, 'undead')) return false;
   // Monstrous looks scare off first-sight love; kindness looks deeper.
-  if (cb.curses.includes('beast_form') && !ctx.has(a, 'kind') && !ctx.has(a, 'wise')) return r.trust >= 3;
+  const monstrous = cb.curses.includes('beast_form') || cb.flags.includes('monster');
+  const unafraid = ctx.has(a, 'kind') || ctx.has(a, 'wise') || ctx.has(a, 'undead') || ca.flags.includes('monster');
+  if (monstrous && !unafraid) return r.trust >= 3;
   switch (def.loveStyle) {
     case 'instant':
       return true;

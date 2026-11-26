@@ -389,3 +389,47 @@ Object.assign(MORE_ART, {
   heaven: Heaven,
   abandoned_house: AbandonedHouse,
 });
+
+function DragonCave({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill="#1a0c08" />
+      <path d="M0 100 V30 Q20 6 50 14 Q80 0 110 12 Q140 4 160 26 V100 Z" fill={p.sky} />
+      {[[24, 30], [60, 22], [100, 20], [136, 30]].map(([x, y], i) => (
+        <path key={i} d={`M${x - 6} ${y} l6 14 l6 -14`} fill="#2a140c" />
+      ))}
+      <rect x={0} y={78} width={160} height={22} fill={p.ground} />
+      {Array.from({ length: 18 }, (_, i) => (
+        <circle key={i} cx={56 + ((i * 13) % 56)} cy={74 + (i % 3) * 3} r={3} fill={p.accent} stroke="#8a5a10" strokeWidth={0.4} />
+      ))}
+      <path d="M48 80 Q84 56 120 80 Z" fill={p.accent} opacity={0.85} stroke="#8a5a10" strokeWidth={0.6} />
+      <circle cx={84} cy={60} r={28} fill={p.accent} opacity={0.12} />
+    </>
+  );
+}
+
+function VampireManor({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <circle cx={126} cy={18} r={9} fill="#e8e3d6" />
+      <path d="M118 14 l-8 -4 l4 4 l-6 2 l6 0 Z M136 22 l8 -3 l-3 4 l5 2 l-6 0 Z" fill="#000" />
+      {[20, 140].map((x) => (
+        <path key={x} d={`M${x - 12} 76 V24 Q${x} 6 ${x + 12} 24 V76 Z`} fill="#3a1424" stroke={INK} strokeWidth={0.7} />
+      ))}
+      <rect x={0} y={76} width={160} height={24} fill={p.ground} />
+      <path d="M60 100 L66 76 H94 L100 100 Z" fill={p.accent} opacity={0.8} />
+      <path d="M44 20 Q80 4 116 20" fill="none" stroke="#5a1424" strokeWidth={3} />
+      {[56, 80, 104].map((x) => (
+        <g key={x}>
+          <path d={`M${x - 6} 30 h12 v4 h-12 Z`} fill="#c9a227" />
+          {[-4, 0, 4].map((d) => (
+            <path key={d} d={`M${x + d} 30 q1.5 -3 0 -5 q-1.5 2 0 5 Z`} fill="#f2c94c" />
+          ))}
+        </g>
+      ))}
+    </>
+  );
+}
+
+Object.assign(MORE_ART, { dragon_cave: DragonCave, vampire_manor: VampireManor });

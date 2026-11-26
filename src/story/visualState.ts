@@ -128,6 +128,22 @@ export const EVENT_VISUALS: Record<string, Rule> = {
   ascended: { actor: 'shine', mood: 'peace' },
   turned_away: { actor: 'crack' },
   drank_draught: { actor: 'swirl' },
+  // chapter 7
+  hid_from_sun: { actor: 'run' },
+  frightened: { actor: 'sweat', target: 'exclaim' },
+  lost_the_way: { actor: 'sweat' },
+  tiptoed: { actor: 'sweat' },
+  took_treasure: { actor: 'sparkle', target: 'exclaim' },
+  dragon_woke: { actor: 'storm', target: 'sweat', mood: 'danger' },
+  dragon_took_crown: { actor: 'sparkle', target: 'crack' },
+  found_courage: { actor: 'shine', mood: 'celebration' },
+  fled_dragon: { actor: 'run' },
+  dragon_tamed: { actor: 'hearts', target: 'sparkle', other: 'shine', mood: 'peace' },
+  dragon_driven_off: { actor: 'shine', target: 'run', mood: 'celebration' },
+  fled_manor: { actor: 'run' },
+  hospitality: { actor: 'sparkle', target: 'blush' },
+  found_map: { actor: 'exclaim' },
+  revealed_good: { actor: 'shine', target: 'hearts', mood: 'peace' },
 };
 
 /** Mood priority: the most dramatic event of the panel decides. */

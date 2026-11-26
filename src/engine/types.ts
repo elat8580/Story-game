@@ -170,7 +170,8 @@ export type SceneTag =
   | 'monster'
   | 'justice'
   | 'time'
-  | 'infernal';
+  | 'infernal'
+  | 'day';
 
 export interface SceneDef {
   id: string;

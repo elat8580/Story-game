@@ -11,6 +11,7 @@ import { royal } from './royal';
 import { secrets } from './secrets';
 import { magic } from './magic';
 import { death } from './death';
+import { monsters } from './monsters';
 
 export const MODULES: RuleModule[] = [
   romance,
@@ -19,6 +20,7 @@ export const MODULES: RuleModule[] = [
   secrets,
   magic,
   death,
+  monsters,
 ];
 
 const merge = <T,>(pick: (m: RuleModule) => Record<string, T> | undefined) =>

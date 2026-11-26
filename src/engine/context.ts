@@ -13,6 +13,8 @@ export class PanelContext {
   readonly firstMeet = new Set<string>();
   /** Scratch flags for handlers that must run at most once per panel. */
   readonly once = new Set<string>();
+  /** Relations as they were when the panel began (before any rule ran). */
+  readonly startRel: Record<string, Record<string, { aff: number; trust: number }>>;
   private seq = 0;
 
   constructor(
@@ -25,13 +27,19 @@ export class PanelContext {
     readonly items: string[],
     /** Events emitted in this panel. */
     readonly events: StoryEvent[] = [],
-  ) {}
+  ) {
+    this.startRel = Object.fromEntries(
+      Object.values(world.chars).map((c) => [c.id, Object.fromEntries(Object.entries(c.rel).map(([k, r]) => [k, { aff: r.aff, trust: r.trust }]))]),
+    );
+  }
 
   def(id: string): CharacterDef {
     return this.db.characters[id];
   }
 
   has(id: string, t: Trait): boolean {
+    if (t === 'brave' && this.world.chars[id]?.flags.includes('courageous')) return true;
+    if (t === 'cowardly' && this.world.chars[id]?.flags.includes('courageous')) return false;
     return this.db.characters[id].traits.includes(t);
   }
 
@@ -45,7 +53,10 @@ export class PanelContext {
 
   /** Present characters who can take part (not under a sleeping or stone curse). */
   awake(): string[] {
-    return this.actors.filter((a) => !this.world.chars[a].curses.some((c) => c === 'eternal_sleep' || c === 'stone'));
+    return this.actors.filter((a) => {
+      const c = this.world.chars[a];
+      return !c.curses.some((x) => x === 'eternal_sleep' || x === 'stone') && !c.flags.includes('asleep');
+    });
   }
 
   /** All ordered pairs of distinct present, awake characters, deterministic order. */

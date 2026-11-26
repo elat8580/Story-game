@@ -167,4 +167,10 @@ export const EVENT_SFX: Record<string, Sfx> = {
   fate_averted: 'magic',
   funeral_mistake: 'deny',
   ascended: 'magic',
+  dragon_woke: 'thunder',
+  found_courage: 'fanfare',
+  dragon_driven_off: 'fanfare',
+  dragon_tamed: 'magic',
+  frightened: 'danger',
+  revealed_good: 'fanfare',
 };

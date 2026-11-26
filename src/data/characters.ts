@@ -72,11 +72,11 @@ export const CHARACTERS: CharacterDef[] = [
     portrait: { skin: '#c99ab5', hair: { style: 'long', color: '#5a0d2e' }, outfit: { style: 'gown', color: '#250b1d', accent: '#d94c7a' }, headwear: 'horns', accessory: 'wings', build: 'slim', eyes: '#ff5c8a' },
   }),
   C({
-    id: 'dracula', traits: ['undead', 'lonely', 'romantic', 'proud'], role: 'noble', species: 'vampire', loveStyle: 'instant', motivation: 'companionship',
+    id: 'dracula', traits: ['undead', 'lonely', 'romantic', 'proud'], role: 'noble', species: 'vampire', loveStyle: 'slow', motivation: 'companionship',
     portrait: { skin: '#dfe1ea', hair: { style: 'slick', color: '#0b0b10' }, outfit: { style: 'cloak', color: '#121218', accent: '#9e1020' }, headwear: 'none', accessory: 'fangs', build: 'tall', eyes: '#c4182b' },
   }),
   C({
-    id: 'fenrir', traits: ['beastly', 'loyal', 'vengeful'], role: 'creature', species: 'werewolf', loveStyle: 'slow', motivation: 'pack',
+    id: 'fenrir', traits: ['beastly', 'loyal', 'vengeful', 'brave'], role: 'creature', species: 'werewolf', loveStyle: 'slow', motivation: 'pack',
     portrait: { skin: '#7b6a5a', hair: { style: 'wild', color: '#4a3b2f' }, outfit: { style: 'rags', color: '#5b4a3a', accent: '#a38b6b' }, headwear: 'none', accessory: 'tail', build: 'broad', head: 'wolf', eyes: '#f2c14e' },
   }),
   C({
@@ -124,7 +124,7 @@ export const CHARACTERS: CharacterDef[] = [
     portrait: { skin: '#f5e1cc', hair: { style: 'curly', color: '#f7e7a1' }, outfit: { style: 'robe', color: '#f4f1ea', accent: '#e0b84c' }, headwear: 'halo', accessory: 'wings', build: 'tall' },
   }),
   C({
-    id: 'beast', traits: ['beastly', 'proud', 'lonely'], role: 'noble', species: 'beast', loveStyle: 'slow', motivation: 'redemption',
+    id: 'beast', traits: ['beastly', 'proud', 'lonely', 'brave'], role: 'noble', species: 'beast', loveStyle: 'slow', motivation: 'redemption',
     portrait: { skin: '#6e4b33', hair: { style: 'wild', color: '#3b2717' }, outfit: { style: 'coat', color: '#2b3f7a', accent: '#d4af37' }, headwear: 'horns', accessory: 'cape', build: 'broad', head: 'beast', eyes: '#f0c14b' },
   }),
   C({
