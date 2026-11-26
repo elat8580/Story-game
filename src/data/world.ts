@@ -45,6 +45,10 @@ export const SCENES: SceneDef[] = [
   { id: 'prison', rule: 'prison', tags: ['justice', 'private'], palette: { sky: '#3d4048', ground: '#2b2d33', accent: '#c9b48a' } },
   { id: 'detective_office', rule: 'detective_office', tags: ['justice', 'calm'], palette: { sky: '#6b5a44', ground: '#4a3a2a', accent: '#e8c860' } },
   { id: 'crime_scene', rule: 'crime_scene', tags: ['justice'], palette: { sky: '#2e3440', ground: '#3b3540', accent: '#e8c860' } },
+  // Chapter 9
+  { id: 'time_portal', rule: 'time_portal', tags: ['time', 'magic'], palette: { sky: '#14213d', ground: '#1f2a44', accent: '#47e0d0' } },
+  { id: 'alt_reality', rule: 'alt_reality', tags: ['time'], palette: { sky: '#3c2f6b', ground: '#5b3a8a', accent: '#f6e27a' } },
+  { id: 'crossroads', rule: 'crossroads', tags: ['time', 'calm'], palette: { sky: '#d9b88f', ground: '#8a7a5a', accent: '#5a3b22' } },
   // Chapter 7
   { id: 'dragon_cave', rule: 'dragon_cave', tags: ['monster', 'danger'], palette: { sky: '#3a1a12', ground: '#5a2a1a', accent: '#f2b33d' } },
   { id: 'vampire_manor', rule: 'vampire_manor', tags: ['romantic', 'private', 'monster'], palette: { sky: '#1a0f1e', ground: '#2a1424', accent: '#c4182b' } },

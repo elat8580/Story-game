@@ -159,6 +159,18 @@ export const EVENT_VISUALS: Record<string, Rule> = {
   wrongly_convicted: { actor: 'exclaim', target: 'crack', mood: 'ruined' },
   prison_visit: { actor: 'speech', target: 'blush' },
   freed_innocent: { actor: 'shine', mood: 'celebration' },
+  // chapter 9
+  prevented: { actor: 'shine', target: 'sweat', mood: 'peace' },
+  time_guarded: { actor: 'exclaim' },
+  portal_closed: { actor: 'sweat' },
+  time_rewound: { actor: 'swirl', mood: 'danger' },
+  time_loop: { actor: 'swirl', mood: 'storm' },
+  reality_closed: { actor: 'sweat' },
+  stayed_behind: { actor: 'sweat' },
+  met_other_self: { actor: 'swirl', target: 'sparkle', mood: 'peace' },
+  road_unclear: { actor: 'sweat' },
+  destiny_changed: { actor: 'shine', target: 'sparkle', mood: 'celebration' },
+  recognized_loop: { actor: 'exclaim' },
 };
 
 /** Mood priority: the most dramatic event of the panel decides. */

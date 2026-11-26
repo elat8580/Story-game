@@ -268,7 +268,7 @@ export function breakupInitiator(ctx: PanelContext, a: string, b: string) {
 
 /** Facts worth retelling (gossip, town news, letters). Secrets and trivia are not. */
 export function isNotable(e: StoryEvent | undefined) {
-  return !!e && !e.quiet && !e.data?.secret && e.type !== 'gossip_spread' && e.type !== 'news_spread';
+  return !!e && !e.quiet && !e.data?.secret && !e.data?.erased && e.type !== 'gossip_spread' && e.type !== 'news_spread';
 }
 
 /** Share every notable fact known by `sources` with `listeners`. Returns the first teller, if any. */

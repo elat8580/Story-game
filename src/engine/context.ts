@@ -27,6 +27,8 @@ export class PanelContext {
     readonly items: string[],
     /** Events emitted in this panel. */
     readonly events: StoryEvent[] = [],
+    /** The world as it was before panel 1 (for time travel). */
+    readonly origin?: WorldState,
   ) {
     this.startRel = Object.fromEntries(
       Object.values(world.chars).map((c) => [c.id, Object.fromEntries(Object.entries(c.rel).map(([k, r]) => [k, { aff: r.aff, trust: r.trust }]))]),
@@ -100,9 +102,10 @@ export class PanelContext {
       witnesses: opts.witnesses ?? [...this.actors],
       ...(opts.target !== undefined && { target: opts.target }),
       ...(opts.other !== undefined && { other: opts.other }),
-      ...((opts.data !== undefined || this.scene.tags.includes('private')) && {
+      ...((opts.data !== undefined || this.scene.tags.includes('private') || this.world.notes.loops) && {
         data: {
           ...(this.scene.tags.includes('private') && { secret: true }),
+          ...(this.world.notes.loops && { timeline: this.world.notes.loops.length }),
           ...(opts.data ?? {}),
         },
       }),

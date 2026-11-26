@@ -116,7 +116,7 @@ export function runReactions(ctx: PanelContext, cur: ReactionCursor, reactions: 
         cur.facts.add(key);
         progressed = true;
         const f = ctx.fact(fid);
-        if (f) for (const r of reactions) r(ctx, who, f);
+        if (f && !f.data?.erased) for (const r of reactions) r(ctx, who, f);
       }
     }
     if (!progressed) return;

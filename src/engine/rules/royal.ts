@@ -14,7 +14,15 @@ const isThief = (ctx: PanelContext, x: string) =>
 
 /** Guards: loyal or honest people who would stop a crime against someone else. */
 const guardAgainst = (ctx: PanelContext, thief: string, victim: string) =>
-  ctx.actors.find((g) => g !== thief && g !== victim && (ctx.has(g, 'loyal') || ctx.has(g, 'honest')) && !isThief(ctx, g));
+  ctx.actors.find((g) => g !== thief && g !== victim && (ctx.has(g, 'loyal') || ctx.has(g, 'honest')) && !isThief(ctx, g)) ??
+  ctx.actors.find((g) => g !== thief && forewarned(ctx, g, thief));
+
+/** Remembers (from an erased timeline) this thief stealing. */
+export const forewarned = (ctx: PanelContext, who: string, thief: string) =>
+  ctx.world.chars[who].knows.some((f) => {
+    const e = ctx.fact(f);
+    return !!e?.data?.erased && e.actor === thief && e.type.startsWith('stole_');
+  });
 
 export function crown(ctx: PanelContext, to: string | null, from: string | null) {
   ctx.world.objects.crown = to;
@@ -89,6 +97,7 @@ export const royal: RuleModule = {
           ctx.adjust(holder, guard, { trust: 2, aff: 1 });
           ctx.feel(thief, 'fear');
           ctx.emit('theft_foiled', guard, { target: thief, other: holder });
+          if (forewarned(ctx, guard, thief)) ctx.emit('prevented', guard, { target: thief, other: holder });
           continue;
         }
         steal(ctx, thief, holder, 'stole_crown', object);

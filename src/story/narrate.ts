@@ -9,6 +9,7 @@ export function captionOf(e: StoryEvent): { key: string; ids: Record<string, str
   if (e.type === 'accused' && e.data?.truthful) key = 'event.accused_truthful';
   if (e.type === 'cursed' && e.data?.mistaken) key = 'event.cursed_mistaken';
   if (e.type === 'named_culprit' && e.data?.truthful === false) key = 'event.named_culprit_false';
+  if (e.type === 'met_other_self' && e.data?.change && e.data.change !== 'insight') key = `event.met_other_self_${e.data.change}`;
   if (e.type === 'curse_broken' && e.data?.how) key = `event.curse_broken_${e.data.how}`;
   const ids: Record<string, string> = { a: e.actor };
   if (e.target) ids.b = e.target;

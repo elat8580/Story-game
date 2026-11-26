@@ -180,4 +180,10 @@ export const EVENT_SFX: Record<string, Sfx> = {
   convicted: 'thunder',
   wrongly_convicted: 'break',
   freed_innocent: 'fanfare',
+  time_rewound: 'magic',
+  time_loop: 'thunder',
+  prevented: 'fanfare',
+  met_other_self: 'magic',
+  destiny_changed: 'fanfare',
+  recognized_loop: 'magic',
 };

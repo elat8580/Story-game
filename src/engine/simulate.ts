@@ -39,7 +39,7 @@ export function simulate(level: LevelDef, board: Board, db: ContentDB): Simulati
     } else if (actors.length === 0) {
       skipped.push({ panel: i, reason: 'no_actors' });
     } else {
-      const ctx = new PanelContext(world, db, i, db.scenes[panel.scene], actors, items);
+      const ctx = new PanelContext(world, db, i, db.scenes[panel.scene], actors, items, [], initial);
       runPanel(ctx);
       panelEvents.push(ctx.events);
       snapshots.push(cloneWorld(world));

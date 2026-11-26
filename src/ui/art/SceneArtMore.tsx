@@ -518,3 +518,59 @@ function CrimeScene({ p }: P) {
 }
 
 Object.assign(MORE_ART, { court: Court, prison: Prison, detective_office: DetectiveOffice, crime_scene: CrimeScene });
+
+function TimePortal({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {Array.from({ length: 24 }, (_, i) => (
+        <circle key={i} cx={(i * 41) % 160} cy={(i * 29) % 100} r={0.7} fill="#fff" />
+      ))}
+      <rect x={0} y={82} width={160} height={18} fill={p.ground} />
+      {[30, 24, 18, 12, 6].map((r, i) => (
+        <ellipse key={r} cx={80} cy={48} rx={r} ry={r * 1.2} fill="none" stroke={p.accent} strokeWidth={1.4 - i * 0.15} opacity={0.4 + i * 0.12} />
+      ))}
+      <circle cx={80} cy={48} r={5} fill="#fff" opacity={0.9} />
+      <circle cx={80} cy={48} r={12} fill="none" stroke="#c9a227" strokeWidth={1} />
+      <path d="M80 40 V48 L86 52" stroke="#c9a227" strokeWidth={1.4} fill="none" />
+      {[0, 1, 2, 3].map((i) => (
+        <path key={i} d={`M${40 + i * 26} 82 v-6 h6 v6`} fill="#3a4a6a" stroke={INK} strokeWidth={0.5} />
+      ))}
+    </>
+  );
+}
+
+function AltReality({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <path d="M0 70 Q40 50 80 70 T160 66 V100 H0 Z" fill={p.ground} />
+      <path d="M0 30 Q40 50 80 30 T160 34 V0 H0 Z" fill="#5b3a8a" opacity={0.7} />
+      {[30, 80, 130].map((x, i) => (
+        <g key={x}>
+          <path d={`M${x} 70 v-16 l-8 -10 h16 l-8 10`} fill="#efe1c4" stroke={INK} strokeWidth={0.6} />
+          <path d={`M${x} 30 v16 l-8 10 h16 l-8 -10`} fill="#efe1c4" stroke={INK} strokeWidth={0.6} opacity={0.75} />
+          <circle cx={x + (i - 1) * 4} cy={50} r={2} fill={p.accent} />
+        </g>
+      ))}
+      <path d="M0 50 H160" stroke={p.accent} strokeWidth={0.8} strokeDasharray="4 3" />
+    </>
+  );
+}
+
+function Crossroads({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <rect x={0} y={56} width={160} height={44} fill={p.ground} />
+      <path d="M70 100 L76 56 H84 L90 100 Z M0 80 Q40 74 76 62 L84 62 Q120 74 160 80 V88 Q120 82 84 70 L76 70 Q40 82 0 88 Z" fill="#c9b48a" />
+      <rect x={78} y={24} width={4} height={40} fill={p.accent} stroke={INK} strokeWidth={0.5} />
+      <path d="M82 28 h24 l5 4 l-5 4 h-24 Z" fill="#c69c6d" stroke={INK} strokeWidth={0.6} />
+      <path d="M78 40 h-24 l-5 4 l5 4 h24 Z" fill="#c69c6d" stroke={INK} strokeWidth={0.6} />
+      <path d="M82 50 h18 l4 3 l-4 3 h-18 Z" fill="#c69c6d" stroke={INK} strokeWidth={0.6} />
+      <circle cx={130} cy={20} r={10} fill="#f7a76a" opacity={0.8} />
+    </>
+  );
+}
+
+Object.assign(MORE_ART, { time_portal: TimePortal, alt_reality: AltReality, crossroads: Crossroads });
