@@ -101,7 +101,10 @@ export class PanelContext {
       ...(opts.target !== undefined && { target: opts.target }),
       ...(opts.other !== undefined && { other: opts.other }),
       ...((opts.data !== undefined || this.scene.tags.includes('private')) && {
-        data: { ...(opts.data ?? {}), ...(this.scene.tags.includes('private') && { secret: true }) },
+        data: {
+          ...(this.scene.tags.includes('private') && { secret: true }),
+          ...(opts.data ?? {}),
+        },
       }),
       ...(opts.quiet && { quiet: true }),
     };

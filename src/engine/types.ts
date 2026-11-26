@@ -145,6 +145,8 @@ export interface CharacterDef {
   loveStyle: LoveStyle;
   /** Default motivation key (localised under motive.<key>). */
   motivation: string;
+  /** Office that gives special powers in justice scenes. */
+  office?: 'judge' | 'detective';
   portrait: PortraitSpec;
 }
 

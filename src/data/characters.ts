@@ -84,7 +84,7 @@ export const CHARACTERS: CharacterDef[] = [
     portrait: { skin: '#c4472c', hair: { style: 'bald', color: '#000' }, outfit: { style: 'rags', color: '#9c3220', accent: '#f2b33d' }, headwear: 'none', accessory: 'wings', build: 'broad', head: 'dragon', eyes: '#ffe066' },
   }),
   C({
-    id: 'blake', traits: ['wise', 'curious', 'honest'], role: 'official', species: 'human', loveStyle: 'slow', motivation: 'truth',
+    id: 'blake', traits: ['wise', 'curious', 'honest'], role: 'official', species: 'human', loveStyle: 'slow', motivation: 'truth', office: 'detective',
     portrait: { skin: '#e7c3a2', hair: { style: 'short', color: '#4b3a2a' }, outfit: { style: 'coat', color: '#8a6a3c', accent: '#3d2b1a' }, headwear: 'deerstalker', accessory: 'pipe', build: 'regular' },
   }),
   C({
@@ -96,7 +96,7 @@ export const CHARACTERS: CharacterDef[] = [
     portrait: { skin: '#e8bf98', hair: { style: 'wild', color: '#d4a12a' }, outfit: { style: 'coat', color: '#a7472a', accent: '#3a6b4a' }, headwear: 'cap', accessory: 'none', build: 'slim' },
   }),
   C({
-    id: 'arthur', traits: ['proud', 'greedy'], role: 'official', species: 'human', loveStyle: 'status', motivation: 'gold',
+    id: 'arthur', traits: ['proud', 'greedy'], role: 'official', species: 'human', loveStyle: 'status', motivation: 'gold', office: 'judge',
     portrait: { skin: '#eac7aa', hair: { style: 'curly', color: '#f2f2f2' }, outfit: { style: 'robe', color: '#15151b', accent: '#b02a2a' }, headwear: 'wig', accessory: 'gavel', build: 'broad' },
   }),
   C({

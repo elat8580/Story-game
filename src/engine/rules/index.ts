@@ -12,6 +12,7 @@ import { secrets } from './secrets';
 import { magic } from './magic';
 import { death } from './death';
 import { monsters } from './monsters';
+import { crime } from './crime';
 
 export const MODULES: RuleModule[] = [
   romance,
@@ -21,6 +22,7 @@ export const MODULES: RuleModule[] = [
   magic,
   death,
   monsters,
+  crime,
 ];
 
 const merge = <T,>(pick: (m: RuleModule) => Record<string, T> | undefined) =>
@@ -32,6 +34,7 @@ const REACTIONS: Reaction[] = MODULES.flatMap((m) => m.reactions ?? []);
 const VIOLATIONS: Violation[] = MODULES.flatMap((m) => m.violations ?? []);
 const AFTER: SceneHandler[] = MODULES.flatMap((m) => m.afterScene ?? []);
 const BEFORE: SceneHandler[] = MODULES.flatMap((m) => m.beforeScene ?? []);
+const AFTER_REACT: SceneHandler[] = MODULES.flatMap((m) => m.afterReactions ?? []);
 
 /** Run one complete panel. Mutates ctx.world. */
 export function runPanel(ctx: PanelContext) {
@@ -49,6 +52,8 @@ export function runPanel(ctx: PanelContext) {
   const cur: ReactionCursor = { events: 0, facts: new Set() };
   runReactions(ctx, cur, REACTIONS, VIOLATIONS);
   updateFriendships(ctx);
+  runReactions(ctx, cur, REACTIONS, VIOLATIONS);
+  for (const h of AFTER_REACT) h(ctx);
   runReactions(ctx, cur, REACTIONS, VIOLATIONS);
 }
 

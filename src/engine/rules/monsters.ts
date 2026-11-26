@@ -70,10 +70,12 @@ export const monsters: RuleModule = {
         ctx.emit('dragon_woke', dragon, { target: waker });
       }
       // A dragon covets crowns.
-      const crownHolder = ctx.world.objects.crown;
-      if (crownHolder && explorers.includes(crownHolder)) {
-        ctx.world.objects.crown = dragon;
-        ctx.emit('dragon_took_crown', dragon, { target: crownHolder });
+      for (const object of ['crown', 'jewel']) {
+        const holder = ctx.world.objects[object];
+        if (holder && explorers.includes(holder)) {
+          ctx.world.objects[object] = dragon;
+          ctx.emit(`dragon_took_${object}`, dragon, { target: holder });
+        }
       }
       if (!ctx.has(explorers[0], 'brave') && !explorers.some((x) => ctx.has(x, 'brave'))) {
         const coward = explorers.find((c) => ctx.has(c, 'cowardly') && explorers.some((y) => y !== c && ctx.rel(c, y).love));

@@ -33,15 +33,16 @@ function setRuler(ctx: PanelContext, who: string, rightful: boolean) {
 }
 
 /** Take something from its holder; theft by family is a betrayal. */
-function steal(ctx: PanelContext, thief: string, holder: string, how: 'stole_crown' | 'lost_wager') {
-  ctx.world.objects.crown = thief;
-  ctx.feel(thief, how === 'stole_crown' ? 'joy' : 'joy');
+function steal(ctx: PanelContext, thief: string, holder: string, how: 'stole_crown' | 'lost_wager', object = 'crown') {
+  ctx.world.objects[object] = thief;
+  ctx.feel(thief, 'joy');
   ctx.feel(holder, how === 'stole_crown' ? 'neutral' : 'anger');
   const night = how === 'stole_crown';
+  const type = night ? `stole_${object}` : how;
   const unseen = night ? { witnesses: ctx.actors.filter((x) => x !== holder) } : {};
-  ctx.emit(how, thief, { target: holder, data: { crime: night, ...(night && { secret: true }) }, ...unseen });
+  ctx.emit(type, thief, { target: holder, data: { crime: night, object, ...(night && { secret: true }) }, ...unseen });
   if (isFamily(ctx, thief, holder)) ctx.emit('betrayed', thief, { target: holder, data: { secret: true, crime: true }, ...unseen });
-  if (night) ctx.emit('crown_missing', holder, { witnesses: [holder] });
+  if (night) ctx.emit(`${object}_missing`, holder, { witnesses: [holder], data: { secret: false, object } });
 }
 
 export const royal: RuleModule = {
@@ -73,23 +74,26 @@ export const royal: RuleModule = {
 
     /** Night at the castle: the trusted can steal — unless a guard is awake. */
     castle(ctx) {
-      const holder = ctx.world.objects.crown;
-      if (!holder || !ctx.present(holder)) return;
-      const thief = ctx.actors.find((x) => x !== holder && isThief(ctx, x) && ctx.rel(holder, x).trust >= 1);
-      if (!thief) {
-        const known = ctx.actors.find((x) => x !== holder && isThief(ctx, x));
-        if (known) ctx.emit('kept_distance', holder, { target: known });
+      for (const object of ['crown', 'jewel']) {
+        const holder = ctx.world.objects[object];
+        if (!holder || !ctx.present(holder)) continue;
+        const thief = ctx.actors.find((x) => x !== holder && isThief(ctx, x) && ctx.rel(holder, x).trust >= 1);
+        if (!thief) {
+          const known = ctx.actors.find((x) => x !== holder && isThief(ctx, x));
+          if (known) ctx.emit('kept_distance', holder, { target: known });
+          continue;
+        }
+        const guard = guardAgainst(ctx, thief, holder);
+        if (guard) {
+          ctx.adjust(holder, thief, { trust: -3, aff: -2 });
+          ctx.adjust(holder, guard, { trust: 2, aff: 1 });
+          ctx.feel(thief, 'fear');
+          ctx.emit('theft_foiled', guard, { target: thief, other: holder });
+          continue;
+        }
+        steal(ctx, thief, holder, 'stole_crown', object);
         return;
       }
-      const guard = guardAgainst(ctx, thief, holder);
-      if (guard) {
-        ctx.adjust(holder, thief, { trust: -3, aff: -2 });
-        ctx.adjust(holder, guard, { trust: 2, aff: 1 });
-        ctx.feel(thief, 'fear');
-        ctx.emit('theft_foiled', guard, { target: thief, other: holder });
-        return;
-      }
-      steal(ctx, thief, holder, 'stole_crown');
     },
 
     /** Secrets and schemes: the manipulative bend the naive; nothing said here leaks. */

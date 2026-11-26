@@ -433,3 +433,88 @@ function VampireManor({ p }: P) {
 }
 
 Object.assign(MORE_ART, { dragon_cave: DragonCave, vampire_manor: VampireManor });
+
+function Court({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {[18, 142].map((x) => (
+        <rect key={x} x={x - 6} y={6} width={12} height={70} fill="#efe3c6" stroke={INK} strokeWidth={0.7} />
+      ))}
+      <rect x={52} y={8} width={56} height={22} fill={p.accent} stroke={INK} strokeWidth={0.7} />
+      <path d="M80 12 v14 M70 16 h20 M70 16 l-4 8 h8 Z M90 16 l-4 8 h8 Z" stroke="#e9c13b" strokeWidth={1.2} fill="none" />
+      <rect x={0} y={76} width={160} height={24} fill={p.ground} />
+      <rect x={46} y={46} width={68} height={30} fill="#5a3b22" stroke={INK} strokeWidth={0.8} />
+      <rect x={42} y={42} width={76} height={6} fill="#7a5233" stroke={INK} strokeWidth={0.6} />
+      <rect x={10} y={66} width={26} height={12} fill="#7a5233" stroke={INK} strokeWidth={0.6} />
+      <rect x={124} y={66} width={26} height={12} fill="#7a5233" stroke={INK} strokeWidth={0.6} />
+    </>
+  );
+}
+
+function Prison({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {Array.from({ length: 5 }, (_, r) =>
+        Array.from({ length: 8 }, (_, c) => (
+          <rect key={`${r}-${c}`} x={c * 20 + (r % 2) * 10 - 10} y={r * 15} width={20} height={15} fill="none" stroke="#2b2d33" strokeWidth={1} />
+        )),
+      )}
+      <rect x={58} y={14} width={44} height={22} fill="#1d1f24" stroke={INK} strokeWidth={0.8} />
+      {[64, 72, 80, 88, 96].map((x) => (
+        <rect key={x} x={x - 1.2} y={14} width={2.4} height={22} fill="#8a8f99" />
+      ))}
+      <rect x={0} y={76} width={160} height={24} fill={p.ground} />
+      <path d="M0 76 h160" stroke="#8a8f99" strokeWidth={1} />
+      {Array.from({ length: 16 }, (_, i) => (
+        <rect key={i} x={i * 10 + 2} y={40} width={2.4} height={36} fill="#8a8f99" stroke={INK} strokeWidth={0.3} />
+      ))}
+      <rect x={0} y={40} width={160} height={3} fill="#6b707a" />
+    </>
+  );
+}
+
+function DetectiveOffice({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <rect x={100} y={10} width={44} height={36} fill="#9fb4d0" stroke={INK} strokeWidth={0.8} />
+      <path d="M122 10 v36 M100 28 h44" stroke={INK} strokeWidth={0.8} />
+      {Array.from({ length: 10 }, (_, i) => (
+        <path key={i} d={`M${104 + i * 4} 14 l-3 6`} stroke="#d9e2ee" strokeWidth={0.6} />
+      ))}
+      <rect x={14} y={12} width={40} height={28} fill="#c9a87a" stroke={INK} strokeWidth={0.6} />
+      <path d="M20 18 L34 30 L48 20 M34 30 V36" stroke="#a3222f" strokeWidth={0.8} fill="none" />
+      {[[20, 18], [34, 30], [48, 20]].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={1.6} fill="#a3222f" />
+      ))}
+      <rect x={0} y={74} width={160} height={26} fill={p.ground} />
+      <rect x={40} y={58} width={80} height={6} fill="#5a3b22" stroke={INK} strokeWidth={0.6} />
+      <circle cx={64} cy={54} r={4} fill="#efe3c6" stroke={INK} strokeWidth={0.5} />
+      <path d="M100 56 h10 v-8 l6 4" stroke={INK} strokeWidth={0.8} fill={p.accent} />
+    </>
+  );
+}
+
+function CrimeScene({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <rect x={0} y={64} width={160} height={36} fill={p.ground} />
+      <path d="M60 86 q-6 -10 2 -16 q4 -8 12 -2 q8 -4 10 4 q8 4 2 12 q-4 6 -12 4 q-8 4 -14 -2 Z" fill="none" stroke="#e8e3d6" strokeWidth={1.2} strokeDasharray="2 2" />
+      {[[30, 80], [110, 84], [130, 74]].map(([x, y], i) => (
+        <g key={i}>
+          <path d={`M${x} ${y} l-4 -8 h8 Z`} fill={p.accent} stroke={INK} strokeWidth={0.5} />
+          <text x={x} y={y - 2} fontSize={4} textAnchor="middle" fill={INK}>{i + 1}</text>
+        </g>
+      ))}
+      <path d="M0 40 L160 52" stroke={p.accent} strokeWidth={4} />
+      <path d="M0 40 L160 52" stroke={INK} strokeWidth={4} strokeDasharray="6 6" opacity={0.6} />
+      <circle cx={96} cy={30} r={8} fill="none" stroke="#c9d6e3" strokeWidth={1.6} />
+      <path d="M102 36 l8 8" stroke="#c9d6e3" strokeWidth={2.4} />
+    </>
+  );
+}
+
+Object.assign(MORE_ART, { court: Court, prison: Prison, detective_office: DetectiveOffice, crime_scene: CrimeScene });

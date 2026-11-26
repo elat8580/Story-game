@@ -52,6 +52,7 @@ export const EVENT_VISUALS: Record<string, Rule> = {
   wedding_not_ready: { actor: 'exclaim' },
   wedding_objection: { actor: 'exclaim', target: 'crack', other: 'crack', mood: 'ruined' },
   married: { actor: 'hearts', target: 'hearts', mood: 'celebration' },
+  wedding_no_couple: { actor: 'sweat' },
   argued: { actor: 'storm', target: 'storm', mood: 'storm' },
   reconcile_sabotaged: { actor: 'swirl', target: 'storm', other: 'storm' },
   reconciled: { actor: 'shine', target: 'shine', other: 'sparkle', mood: 'peace' },
@@ -144,6 +145,20 @@ export const EVENT_VISUALS: Record<string, Rule> = {
   hospitality: { actor: 'sparkle', target: 'blush' },
   found_map: { actor: 'exclaim' },
   revealed_good: { actor: 'shine', target: 'hearts', mood: 'peace' },
+  dragon_took_jewel: { actor: 'sparkle', target: 'crack' },
+  // chapter 8
+  stole_jewel: { actor: 'swirl', target: 'sweat' },
+  jewel_missing: { actor: 'exclaim' },
+  clue_found: { actor: 'exclaim', target: 'sweat' },
+  named_culprit: { actor: 'exclaim', target: 'sweat', mood: 'danger' },
+  no_judge: { actor: 'sweat' },
+  bribed: { actor: 'sparkle', target: 'swirl' },
+  acquitted: { actor: 'speech', target: 'sparkle' },
+  testified: { actor: 'shine', target: 'exclaim' },
+  convicted: { actor: 'exclaim', target: 'crack', mood: 'ruined' },
+  wrongly_convicted: { actor: 'exclaim', target: 'crack', mood: 'ruined' },
+  prison_visit: { actor: 'speech', target: 'blush' },
+  freed_innocent: { actor: 'shine', mood: 'celebration' },
 };
 
 /** Mood priority: the most dramatic event of the panel decides. */

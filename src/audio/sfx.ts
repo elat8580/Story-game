@@ -173,4 +173,11 @@ export const EVENT_SFX: Record<string, Sfx> = {
   dragon_tamed: 'magic',
   frightened: 'danger',
   revealed_good: 'fanfare',
+  stole_jewel: 'danger',
+  clue_found: 'magic',
+  named_culprit: 'thunder',
+  bribed: 'danger',
+  convicted: 'thunder',
+  wrongly_convicted: 'break',
+  freed_innocent: 'fanfare',
 };

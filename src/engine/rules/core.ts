@@ -23,6 +23,8 @@ export interface RuleModule {
   beforeScene?: SceneHandler[];
   /** Runs after scene + items, before the reaction cascade (e.g. curses ticking). */
   afterScene?: SceneHandler[];
+  /** Runs once the reaction cascade has settled (e.g. freeing the innocent after an arrest). */
+  afterReactions?: SceneHandler[];
 }
 
 export const ACTIVE = ['together', 'engaged', 'married'];

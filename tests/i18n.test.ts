@@ -42,3 +42,25 @@ describe('localisation', () => {
     }
   });
 });
+
+import { LEVELS } from '../src/data/levels';
+import { DB } from '../src/data/world';
+import { simulate } from '../src/engine/simulate';
+import { captionOf, visibleEvents } from '../src/story/narrate';
+import { EVENT_VISUALS } from '../src/story/visualState';
+
+describe('every event that actually happens in a reference story is presentable', () => {
+  it('has a caption in both languages and a visual', () => {
+    const seen = new Set<string>();
+    for (const l of LEVELS)
+      for (const b of [...l.solutions, ...l.counterexamples])
+        for (const e of visibleEvents(simulate(l, b, DB).final.events)) {
+          const { key } = captionOf(e);
+          seen.add(e.type);
+          expect(LOCALES.en[key], key).toBeTruthy();
+          expect(LOCALES.cs[key], key).toBeTruthy();
+          expect(EVENT_VISUALS[e.type], e.type).toBeDefined();
+        }
+    expect(seen.size).toBeGreaterThan(80);
+  });
+});

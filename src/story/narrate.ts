@@ -8,6 +8,7 @@ export function captionOf(e: StoryEvent): { key: string; ids: Record<string, str
   if (e.type === 'crowned' && e.data?.rightful === false) key = 'event.crowned_false';
   if (e.type === 'accused' && e.data?.truthful) key = 'event.accused_truthful';
   if (e.type === 'cursed' && e.data?.mistaken) key = 'event.cursed_mistaken';
+  if (e.type === 'named_culprit' && e.data?.truthful === false) key = 'event.named_culprit_false';
   if (e.type === 'curse_broken' && e.data?.how) key = `event.curse_broken_${e.data.how}`;
   const ids: Record<string, string> = { a: e.actor };
   if (e.target) ids.b = e.target;
@@ -16,6 +17,6 @@ export function captionOf(e: StoryEvent): { key: string; ids: Record<string, str
 }
 
 /** Event types that are simulated but never captioned. */
-export const QUIET_EVENTS = ['met', 'strolled', 'chatted', 'admired_view', 'embraced', 'too_bitter', 'wedding_no_couple', 'empty_court', 'whispers', 'married_into_royalty', 'lie_doubted', 'studied_together', 'brewed', 'kissed', 'visited_graves'];
+export const QUIET_EVENTS = ['met', 'strolled', 'chatted', 'admired_view', 'embraced', 'too_bitter', 'empty_court', 'whispers', 'married_into_royalty', 'lie_doubted', 'studied_together', 'brewed', 'kissed', 'visited_graves'];
 
 export const visibleEvents = (evs: StoryEvent[]) => evs.filter((e) => !e.quiet);

@@ -40,6 +40,11 @@ export const SCENES: SceneDef[] = [
   { id: 'church', rule: 'church', tags: ['holy', 'calm', 'day'], palette: { sky: '#e9e1cf', ground: '#a89574', accent: '#d9a92a' } },
   { id: 'afterlife_gate', rule: 'afterlife_gate', tags: ['death'], palette: { sky: '#1b2a3f', ground: '#2a3550', accent: '#9be7ff' } },
   { id: 'heaven', rule: 'heaven', tags: ['death', 'holy'], palette: { sky: '#fdf6e3', ground: '#e9eef6', accent: '#f2cf55' } },
+  // Chapter 8
+  { id: 'court', rule: 'court', tags: ['justice'], palette: { sky: '#d9cdb4', ground: '#6b4a2e', accent: '#7a1420' } },
+  { id: 'prison', rule: 'prison', tags: ['justice', 'private'], palette: { sky: '#3d4048', ground: '#2b2d33', accent: '#c9b48a' } },
+  { id: 'detective_office', rule: 'detective_office', tags: ['justice', 'calm'], palette: { sky: '#6b5a44', ground: '#4a3a2a', accent: '#e8c860' } },
+  { id: 'crime_scene', rule: 'crime_scene', tags: ['justice'], palette: { sky: '#2e3440', ground: '#3b3540', accent: '#e8c860' } },
   // Chapter 7
   { id: 'dragon_cave', rule: 'dragon_cave', tags: ['monster', 'danger'], palette: { sky: '#3a1a12', ground: '#5a2a1a', accent: '#f2b33d' } },
   { id: 'vampire_manor', rule: 'vampire_manor', tags: ['romantic', 'private', 'monster'], palette: { sky: '#1a0f1e', ground: '#2a1424', accent: '#c4182b' } },
