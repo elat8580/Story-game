@@ -1,5 +1,6 @@
 import type { Condition, EventPattern, LevelDef, Ref, SimulationResult, StoryEvent } from './types';
 import { pairKey, peekRel } from './world';
+import { motivationMet } from './motivation';
 
 type Bindings = Record<string, string>;
 
@@ -93,6 +94,7 @@ export function evaluate(c: Condition, env: EvalEnv, b: Bindings = {}): boolean 
     const n = w.events.filter((e) => matchEvent(e, c.count.event, b, env)).length;
     return n >= (c.count.min ?? 0) && n <= (c.count.max ?? Infinity);
   }
+  if ('satisfied' in c) return motivationMet(w, resolve(c.satisfied.who, b)) === c.satisfied.is;
   if ('event' in c) return w.events.some((e) => matchEvent(e, c.event, b, env));
   if ('before' in c) {
     const [p1, p2] = c.before;

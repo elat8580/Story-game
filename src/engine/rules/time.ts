@@ -93,6 +93,15 @@ export const time: RuleModule = {
 
     /** The crossroads of fate: with a wise guide, the doomed may choose another road. */
     crossroads(ctx) {
+      const narrator = ctx.awake().find((x) => ctx.has(x, 'meta'));
+      if (narrator) {
+        for (const x of ctx.everyone()) {
+          const f = ctx.world.chars[x].flags;
+          if (!f.includes('doomed') || !ctx.world.chars[x].alive) continue;
+          f.splice(f.indexOf('doomed'), 1);
+          ctx.emit('destiny_rewritten', narrator, { target: x, witnesses: ctx.witnessesFor(narrator, x) });
+        }
+      }
       const guide = ctx.awake().find((x) => ctx.has(x, 'wise'));
       for (const x of ctx.awake()) {
         const f = ctx.world.chars[x].flags;

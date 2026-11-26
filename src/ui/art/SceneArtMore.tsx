@@ -574,3 +574,43 @@ function Crossroads({ p }: P) {
 }
 
 Object.assign(MORE_ART, { time_portal: TimePortal, alt_reality: AltReality, crossroads: Crossroads });
+
+function Hell({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <path d="M0 0 H160 V24 Q140 34 120 22 T80 26 T40 20 T0 28 Z" fill="#1a0404" />
+      <rect x={0} y={70} width={160} height={30} fill={p.ground} />
+      {Array.from({ length: 9 }, (_, i) => (
+        <path key={i} d={`M${i * 18 + 4} 76 q4 -16 8 -6 q2 -14 6 0 q4 -10 4 6 Z`} fill={i % 2 ? p.accent : '#ffb347'} opacity={0.9} />
+      ))}
+      <path d="M50 70 L60 30 L70 70 Z M90 70 L100 22 L110 70 Z" fill="#2b0606" stroke={INK} strokeWidth={0.6} />
+      <rect width={160} height={100} fill={p.accent} opacity={0.08} />
+    </>
+  );
+}
+
+function DevilContract({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {[20, 140].map((x) => (
+        <g key={x}>
+          <rect x={x - 2} y={40} width={4} height={30} fill="#3a0a0a" />
+          <path d={`M${x} 32 q3 4 0 8 q-3 -4 0 -8 Z`} fill="#ff6a2a" />
+          <circle cx={x} cy={36} r={8} fill="#ff6a2a" opacity={0.18} />
+        </g>
+      ))}
+      <rect x={0} y={74} width={160} height={26} fill={p.ground} />
+      <rect x={46} y={58} width={68} height={6} fill="#3a0a0a" stroke={INK} strokeWidth={0.6} />
+      <path d="M58 26 h44 v34 l-4 -3 l-4 3 l-4 -3 l-4 3 l-4 -3 l-4 3 l-4 -3 l-4 3 l-4 -3 l-4 3 Z" fill="#efe1c4" stroke={INK} strokeWidth={0.7} />
+      {[32, 38, 44].map((y) => (
+        <path key={y} d={`M64 ${y} h32`} stroke="#7a1420" strokeWidth={0.8} />
+      ))}
+      <circle cx={90} cy={52} r={4} fill="#a3222f" />
+      <path d="M100 50 l14 -14" stroke={p.accent} strokeWidth={1.6} />
+    </>
+  );
+}
+
+Object.assign(MORE_ART, { hell: Hell, devil_contract: DevilContract });

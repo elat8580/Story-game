@@ -4,7 +4,7 @@ import type { Board, Condition, LevelDef } from './types';
  * Structural validation for levels coming from outside the codebase
  * (editor import, future DLC files). Semantic checks are done by the validator.
  */
-const COND_KEYS = ['all', 'any', 'not', 'exists', 'romance', 'friends', 'loves', 'emotion', 'alive', 'flag', 'initialRel', 'event', 'before', 'promise', 'initialRomance', 'role', 'ruler', 'holds', 'cursed', 'ghost', 'knows', 'count'];
+const COND_KEYS = ['all', 'any', 'not', 'exists', 'romance', 'friends', 'loves', 'emotion', 'alive', 'flag', 'initialRel', 'event', 'before', 'promise', 'initialRomance', 'role', 'ruler', 'holds', 'cursed', 'ghost', 'knows', 'count', 'satisfied'];
 const MODES = ['story', 'devil', 'achievement'];
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -75,6 +75,7 @@ export function checkCondition(c: unknown, path: string, errors: string[], vars:
       if (!isObj(v) || typeof v.object !== 'string') return errors.push(`${path}.holds: needs who, object`);
       if (v.who !== null) refs.push(v.who);
       break;
+    case 'satisfied':
     case 'cursed':
     case 'ghost':
       if (!isObj(v) || typeof v.is !== 'boolean') return errors.push(`${path}.${k}: needs who, is`);

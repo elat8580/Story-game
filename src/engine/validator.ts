@@ -80,6 +80,7 @@ export function validateLevel(level: LevelDef, db: ContentDB, opts: ValidatorOpt
     if ('cursed' in c) refs.push(c.cursed.who);
     if ('ghost' in c) refs.push(c.ghost.who);
     if ('knows' in c) refs.push(c.knows.who);
+    if ('satisfied' in c) refs.push(c.satisfied.who);
     for (const r of refs) if (!r.startsWith('$') && !level.cast.includes(r)) err(`condition references "${r}" not in cast`);
     if (c.hint && opts.locales) for (const [lang, dict] of Object.entries(opts.locales)) if (!dict[c.hint]) err(`missing ${lang} hint "${c.hint}"`);
   });

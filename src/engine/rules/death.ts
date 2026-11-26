@@ -29,6 +29,11 @@ export function die(ctx: PanelContext, x: string, by: string) {
   if (c.flags.includes('lonely')) addUnique(todo, 'lonely');
   c.ghost = todo.length > 0;
   ctx.emit('taken_by_death', by, { target: x, data: { ghost: c.ghost } });
+  for (const [obj, holder] of Object.entries(ctx.world.objects)) if (holder === x) ctx.world.objects[obj] = null;
+  if (ctx.world.ruler === x) {
+    ctx.world.ruler = null;
+    ctx.emit('throne_empty', x);
+  }
   if (c.ghost) ctx.emit('became_ghost', x, { data: { business: todo.join(',') } });
   // Loved ones who are present share a last moment.
   const beloved = ctx.actors.find((y) => y !== x && ctx.world.chars[y].alive && (loves(ctx, x, y) || loves(ctx, y, x)));

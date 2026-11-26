@@ -64,6 +64,11 @@ export const secretReactions: Reaction[] = [
     const list = (ctx.world.notes[key] ??= []);
     addUnique(list, who);
     if (list.length === 3) ctx.emit('lie_spiraled', f.actor, { target: victim, witnesses: ctx.witnessesFor(f.actor, victim) });
+    const everyone = ctx.everyone().filter((x) => x !== f.actor && x !== victim && ctx.world.chars[x].alive && !ctx.db.characters[x].traits.includes('immortal'));
+    if (!ctx.world.notes[`deceived:${f.id}`] && everyone.every((x) => list.includes(x))) {
+      ctx.world.notes[`deceived:${f.id}`] = ['1'];
+      ctx.emit('kingdom_deceived', f.actor, { target: victim, witnesses: ctx.witnessesFor(f.actor, victim) });
+    }
   },
   // A lie exposed: believers make amends, the liar is disgraced, the ruler frees the innocent.
   (ctx, who, f) => {

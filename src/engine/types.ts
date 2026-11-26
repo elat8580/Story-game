@@ -337,6 +337,7 @@ export type Condition = CondBase &
     | { ghost: { who: Ref; is: boolean } }
     | { knows: { who: Ref; event: EventPattern } }
     | { count: { event: EventPattern; min?: number; max?: number } }
+    | { satisfied: { who: Ref; is: boolean } }
     | { event: EventPattern }
     | { before: [EventPattern, EventPattern] }
     | { promise: { from?: Ref; to?: Ref; broken: boolean } }

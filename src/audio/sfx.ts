@@ -186,4 +186,10 @@ export const EVENT_SFX: Record<string, Sfx> = {
   met_other_self: 'magic',
   destiny_changed: 'fanfare',
   recognized_loop: 'magic',
+  kingdom_deceived: 'thunder',
+  deal_struck: 'danger',
+  soul_claimed: 'thunder',
+  soul_rescued: 'fanfare',
+  destiny_rewritten: 'fanfare',
+  temptation_resisted: 'magic',
 };

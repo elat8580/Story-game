@@ -171,6 +171,17 @@ export const EVENT_VISUALS: Record<string, Rule> = {
   road_unclear: { actor: 'sweat' },
   destiny_changed: { actor: 'shine', target: 'sparkle', mood: 'celebration' },
   recognized_loop: { actor: 'exclaim' },
+  // chapter 10
+  throne_empty: { mood: 'ruined' },
+  kingdom_deceived: { actor: 'swirl', target: 'crack', mood: 'storm' },
+  destiny_rewritten: { actor: 'shine', target: 'sparkle', mood: 'celebration' },
+  empty_contract: { actor: 'sweat' },
+  not_tempted: { actor: 'shine' },
+  temptation_resisted: { actor: 'shine', target: 'storm', other: 'sparkle', mood: 'peace' },
+  no_deal: { actor: 'storm' },
+  deal_struck: { actor: 'aura', target: 'swirl', mood: 'danger' },
+  soul_rescued: { actor: 'shine', target: 'hearts', mood: 'celebration' },
+  soul_claimed: { actor: 'swirl', target: 'crack', mood: 'ruined' },
 };
 
 /** Mood priority: the most dramatic event of the panel decides. */
