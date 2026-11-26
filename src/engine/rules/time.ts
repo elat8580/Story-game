@@ -17,6 +17,7 @@ function rewind(ctx: PanelContext, travellers: string[]) {
   for (const e of w.events) e.data = { ...(e.data ?? {}), erased: true };
   const fresh = structuredClone(origin);
   w.chars = fresh.chars;
+  w.contracts = fresh.contracts;
   w.romances = fresh.romances;
   w.friendships = fresh.friendships;
   w.promises = fresh.promises;

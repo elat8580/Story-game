@@ -64,6 +64,11 @@ export function validateLevel(level: LevelDef, db: ContentDB, opts: ValidatorOpt
   const range = opts.panelRange?.[level.chapter];
   if (level.mode === 'story' && range && (level.panels < range[0] || level.panels > range[1]))
     err(`panel count ${level.panels} outside chapter range ${range[0]}–${range[1]}`);
+  if (level.mode === 'devil' && (level.panels < 4 || level.panels > 10)) err(`Devil Mode levels have 4–10 panels (has ${level.panels})`);
+  for (const k of level.constraints ?? []) {
+    if (opts.locales) for (const [lang, dict] of Object.entries(opts.locales)) if (!dict[`constraint.${k.kind}`] || !dict[`constraint.${k.kind}.broken`]) err(`missing ${lang} text for constraint ${k.kind}`);
+    if (k.kind === 'forbidEvents' && opts.locales) for (const [lang, dict] of Object.entries(opts.locales)) if (!dict[k.key]) err(`missing ${lang} key ${k.key}`);
+  }
   if (issues.some((i) => i.severity === 'error')) return issues;
 
   // Condition references
@@ -81,6 +86,11 @@ export function validateLevel(level: LevelDef, db: ContentDB, opts: ValidatorOpt
     if ('ghost' in c) refs.push(c.ghost.who);
     if ('knows' in c) refs.push(c.knows.who);
     if ('satisfied' in c) refs.push(c.satisfied.who);
+    if ('rel' in c) refs.push(c.rel.a, c.rel.b);
+    if ('roleChanged' in c) refs.push(c.roleChanged.who);
+    if ('swapped' in c) refs.push(c.swapped.who);
+    if ('contract' in c) refs.push(...[c.contract.signer, c.contract.devil].filter((x): x is string => !!x));
+    if ('every' in c || 'countWhere' in c) refs.push(...(('every' in c ? c.every.of : c.countWhere.of) ?? []));
     for (const r of refs) if (!r.startsWith('$') && !level.cast.includes(r)) err(`condition references "${r}" not in cast`);
     if (c.hint && opts.locales) for (const [lang, dict] of Object.entries(opts.locales)) if (!dict[c.hint]) err(`missing ${lang} hint "${c.hint}"`);
   });

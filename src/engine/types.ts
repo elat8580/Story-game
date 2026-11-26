@@ -280,8 +280,31 @@ export interface StoryEvent {
   quiet?: boolean;
 }
 
+/**
+ * A pact with a demon. The wish is granted at once; the clause ("fine print")
+ * must be kept forever — breaking it revokes the wish, and the soul stays forfeit.
+ */
+export type ContractClause = 'holy_ground' | 'secret' | 'no_mercy' | 'no_love' | 'no_mirror';
+export type ContractStatus = 'active' | 'broken' | 'void' | 'outwitted' | 'collected';
+
+export interface Contract {
+  id: string;
+  signer: string;
+  devil: string;
+  wish: string;
+  /** Who the wish was about (the revived, the beloved, the cursed foe…). */
+  beneficiary?: string;
+  clause: ContractClause | null;
+  /** Event id of the signing (knowledge of it can breach a 'secret' clause). */
+  fact: string;
+  panel: number;
+  status: ContractStatus;
+}
+
 export interface WorldState {
   chars: Record<string, CharState>;
+  /** Pacts with demons, in signing order. */
+  contracts: Contract[];
   romances: Record<string, RomanceBond>;
   friendships: Record<string, FriendBond>;
   promises: Promise[];
@@ -336,12 +359,38 @@ export type Condition = CondBase &
     | { cursed: { who: Ref; curse?: string; is: boolean } }
     | { ghost: { who: Ref; is: boolean } }
     | { knows: { who: Ref; event: EventPattern } }
-    | { count: { event: EventPattern; min?: number; max?: number } }
+    | { count: { event: EventPattern; min?: number; max?: number; distinct?: 'actor' | 'target' } }
     | { satisfied: { who: Ref; is: boolean } }
     | { event: EventPattern }
     | { before: [EventPattern, EventPattern] }
     | { promise: { from?: Ref; to?: Ref; broken: boolean } }
+    /** Every listed character (default: whole cast) satisfies `where` with the variable bound. */
+    | { every: { vars: [string]; of?: string[]; where: Condition } }
+    /** How many characters (default: whole cast) satisfy `where`. */
+    | { countWhere: { vars: [string]; of?: string[]; where: Condition; min?: number; max?: number } }
+    | { roleChanged: { who: Ref; is: boolean } }
+    | { contract: { signer?: Ref; devil?: Ref; wish?: string[]; status?: ContractStatus[] } }
+    | { swapped: { who: Ref; is: boolean } }
+    /** Current feelings of a towards b. */
+    | { rel: { a: Ref; b: Ref; minAff?: number; maxAff?: number; minTrust?: number; maxTrust?: number } }
+    | { same: { a: Ref; b: Ref } }
   );
+
+/**
+ * Board-level rules of a challenge (Achievement Mode). They are checked in
+ * addition to the win condition and shown to the player as explicit rules.
+ */
+export type Constraint =
+  | { kind: 'maxCast'; n: number }
+  | { kind: 'minCast'; n: number }
+  | { kind: 'uniqueScenes' }
+  | { kind: 'allPanels' }
+  | { kind: 'forbidEvents'; types: string[]; key: string }
+  | { kind: 'firstScene'; scenes: string[] }
+  | { kind: 'lastScene'; scenes: string[] }
+  | { kind: 'maxItems'; n: number }
+  | { kind: 'soloPanels' }
+  | { kind: 'everyCharacterOnce' };
 
 export interface InitialSetup {
   ruler?: string | null;
@@ -360,6 +409,8 @@ export interface InitialSetup {
   romances?: RomanceBond[];
   friendships?: FriendBond[];
   family?: { a: string; b: string; rel: FamilyRelation }[];
+  /** Pacts signed before the story begins (the soul is already sold). */
+  contracts?: { signer: string; devil: string; wish: string; beneficiary?: string; clause: ContractClause | null }[];
 }
 
 export type LevelMode = 'story' | 'devil' | 'achievement';
@@ -379,6 +430,8 @@ export interface LevelDef {
   items: string[];
   initial?: InitialSetup;
   win: Condition;
+  /** Extra board-level rules (Achievement Mode). */
+  constraints?: Constraint[];
   /** Fewest panels needed — earns the "Economy" seal. */
   parPanels: number;
   /** Verified solutions (all must pass in tests and in the validator). */
@@ -405,6 +458,8 @@ export interface ContentDB {
 }
 
 export interface SimulationResult {
+  /** The board that was simulated (constraints are checked against it). */
+  board: Board;
   /** Snapshot after each panel (index aligned with board; skipped panels repeat the previous state). */
   snapshots: WorldState[];
   initial: WorldState;

@@ -67,6 +67,23 @@ const ART: Record<string, JSX.Element> = {
       <path d="M62 16 l8 -6 M70 22 l8 -4" stroke="#9fb4d0" strokeWidth={2} />
     </g>
   ),
+  devils_gift: (
+    <g stroke={INK} strokeWidth={1.4}>
+      <rect x={24} y={42} width={52} height={40} rx={3} fill="#2a0c10" />
+      <rect x={20} y={34} width={60} height={12} rx={2} fill="#7d0f14" />
+      <path d="M46 34 v48 M54 34 v48" stroke="#e2b33c" strokeWidth={3} />
+      <path d="M50 34 q-14 -14 -16 -4 q4 6 16 4 q14 2 16 -4 q-2 -10 -16 4 Z" fill="#e2b33c" />
+      <path d="M38 60 l4 6 l4 -6 M58 60 l4 6 l4 -6" stroke="#e2b33c" strokeWidth={1} fill="none" />
+    </g>
+  ),
+  holy_water: (
+    <g stroke={INK} strokeWidth={1.4}>
+      <path d="M40 26 h20 v12 q14 8 14 24 q0 22 -24 22 q-24 0 -24 -22 q0 -16 14 -24 Z" fill="#cfe8ff" opacity={0.95} />
+      <path d="M30 60 q20 6 40 0 q0 20 -20 20 q-20 0 -20 -20 Z" fill="#8cc8f0" />
+      <rect x={42} y={18} width={16} height={9} rx={2} fill="#e0b84c" />
+      <path d="M50 46 v20 M42 54 h16" stroke="#fff" strokeWidth={2.4} />
+    </g>
+  ),
 };
 
 export const ItemArt = memo(function ItemArt({ id, size = 48 }: { id: string; size?: number }) {

@@ -6,6 +6,7 @@
 import type { PanelContext } from '../context';
 import { addUnique } from '../world';
 import type { Reaction, RuleModule } from './core';
+import { infernalCurse, lift } from './magic';
 
 const GRIM = (ctx: PanelContext) => ctx.awake().find((x) => ctx.world.chars[x].alive && ctx.db.characters[x].species === 'death');
 const business = (ctx: PanelContext, x: string) => (ctx.world.notes[`business:${x}`] ??= []);
@@ -117,6 +118,11 @@ export const death: RuleModule = {
         ctx.emit('funeral_no_body', ctx.actors[0]);
         return;
       }
+      // Somebody has to hold the funeral: the dead and the sleeping cannot bury themselves.
+      if (!ctx.awake().some((x) => ctx.world.chars[x].alive && !deceased.includes(x))) {
+        ctx.emit('funeral_no_mourners', deceased[0]);
+        return;
+      }
       for (const d of deceased) {
         const alive = ctx.world.chars[d].alive;
         mourn(ctx, d);
@@ -146,10 +152,19 @@ export const death: RuleModule = {
           ctx.emit('fate_averted', angel, { target: x, data: { how: 'blessing' } });
         }
       }
+      if (angel) {
+        for (const x of ctx.actors) if (infernalCurse(ctx, x)) lift(ctx, x, 'blessing', angel);
+      }
       for (const x of ctx.awake()) {
         if (ctx.world.chars[x].emotion !== 'guilt') continue;
         ctx.feel(x, 'neutral');
         ctx.emit('confessed', x);
+        // Repentance before an angel annuls a pact with the devil.
+        if (angel && ctx.world.chars[x].flags.includes('soul_sold')) {
+          ctx.world.chars[x].flags.splice(ctx.world.chars[x].flags.indexOf('soul_sold'), 1);
+          for (const k of ctx.world.contracts) if (k.signer === x && (k.status === 'active' || k.status === 'broken')) k.status = 'void';
+          ctx.emit('soul_redeemed', angel, { target: x });
+        }
         for (const y of ctx.awake()) if (y !== x && ctx.has(y, 'kind')) ctx.adjust(y, x, { aff: 2, trust: 1 });
       }
     },

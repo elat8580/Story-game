@@ -74,7 +74,7 @@ export function createInitialWorld(level: LevelDef, db: ContentDB): WorldState {
       met: [],
     };
   }
-  const world: WorldState = { chars, romances: {}, friendships: {}, promises: [], events: [], ruler: null, objects: {}, notes: {} };
+  const world: WorldState = { chars, contracts: [], romances: {}, friendships: {}, promises: [], events: [], ruler: null, objects: {}, notes: {} };
   const init = level.initial;
   if (!init) return world;
   if (init.ruler !== undefined) world.ruler = init.ruler;
@@ -110,6 +110,10 @@ export function createInitialWorld(level: LevelDef, db: ContentDB): WorldState {
   for (const e of init.emotions ?? []) world.chars[e.who].emotion = e.emotion as Emotion;
   for (const r of init.romances ?? []) world.romances[pairKey(r.a, r.b)] = { ...r };
   for (const f of init.friendships ?? []) world.friendships[pairKey(f.a, f.b)] = { ...f };
+  (init.contracts ?? []).forEach((k, i) => {
+    world.contracts.push({ id: `pre${i}`, ...k, fact: `pre${i}`, panel: -1, status: 'active' });
+    addUnique(world.chars[k.signer].flags, 'soul_sold');
+  });
   for (const f of init.family ?? []) {
     world.chars[f.a].family[f.b] = f.rel;
     const inverse = f.rel === 'parent' ? 'child' : f.rel === 'child' ? 'parent' : f.rel;

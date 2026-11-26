@@ -7,6 +7,8 @@ export type Curse = 'beast_form' | 'eternal_sleep' | 'stone_heart';
 
 const cursesOf = (ctx: PanelContext, x: string) => ctx.world.chars[x].curses;
 const casterOf = (ctx: PanelContext, x: string) => ctx.world.notes[`curse:${x}`]?.[0] ?? null;
+/** Infernal curses (laid by a demon) resist kisses, remedies, rituals and the mirror. */
+export const infernalCurse = (ctx: PanelContext, x: string) => ctx.world.notes[`curse:${x}`]?.[2] === 'infernal';
 
 /** Which curse fits the victim? Pride becomes a beast, dreamers fall asleep, everyone else turns cold. */
 function curseFor(ctx: PanelContext, victim: string): Curse {
@@ -18,7 +20,7 @@ function curseFor(ctx: PanelContext, victim: string): Curse {
 export function lay(ctx: PanelContext, caster: string, victim: string, intended: string, extra: Record<string, string | boolean> = {}) {
   const curse = curseFor(ctx, victim);
   addUnique(cursesOf(ctx, victim), curse);
-  ctx.world.notes[`curse:${victim}`] = [caster, curse];
+  ctx.world.notes[`curse:${victim}`] = extra.infernal ? [caster, curse, 'infernal'] : [caster, curse];
   if (curse === 'stone_heart') for (const r of Object.values(ctx.world.chars[victim].rel)) r.love = false;
   ctx.feel(victim, 'fear');
   ctx.emit('cursed', caster, { target: victim, data: { curse, intended, ...extra }, witnesses: ctx.witnessesFor(caster, victim) });
@@ -74,7 +76,7 @@ export const magic: RuleModule = {
       if (asker) {
         for (const victim of ctx.everyone()) {
           const caster = casterOf(ctx, victim);
-          if (!caster || !ctx.present(caster) || caster === asker) continue;
+          if (!caster || !ctx.present(caster) || caster === asker || infernalCurse(ctx, victim)) continue;
           const known = ctx.world.events.some((e) => e.type === 'cursed' && e.target === victim && ctx.world.chars[asker].knows.includes(e.id));
           if (!known) continue;
           const curse = cursesOf(ctx, victim)[0];
@@ -114,7 +116,7 @@ export const magic: RuleModule = {
     laboratory(ctx) {
       const alchemist = ctx.awake().find((x) => ctx.has(x, 'wise') || ctx.has(x, 'magical'));
       if (!alchemist) return;
-      for (const x of ctx.actors) if (cursesOf(ctx, x).includes('eternal_sleep')) lift(ctx, x, 'potion', alchemist);
+      for (const x of ctx.actors) if (cursesOf(ctx, x).includes('eternal_sleep') && !infernalCurse(ctx, x)) lift(ctx, x, 'potion', alchemist);
       ctx.emit('brewed', alchemist, { quiet: true });
     },
 
@@ -123,6 +125,10 @@ export const magic: RuleModule = {
       for (const victim of ctx.everyone()) {
         const caster = casterOf(ctx, victim);
         if (!caster || !ctx.present(caster) || caster === victim) continue;
+        if (infernalCurse(ctx, victim) && ctx.db.characters[caster].species === 'demon') {
+          ctx.emit('ritual_failed', caster, { target: victim });
+          continue;
+        }
         if (ctx.rel(caster, victim).aff >= 0) lift(ctx, victim, 'forgiveness', caster);
         else ctx.emit('ritual_failed', caster, { target: victim });
       }
@@ -155,6 +161,13 @@ export const magic: RuleModule = {
       for (const cursed of ctx.actors) {
         const cs = cursesOf(ctx, cursed);
         if (!cs.includes('eternal_sleep') && !cs.includes('beast_form')) continue;
+        if (infernalCurse(ctx, cursed)) {
+          if (!ctx.once.has(`kiss_failed:${cursed}`) && ctx.awake().some((x) => x !== cursed && trulyLoves(ctx, x, cursed))) {
+            ctx.once.add(`kiss_failed:${cursed}`);
+            ctx.emit('kiss_failed', cursed);
+          }
+          continue;
+        }
         const lover = ctx.awake().find(
           (x) => x !== cursed && trulyLoves(ctx, x, cursed) && (cs.includes('eternal_sleep') || trulyLoves(ctx, cursed, x)),
         );

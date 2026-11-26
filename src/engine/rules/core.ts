@@ -68,7 +68,9 @@ export function canFallFor(ctx: PanelContext, a: string, b: string): boolean {
   if (r.love) return false;
   const def = ctx.def(a);
   const enchanted = ca.effects.includes('love_potion');
-  if (def.loveStyle === 'never' && !enchanted) return false;
+  // A demon's cold heart can only be moved by the holy, or by a soul that resisted them.
+  const smitten = def.species === 'demon' && (ctx.has(b, 'holy') || (ctx.world.notes[`resisted:${a}`] ?? []).includes(b));
+  if (def.loveStyle === 'never' && !enchanted && !smitten) return false;
   if (ca.curses.includes('stone_heart')) return false;
   if (r.aff <= -2 && !enchanted) return false; // you do not fall for someone you resent
   // A heart that is already taken — by a partner or by an existing love — does not
@@ -79,7 +81,7 @@ export function canFallFor(ctx: PanelContext, a: string, b: string): boolean {
     const higher = roleRank(effectiveRole(ctx.world, b)) > roleRank(effectiveRole(ctx.world, taken));
     if (!(ambitious && higher)) return false;
   }
-  if (enchanted) return true;
+  if (enchanted || smitten) return true;
   // Mortals do not fall for Death itself.
   if (ctx.db.characters[b].species === 'death' && ca.alive && !ctx.has(a, 'immortal') && !ctx.has(a, 'undead')) return false;
   // Monstrous looks scare off first-sight love; kindness looks deeper.

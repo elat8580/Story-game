@@ -614,3 +614,30 @@ function DevilContract({ p }: P) {
 }
 
 Object.assign(MORE_ART, { hell: Hell, devil_contract: DevilContract });
+
+/** Devil Mode: a gallery of tall, slightly wrong mirrors under red candlelight. */
+function HallOfIllusions({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <rect x={0} y={74} width={160} height={26} fill={p.ground} />
+      <path d="M0 74 L160 74" stroke={p.accent} strokeWidth={0.8} opacity={0.6} />
+      {[14, 50, 86, 122].map((x, i) => (
+        <g key={x} transform={`translate(${x} ${i % 2 ? 18 : 14})`}>
+          <path d="M0 58 V12 Q12 -6 24 12 V58 Z" fill="#1a0a12" stroke={p.accent} strokeWidth={1.4} />
+          <path d="M4 56 V14 Q12 0 20 14 V56 Z" fill={i % 2 ? '#4a2a5a' : '#5a2034'} opacity={0.85} />
+          <path d={`M7 ${44 - i * 3} q5 -10 10 0`} fill="none" stroke="#e8c0d8" strokeWidth={0.8} opacity={0.6} />
+          <circle cx={12} cy={30 + (i % 3) * 4} r={3} fill="#f0d8e8" opacity={0.35} />
+        </g>
+      ))}
+      {[8, 44, 80, 116, 152].map((x) => (
+        <g key={x}>
+          <rect x={x - 1.2} y={62} width={2.4} height={10} fill="#e9dcc0" />
+          <path d={`M${x} 56 q2 3 0 6 q-2 -3 0 -6 Z`} fill="#ff8a3a" />
+        </g>
+      ))}
+      <rect width={160} height={100} fill="#c4182b" opacity={0.07} />
+    </>
+  );
+}
+Object.assign(MORE_ART, { hall_of_illusions: HallOfIllusions });

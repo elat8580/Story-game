@@ -14,6 +14,8 @@ import { CHAPTER_10 } from './chapter10';
 /** Campaign levels. New chapters are appended here as data only. */
 export const LEVELS: LevelDef[] = [...CHAPTER_1, ...CHAPTER_2, ...CHAPTER_3, ...CHAPTER_4, ...CHAPTER_5, ...CHAPTER_6, ...CHAPTER_7, ...CHAPTER_8, ...CHAPTER_9, ...CHAPTER_10];
 
+export const ALL_LEVELS = LEVELS;
+
 /** All playable levels by id, including editor-made levels registered at runtime. */
 export const LEVELS_BY_ID: Record<string, LevelDef> = Object.fromEntries(LEVELS.map((l) => [l.id, l]));
 

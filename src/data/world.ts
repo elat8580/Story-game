@@ -55,6 +55,8 @@ export const SCENES: SceneDef[] = [
   // Chapter 7
   { id: 'dragon_cave', rule: 'dragon_cave', tags: ['monster', 'danger'], palette: { sky: '#3a1a12', ground: '#5a2a1a', accent: '#f2b33d' } },
   { id: 'vampire_manor', rule: 'vampire_manor', tags: ['romantic', 'private', 'monster'], palette: { sky: '#1a0f1e', ground: '#2a1424', accent: '#c4182b' } },
+  // Devil Mode
+  { id: 'hall_of_illusions', rule: 'hall_of_illusions', tags: ['infernal', 'private'], palette: { sky: '#1a0a14', ground: '#2a1018', accent: '#d94c7a' } },
   { id: 'abandoned_house', rule: 'abandoned_house', tags: ['death', 'private'], palette: { sky: '#3a3f47', ground: '#3b322a', accent: '#a9c8ea' } },
 ];
 
@@ -66,6 +68,8 @@ export const ITEMS: ItemDef[] = [
   { id: 'mask', rule: 'mask' },
   { id: 'love_potion', rule: 'love_potion' },
   { id: 'sleeping_draught', rule: 'sleeping_draught' },
+  { id: 'devils_gift', rule: 'devils_gift' },
+  { id: 'holy_water', rule: 'holy_water' },
 ];
 
 const byId = <T extends { id: string }>(xs: T[]) => Object.fromEntries(xs.map((x) => [x.id, x])) as Record<string, T>;

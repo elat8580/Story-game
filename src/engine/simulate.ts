@@ -50,5 +50,5 @@ export function simulate(level: LevelDef, board: Board, db: ContentDB): Simulati
     snapshots.push(cloneWorld(world));
   }
 
-  return { initial, snapshots, final: world, panelEvents, lastPanel, skipped };
+  return { board, initial, snapshots, final: world, panelEvents, lastPanel, skipped };
 }

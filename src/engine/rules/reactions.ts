@@ -129,7 +129,9 @@ export function updateFriendships(ctx: PanelContext) {
     const ab = ctx.rel(a, b);
     const ba = ctx.rel(b, a);
     const fb = ctx.world.friendships[key];
-    const qualifies = ab.aff >= 2 && ba.aff >= 2 && ab.trust >= 1 && ba.trust >= 1;
+    // A couple that has just split up does not become "friends" in the same breath.
+    const justSplit = ctx.events.some((e) => e.type === 'broke_up' && pairKey(e.actor, e.target ?? '') === key);
+    const qualifies = !justSplit && ab.aff >= 2 && ba.aff >= 2 && ab.trust >= 1 && ba.trust >= 1;
     if (qualifies && fb?.status !== 'friends') {
       ctx.world.friendships[key] = { a, b, status: 'friends' };
       ctx.emit('became_friends', a, { target: b });

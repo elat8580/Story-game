@@ -1,4 +1,4 @@
-import { explainFailure, isWin } from './conditions';
+import { brokenConstraints, explainFailure, isWin } from './conditions';
 import { simulate } from './simulate';
 import type { Board, ContentDB, LevelDef, Panel } from './types';
 
@@ -46,6 +46,8 @@ export function getHint(level: LevelDef, board: Board, tier: HintTier, db: Conte
   if (tier === 1) return { tier, key: `level.${level.id}.hint1` };
   if (tier === 2) {
     if (isWin(env)) return { tier, key: 'hint.already_solved' };
+    const broken = brokenConstraints(env);
+    if (sim.lastPanel >= 0 && broken.length) return { tier, key: `constraint.${level.constraints![broken[0]].kind}.broken` };
     const k = sim.lastPanel >= 0 ? explainFailure(level.win, env) : null;
     return { tier, key: k ?? `level.${level.id}.hint2` };
   }

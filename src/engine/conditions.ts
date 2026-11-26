@@ -1,4 +1,4 @@
-import type { Condition, EventPattern, LevelDef, Ref, SimulationResult, StoryEvent } from './types';
+import type { Condition, Constraint, EventPattern, LevelDef, Ref, SimulationResult, StoryEvent } from './types';
 import { pairKey, peekRel } from './world';
 import { motivationMet } from './motivation';
 
@@ -91,7 +91,8 @@ export function evaluate(c: Condition, env: EvalEnv, b: Bindings = {}): boolean 
     return w.events.some((e) => who.knows.includes(e.id) && matchEvent(e, c.knows.event, b, env));
   }
   if ('count' in c) {
-    const n = w.events.filter((e) => matchEvent(e, c.count.event, b, env)).length;
+    const hits = w.events.filter((e) => matchEvent(e, c.count.event, b, env));
+    const n = c.count.distinct ? new Set(hits.map((e) => e[c.count.distinct!])).size : hits.length;
     return n >= (c.count.min ?? 0) && n <= (c.count.max ?? Infinity);
   }
   if ('satisfied' in c) return motivationMet(w, resolve(c.satisfied.who, b)) === c.satisfied.is;
@@ -110,11 +111,79 @@ export function evaluate(c: Condition, env: EvalEnv, b: Bindings = {}): boolean 
         (!c.promise.to || p.to === resolve(c.promise.to, b)),
     );
   }
+  if ('every' in c) return (c.every.of ?? env.level.cast).every((x) => evaluate(c.every.where, env, { ...b, [c.every.vars[0]]: x }));
+  if ('countWhere' in c) {
+    const n = (c.countWhere.of ?? env.level.cast).filter((x) => evaluate(c.countWhere.where, env, { ...b, [c.countWhere.vars[0]]: x })).length;
+    return n >= (c.countWhere.min ?? 0) && n <= (c.countWhere.max ?? Infinity);
+  }
+  if ('roleChanged' in c) {
+    const who = resolve(c.roleChanged.who, b);
+    return (env.sim.initial.chars[who].role !== w.chars[who].role) === c.roleChanged.is;
+  }
+  if ('contract' in c) {
+    const k = c.contract;
+    return w.contracts.some(
+      (x) =>
+        (!k.signer || x.signer === resolve(k.signer, b)) &&
+        (!k.devil || x.devil === resolve(k.devil, b)) &&
+        (!k.wish || k.wish.includes(x.wish)) &&
+        (!k.status || k.status.includes(x.status)),
+    );
+  }
+  if ('rel' in c) {
+    const r = peekRel(w, resolve(c.rel.a, b), resolve(c.rel.b, b));
+    const k = c.rel;
+    return (k.minAff === undefined || r.aff >= k.minAff) && (k.maxAff === undefined || r.aff <= k.maxAff) && (k.minTrust === undefined || r.trust >= k.minTrust) && (k.maxTrust === undefined || r.trust <= k.maxTrust);
+  }
+  if ('same' in c) return resolve(c.same.a, b) === resolve(c.same.b, b);
+  if ('swapped' in c) return w.chars[resolve(c.swapped.who, b)].flags.includes('swapped') === c.swapped.is;
   throw new Error(`Unknown condition ${JSON.stringify(c)}`);
 }
 
+const placedCharacters = (env: EvalEnv) => {
+  const used = new Set<string>();
+  for (const p of env.sim.board) if (p.scene) for (const s of p.slots) if (s && env.level.cast.includes(s)) used.add(s);
+  return used;
+};
+
+/** Is one board-level rule of a challenge kept? */
+export function constraintHolds(k: Constraint, env: EvalEnv): boolean {
+  const board = env.sim.board.filter((p) => p.scene || p.slots.some(Boolean));
+  const scenes = board.map((p) => p.scene).filter((s): s is string => !!s);
+  switch (k.kind) {
+    case 'maxCast':
+      return placedCharacters(env).size <= k.n;
+    case 'minCast':
+      return placedCharacters(env).size >= k.n;
+    case 'uniqueScenes':
+      return new Set(scenes).size === scenes.length;
+    case 'allPanels':
+      return env.sim.board.length >= env.level.panels && env.sim.board.slice(0, env.level.panels).every((p) => p.scene && p.slots.some(Boolean));
+    case 'forbidEvents':
+      return !env.sim.final.events.some((e) => k.types.includes(e.type) && !e.data?.erased);
+    case 'firstScene':
+      return !!scenes.length && k.scenes.includes(scenes[0]);
+    case 'lastScene':
+      return !!scenes.length && k.scenes.includes(scenes[scenes.length - 1]);
+    case 'maxItems':
+      return board.reduce((n, p) => n + p.slots.filter((s) => s && env.level.items.includes(s)).length, 0) <= k.n;
+    case 'soloPanels':
+      return board.every((p) => p.slots.filter((s) => s && env.level.cast.includes(s)).length <= 1);
+    case 'everyCharacterOnce': {
+      const seen: string[] = [];
+      for (const p of board) for (const s of p.slots) if (s && env.level.cast.includes(s)) seen.push(s);
+      return new Set(seen).size === seen.length;
+    }
+  }
+}
+
+/** Indexes of broken constraints (for the UI). */
+export function brokenConstraints(env: EvalEnv): number[] {
+  return (env.level.constraints ?? []).flatMap((k, i) => (constraintHolds(k, env) ? [] : [i]));
+}
+
 export function isWin(env: EvalEnv) {
-  return env.sim.lastPanel >= 0 && evaluate(env.level.win, env);
+  return env.sim.lastPanel >= 0 && evaluate(env.level.win, env) && brokenConstraints(env).length === 0;
 }
 
 /**
@@ -158,4 +227,6 @@ export function walkCondition(c: Condition, visit: (c: Condition) => void) {
   if ('any' in c) c.any.forEach((x) => walkCondition(x, visit));
   if ('not' in c) walkCondition(c.not, visit);
   if ('exists' in c) walkCondition(c.exists.where, visit);
+  if ('every' in c) walkCondition(c.every.where, visit);
+  if ('countWhere' in c) walkCondition(c.countWhere.where, visit);
 }
