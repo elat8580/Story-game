@@ -46,3 +46,24 @@ A new couple breaks any existing relationship (`left_for_another`).
 - Promise from X to Y is broken when X `abandoned` Y, `left_for_another` Y, or initiates an unjustified `broke_up` with Y.
 - Y learning `promise_broken`: −3 aff/−3 trust, anger, and breaks up (justified, so it does not break Y's own promise).
 - Learning you were left: −2/−3, jealousy if still in love. Seeing your beloved become a couple/engaged/married: jealousy (trait) or heartache, rival −2 aff.
+
+
+## Rule modules (phase 5)
+Rules live in `src/engine/rules/`, one module per theme, composed in `rules/index.ts`.
+Each module may add scene handlers, item handlers, `beforeScene` / `afterScene` / `afterReactions` hooks,
+reactions (to learned facts) and promise violations. Pipeline per panel:
+arrival → beforeScene → scene → items → afterScene → reactions → friendships → reactions → afterReactions → reactions.
+
+| Module | Chapter | Highlights |
+|---|---|---|
+| `romance` | 1–2 | love styles, one heart at a time, shyness, bitterness, rejection frees a heart, reunions, town news (marketplace) vs private meetings, jealousy → rage, disapproving parents (defy / obey), too late |
+| `royal` | 3 | ruler + crown/jewel objects, court charm & whispers, night theft (needs trust, foiled by loyal/honest or forewarned guards), tavern wagers, persuasion, coronation rightful vs usurper, abdication to a married heir, overthrow with an ally |
+| `secrets` | 4 | private scenes make events secret, sealed letters carry knowledge across panels, lies (believability, only believers pass them on, rulers jail the innocent, spirals, a whole kingdom deceived), masks & the wise, honest witnesses / friends reveal secret crimes in public, library |
+| `magic` | 5 | curses by nature (beast / sleep / stone heart), misfires, sleepers sit out, true love's kiss vs potion love, mirror (hidden loves, secrets, reflection), laboratory, forgiveness circle |
+| `death` | 6 | Grim (doom, the lost), ghosts with unfinished business, haunting, goodbyes, peace & ascension, funerals (and mistaken ones), the gate of the beyond (courage or grace), angels averting fate, empty throne |
+| `monsters` | 7 | fear at first sight, dragon cave (maps, waking, taming, courage for love), vampires & daylight, monsters revealed as good |
+| `crime` | 8 | crime scene clues, detective (right or wrong culprit), court (bribes, testimony, conviction without evidence), prison, innocents freed |
+| `time` | 9 | rewinding the story (memories survive, Chronos forbids, Echo guides), erased timelines never trigger reactions, forewarned prevention, déjà vu, other realities, crossroads |
+| `devil` | 10 | contracts granting the deepest wish for a soul, angels help resist, hell |
+
+`engine/motivation.ts` decides deterministically whether a character got what they originally wanted.

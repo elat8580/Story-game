@@ -1,6 +1,6 @@
 # Project status: honest phase audit
 
-Current totals: `npm test` → 75 tests passing; `npm run e2e` → 2 browser scenarios, 0 console errors.
+Current totals: `npm test` → 346 tests passing; `npm run e2e` → 2 browser scenarios, 0 console errors.
 
 ## Phase 1: Architecture & story engine ✅ done, audited
 - Data model with all required character state fields (see ENGINE_RULES.md); deterministic pure simulation, full recompute per edit.
@@ -37,13 +37,26 @@ Current totals: `npm test` → 75 tests passing; `npm run e2e` → 2 browser sce
   campaign-id protection, IndexedDB persistence. Browser test (`tests/e2e/editor.cjs`): build a solution on the bench,
   validate (correctly flags missing Czech hints), play-test in the game, return to editor, persistence across reload.
 
+## Phase 5: All 50 Story levels ✅ done, tested
+- 10 chapters × 5 levels, every level with ≥3 reference solutions and ≥3 counterexamples, all passing the validator
+  (incl. brute-force 1-panel check); key levels additionally checked with the 2-panel exhaustive solver (`scripts/solve.ts`).
+- 40 scenes (all with hand-drawn backdrops and their own rules), 7 items, 9 rule modules (see ENGINE_RULES.md).
+- Panel counts follow the brief (ch1–2: 3–4, ch3–4: 4–6, ch5–6: 5–7, ch7–8: 6–8, ch9–10: 6–10); difficulty also
+  grows through slot limits (2-slot levels), hidden prerequisites (maps, trust, mourning, memories) and multi-step chains.
+- New test: every event occurring in any reference story has EN+CS captions and a visual.
+- Audit findings fixed during this phase (each covered by tests): a general "courage for love" rule broke chapter 1's
+  cowardice level → narrowed to the dragon; the wise were spreading lies they disbelieved → only believers pass lies on;
+  morning theft reports were wrongly secret; an accused judge could judge himself; casters feared their own curse;
+  mortals could fall for Death. Engine-found stories promoted to accepted solutions: Felix framing the guard before a
+  theft (S11, S14), the king no longer trusting Felix after a prevented theft (S45), Death at the wedding (S47).
+- Unused so far (reserved for Devil/Achievement modes): Lilith, Phantom, Heaven.
+
 ## Original assets in this build
 Procedural vector portraits for all 30 characters (distinct silhouettes, 11 emotion faces + comic marks, CSS emotion animations),
 12 hand-authored SVG scene backdrops, 3 item illustrations, line icons, gold ornaments, seals, WebAudio-synthesised SFX, haptics.
 No emoji, no third-party art or audio.
 
 ## Not built yet (later phases, not shown in the UI)
-- Phase 5: chapters 2–10 (45 levels) + ~28 more scenes and their rules (magic, death/ghosts, royalty, crime, time).
 - Phase 6: Devil Mode mechanics (deals, illusions, motive swaps, inverted events) + 30 levels.
 - Phase 7: 50 Achievement levels with per-level constraints (needs a level-rules layer: max characters, banned events, etc.).
 - Phase 8: rewards (frames, covers, skins, titles, collectibles), real achievements, 20+ easter eggs.
