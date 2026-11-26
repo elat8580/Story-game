@@ -16,6 +16,6 @@ export function captionOf(e: StoryEvent): { key: string; ids: Record<string, str
 }
 
 /** Event types that are simulated but never captioned. */
-export const QUIET_EVENTS = ['met', 'strolled', 'chatted', 'admired_view', 'embraced', 'too_bitter', 'wedding_no_couple', 'empty_court', 'whispers', 'married_into_royalty', 'lie_doubted', 'studied_together', 'brewed', 'kissed'];
+export const QUIET_EVENTS = ['met', 'strolled', 'chatted', 'admired_view', 'embraced', 'too_bitter', 'wedding_no_couple', 'empty_court', 'whispers', 'married_into_royalty', 'lie_doubted', 'studied_together', 'brewed', 'kissed', 'visited_graves'];
 
 export const visibleEvents = (evs: StoryEvent[]) => evs.filter((e) => !e.quiet);

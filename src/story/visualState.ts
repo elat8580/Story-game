@@ -109,6 +109,25 @@ export const EVENT_VISUALS: Record<string, Rule> = {
   mirror_revealed: { actor: 'blush', target: 'hearts', mood: 'romance' },
   ritual_failed: { actor: 'storm' },
   drank_potion: { actor: 'swirl' },
+  // chapter 6
+  taken_by_death: { actor: 'shine', target: 'run', mood: 'ruined' },
+  became_ghost: { actor: 'swirl' },
+  final_goodbye: { actor: 'hearts', target: 'crack', mood: 'peace' },
+  found_peace: { actor: 'shine', mood: 'peace' },
+  haunted: { actor: 'swirl', target: 'sweat', mood: 'danger' },
+  apologized: { actor: 'blush', target: 'sparkle' },
+  befriended_ghost: { actor: 'sparkle', target: 'sparkle', mood: 'peace' },
+  funeral: { actor: 'crack', mood: 'ruined' },
+  funeral_mistake: { actor: 'exclaim', target: 'sweat', mood: 'ruined' },
+  funeral_no_body: { actor: 'exclaim' },
+  not_on_my_list: { actor: 'speech', target: 'exclaim' },
+  fate_averted: { actor: 'shine', target: 'sparkle', mood: 'peace' },
+  confessed: { actor: 'blush' },
+  return_denied: { actor: 'storm', other: 'crack' },
+  returned_from_beyond: { actor: 'shine', target: 'hearts', mood: 'celebration' },
+  ascended: { actor: 'shine', mood: 'peace' },
+  turned_away: { actor: 'crack' },
+  drank_draught: { actor: 'swirl' },
 };
 
 /** Mood priority: the most dramatic event of the panel decides. */

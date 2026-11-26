@@ -58,7 +58,7 @@ export function evaluate(c: Condition, env: EvalEnv, b: Bindings = {}): boolean 
     return w.friendships[pairKey(resolve(c.friends.a, b), resolve(c.friends.b, b))]?.status === 'friends';
   if ('loves' in c) return peekRel(w, resolve(c.loves.a, b), resolve(c.loves.b, b)).love;
   if ('emotion' in c) return c.emotion.is.includes(w.chars[resolve(c.emotion.who, b)].emotion);
-  if ('alive' in c) return w.chars[resolve(c.alive.who, b)].alive === c.alive.is;
+  if ('alive' in c) return (c.alive.initial ? env.sim.initial : w).chars[resolve(c.alive.who, b)].alive === c.alive.is;
   if ('flag' in c) {
     const src = c.flag.initial ? env.sim.initial : w;
     return src.chars[resolve(c.flag.who, b)].flags.includes(c.flag.flag);

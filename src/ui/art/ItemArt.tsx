@@ -59,6 +59,14 @@ const ART: Record<string, JSX.Element> = {
       <path d="M50 52 c-3 -5 -10 -2 -8 3 c1 3 8 7 8 7 c0 0 7 -4 8 -7 c2 -5 -5 -8 -8 -3 Z" fill="#fff" strokeWidth={0.8} />
     </g>
   ),
+  sleeping_draught: (
+    <g stroke={INK} strokeWidth={1.4}>
+      <path d="M40 30 h20 v10 l10 12 v32 h-40 v-32 l10 -12 Z" fill="#5b6bb0" />
+      <rect x={38} y={22} width={24} height={9} rx={2} fill="#3a2a1a" />
+      <path d="M44 60 q6 -6 12 0 q-6 6 -12 0 Z" fill="#f6e6a8" strokeWidth={0.8} />
+      <path d="M62 16 l8 -6 M70 22 l8 -4" stroke="#9fb4d0" strokeWidth={2} />
+    </g>
+  ),
 };
 
 export const ItemArt = memo(function ItemArt({ id, size = 48 }: { id: string; size?: number }) {

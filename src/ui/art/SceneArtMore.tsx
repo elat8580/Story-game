@@ -258,3 +258,134 @@ function MagicCircle({ p }: P) {
 }
 
 Object.assign(MORE_ART, { witch_hut: WitchHut, laboratory: Laboratory, magic_mirror: MagicMirror, magic_circle: MagicCircle });
+
+function Cemetery({ p }: P) {
+  const stone = (x: number, h: number) => (
+    <g key={x} stroke={INK} strokeWidth={0.7}>
+      <path d={`M${x - 8} 82 V${82 - h} Q${x} ${74 - h} ${x + 8} ${82 - h} V82 Z`} fill="#9aa3ad" />
+      <path d={`M${x} ${86 - h} v10 M${x - 4} ${90 - h} h8`} stroke="#5b636d" strokeWidth={1.4} />
+    </g>
+  );
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <circle cx={30} cy={20} r={9} fill={p.accent} />
+      <path d="M0 80 Q80 66 160 80 V100 H0 Z" fill={p.ground} />
+      {stone(28, 22)}
+      {stone(62, 18)}
+      {stone(98, 24)}
+      {stone(134, 16)}
+      <path d="M150 80 V30 M150 40 q-12 -6 -18 6 M150 50 q10 -8 16 2" stroke="#2b2420" strokeWidth={2.4} fill="none" />
+      <rect width={160} height={100} fill="#c9d6e3" opacity={0.12} />
+    </>
+  );
+}
+
+function Funeral({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {[24, 136].map((x) => (
+        <g key={x}>
+          <rect x={x - 2} y={30} width={4} height={40} fill="#c9b48a" />
+          <path d={`M${x} 22 q3 4 0 8 q-3 -4 0 -8 Z`} fill="#f2c94c" />
+          <circle cx={x} cy={26} r={8} fill="#f2c94c" opacity={0.18} />
+        </g>
+      ))}
+      <rect x={0} y={74} width={160} height={26} fill={p.ground} />
+      <path d="M40 70 L120 70 L112 80 L48 80 Z" fill="#3a2414" stroke={INK} strokeWidth={0.8} />
+      <path d="M44 64 h72 l4 6 h-80 Z" fill="#5a3b22" stroke={INK} strokeWidth={0.8} />
+      {[60, 72, 84, 96].map((x) => (
+        <circle key={x} cx={x} cy={62} r={3} fill={p.accent} stroke={INK} strokeWidth={0.4} />
+      ))}
+    </>
+  );
+}
+
+function Church({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {[20, 140].map((x) => (
+        <path key={x} d={`M${x - 10} 70 V24 Q${x} 8 ${x + 10} 24 V70 Z`} fill="#9fc3e8" stroke={INK} strokeWidth={0.7} />
+      ))}
+      <circle cx={80} cy={22} r={14} fill="#f2a6b8" stroke={INK} strokeWidth={0.8} />
+      {Array.from({ length: 8 }, (_, i) => (
+        <path key={i} d={`M80 22 L${80 + Math.cos((i / 8) * Math.PI * 2) * 14} ${22 + Math.sin((i / 8) * Math.PI * 2) * 14}`} stroke={INK} strokeWidth={0.6} />
+      ))}
+      <rect x={0} y={70} width={160} height={30} fill={p.ground} />
+      <rect x={60} y={56} width={40} height={14} fill="#f4efe3" stroke={INK} strokeWidth={0.7} />
+      <path d="M80 40 v14 M74 46 h12" stroke={p.accent} strokeWidth={2.4} />
+      {[34, 50, 110, 126].map((x) => (
+        <rect key={x} x={x - 6} y={78} width={12} height={10} fill="#7a5233" stroke={INK} strokeWidth={0.5} />
+      ))}
+    </>
+  );
+}
+
+function AfterlifeGate({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {Array.from({ length: 20 }, (_, i) => (
+        <circle key={i} cx={(i * 47) % 160} cy={(i * 23) % 60} r={0.8} fill="#fff" />
+      ))}
+      <path d="M0 84 Q80 74 160 84 V100 H0 Z" fill={p.ground} />
+      <path d="M48 84 V30 Q80 0 112 30 V84" fill="none" stroke="#c9d6e3" strokeWidth={5} />
+      <path d="M56 84 V34 Q80 10 104 34 V84 Z" fill={p.accent} opacity={0.35} />
+      {[62, 70, 78, 86, 94].map((x) => (
+        <path key={x} d={`M${x} 84 V40`} stroke="#e8f3ff" strokeWidth={1.2} />
+      ))}
+      <ellipse cx={80} cy={60} rx={30} ry={34} fill={p.accent} opacity={0.12} />
+    </>
+  );
+}
+
+function Heaven({ p }: P) {
+  const cloud = (x: number, y: number, s: number) => (
+    <g key={`${x}-${y}`} fill="#fff" stroke="#d9e2ee" strokeWidth={0.6}>
+      <ellipse cx={x} cy={y} rx={16 * s} ry={8 * s} />
+      <ellipse cx={x - 10 * s} cy={y + 3 * s} rx={10 * s} ry={6 * s} />
+      <ellipse cx={x + 12 * s} cy={y + 3 * s} rx={11 * s} ry={6 * s} />
+    </g>
+  );
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <circle cx={80} cy={30} r={24} fill={p.accent} opacity={0.35} />
+      {Array.from({ length: 10 }, (_, i) => (
+        <path key={i} d={`M80 30 L${80 + Math.cos((i / 10) * Math.PI * 2) * 60} ${30 + Math.sin((i / 10) * Math.PI * 2) * 60}`} stroke={p.accent} strokeWidth={1} opacity={0.4} />
+      ))}
+      {cloud(30, 70, 1.2)}
+      {cloud(130, 74, 1.1)}
+      {cloud(80, 88, 1.6)}
+      {cloud(110, 40, 0.7)}
+    </>
+  );
+}
+
+function AbandonedHouse({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <rect x={0} y={76} width={160} height={24} fill={p.ground} />
+      <path d="M28 76 V36 L80 12 L132 36 V76 Z" fill="#4a4038" stroke={INK} strokeWidth={0.8} />
+      <path d="M22 38 L80 8 L138 38" fill="none" stroke="#2b241e" strokeWidth={4} />
+      <rect x={44} y={44} width={14} height={14} fill="#1d1a18" stroke={INK} strokeWidth={0.5} />
+      <path d="M44 44 l14 14 M58 44 l-14 14" stroke="#6b5a48" strokeWidth={1.4} />
+      <rect x={102} y={44} width={14} height={14} fill={p.accent} opacity={0.55} stroke={INK} strokeWidth={0.5} />
+      <path d="M72 76 V56 h16 v20" fill="#2b241e" stroke={INK} strokeWidth={0.6} />
+      <path d="M132 36 q8 -2 10 6 M140 40 l6 -4" stroke="#6b5a48" strokeWidth={1} fill="none" />
+      <path d="M120 20 q4 -6 8 0 q4 -6 8 0" stroke="#2b241e" strokeWidth={1} fill="none" />
+    </>
+  );
+}
+
+Object.assign(MORE_ART, {
+  cemetery: Cemetery,
+  funeral: Funeral,
+  church: Church,
+  afterlife_gate: AfterlifeGate,
+  heaven: Heaven,
+  abandoned_house: AbandonedHouse,
+});

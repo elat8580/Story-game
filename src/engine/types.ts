@@ -323,7 +323,7 @@ export type Condition = CondBase &
     | { friends: { a: Ref; b: Ref } }
     | { loves: { a: Ref; b: Ref } }
     | { emotion: { who: Ref; is: Emotion[] } }
-    | { alive: { who: Ref; is: boolean } }
+    | { alive: { who: Ref; is: boolean; initial?: boolean } }
     | { flag: { who: Ref; flag: string; initial?: boolean } }
     | { initialRel: { a: Ref; b: Ref; maxAff?: number; minAff?: number } }
     | { initialRomance: { a: Ref; b: Ref; status: RomanceStatus[] } }

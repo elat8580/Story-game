@@ -159,4 +159,12 @@ export const EVENT_SFX: Record<string, Sfx> = {
   curse_reflected: 'thunder',
   mirror_revealed: 'magic',
   drank_potion: 'magic',
+  taken_by_death: 'danger',
+  final_goodbye: 'break',
+  found_peace: 'magic',
+  haunted: 'danger',
+  returned_from_beyond: 'fanfare',
+  fate_averted: 'magic',
+  funeral_mistake: 'deny',
+  ascended: 'magic',
 };

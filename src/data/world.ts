@@ -34,6 +34,13 @@ export const SCENES: SceneDef[] = [
   { id: 'laboratory', rule: 'laboratory', tags: ['magic', 'calm'], palette: { sky: '#2b3550', ground: '#3d3a40', accent: '#5fd0c8' } },
   { id: 'magic_mirror', rule: 'magic_mirror', tags: ['magic'], palette: { sky: '#3a2650', ground: '#2a1d3a', accent: '#c9e6ff' } },
   { id: 'magic_circle', rule: 'magic_circle', tags: ['magic'], palette: { sky: '#1c1838', ground: '#2b2440', accent: '#e0be55' } },
+  // Chapter 6
+  { id: 'cemetery', rule: 'cemetery', tags: ['death', 'calm'], palette: { sky: '#5d6b7d', ground: '#4a5a42', accent: '#c9d6e3' } },
+  { id: 'funeral', rule: 'funeral', tags: ['death', 'ceremony'], palette: { sky: '#3d3a46', ground: '#2e2b33', accent: '#e8e3d6' } },
+  { id: 'church', rule: 'church', tags: ['holy', 'calm'], palette: { sky: '#e9e1cf', ground: '#a89574', accent: '#d9a92a' } },
+  { id: 'afterlife_gate', rule: 'afterlife_gate', tags: ['death'], palette: { sky: '#1b2a3f', ground: '#2a3550', accent: '#9be7ff' } },
+  { id: 'heaven', rule: 'heaven', tags: ['death', 'holy'], palette: { sky: '#fdf6e3', ground: '#e9eef6', accent: '#f2cf55' } },
+  { id: 'abandoned_house', rule: 'abandoned_house', tags: ['death', 'private'], palette: { sky: '#3a3f47', ground: '#3b322a', accent: '#a9c8ea' } },
 ];
 
 export const ITEMS: ItemDef[] = [
@@ -43,6 +50,7 @@ export const ITEMS: ItemDef[] = [
   { id: 'letter', rule: 'letter' },
   { id: 'mask', rule: 'mask' },
   { id: 'love_potion', rule: 'love_potion' },
+  { id: 'sleeping_draught', rule: 'sleeping_draught' },
 ];
 
 const byId = <T extends { id: string }>(xs: T[]) => Object.fromEntries(xs.map((x) => [x.id, x])) as Record<string, T>;
