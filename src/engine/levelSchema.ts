@@ -4,7 +4,7 @@ import type { Board, Condition, LevelDef } from './types';
  * Structural validation for levels coming from outside the codebase
  * (editor import, future DLC files). Semantic checks are done by the validator.
  */
-const COND_KEYS = ['all', 'any', 'not', 'exists', 'romance', 'friends', 'loves', 'emotion', 'alive', 'flag', 'initialRel', 'event', 'before', 'promise'];
+const COND_KEYS = ['all', 'any', 'not', 'exists', 'romance', 'friends', 'loves', 'emotion', 'alive', 'flag', 'initialRel', 'event', 'before', 'promise', 'initialRomance', 'role', 'ruler', 'holds', 'cursed', 'ghost', 'knows', 'count'];
 const MODES = ['story', 'devil', 'achievement'];
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -58,6 +58,35 @@ export function checkCondition(c: unknown, path: string, errors: string[], vars:
     case 'before':
       if (!Array.isArray(v) || v.length !== 2 || !v.every(isObj)) return errors.push(`${path}.before: needs [pattern, pattern]`);
       for (const p of v as Record<string, unknown>[]) refs.push(...[p.actor, p.target, p.other].filter((x) => x !== undefined));
+      break;
+    case 'initialRomance':
+      if (!isObj(v) || !isStrArr(v.status)) return errors.push(`${path}.initialRomance: needs a, b, status[]`);
+      refs.push(v.a, v.b);
+      break;
+    case 'role':
+      if (!isObj(v) || !isStrArr(v.is)) return errors.push(`${path}.role: needs who, is[]`);
+      refs.push(v.who);
+      break;
+    case 'ruler':
+      if (!isObj(v) || !('is' in v)) return errors.push(`${path}.ruler: needs is`);
+      if (v.is !== null) refs.push(v.is);
+      break;
+    case 'holds':
+      if (!isObj(v) || typeof v.object !== 'string') return errors.push(`${path}.holds: needs who, object`);
+      if (v.who !== null) refs.push(v.who);
+      break;
+    case 'cursed':
+    case 'ghost':
+      if (!isObj(v) || typeof v.is !== 'boolean') return errors.push(`${path}.${k}: needs who, is`);
+      refs.push(v.who);
+      break;
+    case 'knows':
+      if (!isObj(v) || !isObj(v.event)) return errors.push(`${path}.knows: needs who, event`);
+      refs.push(v.who, ...[v.event.actor, v.event.target, v.event.other].filter((x) => x !== undefined));
+      break;
+    case 'count':
+      if (!isObj(v) || !isObj(v.event)) return errors.push(`${path}.count: needs event`);
+      refs.push(...[v.event.actor, v.event.target, v.event.other].filter((x) => x !== undefined));
       break;
     case 'promise':
       if (!isObj(v) || typeof v.broken !== 'boolean') return errors.push(`${path}.promise: needs broken: boolean`);

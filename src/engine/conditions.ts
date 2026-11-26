@@ -69,6 +69,30 @@ export function evaluate(c: Condition, env: EvalEnv, b: Bindings = {}): boolean 
     if (c.initialRel.minAff !== undefined && r.aff < c.initialRel.minAff) return false;
     return true;
   }
+  if ('initialRomance' in c) {
+    const s = env.sim.initial.romances[pairKey(resolve(c.initialRomance.a, b), resolve(c.initialRomance.b, b))]?.status;
+    return !!s && c.initialRomance.status.includes(s);
+  }
+  if ('role' in c) {
+    const src = c.role.initial ? env.sim.initial : w;
+    return c.role.is.includes(src.chars[resolve(c.role.who, b)].role);
+  }
+  if ('ruler' in c) return w.ruler === (c.ruler.is === null ? null : resolve(c.ruler.is, b));
+  if ('holds' in c) return w.objects[c.holds.object] === (c.holds.who === null ? null : resolve(c.holds.who, b));
+  if ('cursed' in c) {
+    const cs = w.chars[resolve(c.cursed.who, b)].curses;
+    const has = c.cursed.curse ? cs.includes(c.cursed.curse) : cs.length > 0;
+    return has === c.cursed.is;
+  }
+  if ('ghost' in c) return w.chars[resolve(c.ghost.who, b)].ghost === c.ghost.is;
+  if ('knows' in c) {
+    const who = w.chars[resolve(c.knows.who, b)];
+    return w.events.some((e) => who.knows.includes(e.id) && matchEvent(e, c.knows.event, b, env));
+  }
+  if ('count' in c) {
+    const n = w.events.filter((e) => matchEvent(e, c.count.event, b, env)).length;
+    return n >= (c.count.min ?? 0) && n <= (c.count.max ?? Infinity);
+  }
   if ('event' in c) return w.events.some((e) => matchEvent(e, c.event, b, env));
   if ('before' in c) {
     const [p1, p2] = c.before;

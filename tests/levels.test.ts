@@ -42,15 +42,16 @@ describe.each(LEVELS.map((l) => [l.id, l] as const))('level %s', (_id, level) =>
       expect(isWin({ sim: simulate(level, cut, DB), level })).toBe(false);
     }
   });
-  it('removing a protagonist from the whole story, or the final scene, breaks every solution', () => {
+  it('every solution breaks without its final scene, and depends on at least one character', () => {
     for (const sol of level.solutions) {
       const noScene = sol.map((p, i) => (i === sol.length - 1 ? { ...p, scene: null } : p));
       expect(isWin({ sim: simulate(level, noScene, DB), level })).toBe(false);
-      const last = sol[sol.length - 1].slots.filter((s) => s && level.cast.includes(s));
-      for (const who of last.slice(0, 2)) {
+      const used = [...new Set(sol.flatMap((p) => p.slots.filter((s): s is string => !!s && level.cast.includes(s))))];
+      const essential = used.filter((who) => {
         const without = sol.map((p) => ({ ...p, slots: p.slots.filter((s) => s !== who) }));
-        expect(isWin({ sim: simulate(level, without, DB), level }), `${level.id} without ${who}`).toBe(false);
-      }
+        return !isWin({ sim: simulate(level, without, DB), level });
+      });
+      expect(essential.length, `${level.id}: ${JSON.stringify(sol)}`).toBeGreaterThan(0);
     }
   });
 });

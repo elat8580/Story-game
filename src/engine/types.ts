@@ -160,7 +160,17 @@ export type SceneTag =
   | 'peace'
   | 'proposal'
   | 'separation'
-  | 'calm';
+  | 'calm'
+  | 'private'
+  | 'public'
+  | 'royal'
+  | 'magic'
+  | 'death'
+  | 'holy'
+  | 'monster'
+  | 'justice'
+  | 'time'
+  | 'infernal';
 
 export interface SceneDef {
   id: string;
@@ -273,6 +283,10 @@ export interface WorldState {
   friendships: Record<string, FriendBond>;
   promises: Promise[];
   events: StoryEvent[];
+  /** Who sits on the throne (null = empty throne). */
+  ruler: string | null;
+  /** Unique objects (crown, jewel, letter…) -> current holder (null = lost / nobody). */
+  objects: Record<string, string | null>;
 }
 
 // ---------------------------------------------------------------------------
@@ -310,12 +324,27 @@ export type Condition = CondBase &
     | { alive: { who: Ref; is: boolean } }
     | { flag: { who: Ref; flag: string; initial?: boolean } }
     | { initialRel: { a: Ref; b: Ref; maxAff?: number; minAff?: number } }
+    | { initialRomance: { a: Ref; b: Ref; status: RomanceStatus[] } }
+    | { role: { who: Ref; is: SocialRole[]; initial?: boolean } }
+    | { ruler: { is: Ref | null } }
+    | { holds: { who: Ref | null; object: string } }
+    | { cursed: { who: Ref; curse?: string; is: boolean } }
+    | { ghost: { who: Ref; is: boolean } }
+    | { knows: { who: Ref; event: EventPattern } }
+    | { count: { event: EventPattern; min?: number; max?: number } }
     | { event: EventPattern }
     | { before: [EventPattern, EventPattern] }
     | { promise: { from?: Ref; to?: Ref; broken: boolean } }
   );
 
 export interface InitialSetup {
+  ruler?: string | null;
+  objects?: Record<string, string | null>;
+  roles?: { who: string; role: SocialRole }[];
+  dead?: string[];
+  curses?: { who: string; curse: string }[];
+  identities?: { who: string; shown: string }[];
+  knows?: { who: string; fact: string }[];
   relations?: { a: string; b: string; aff?: number; trust?: number; jeal?: number; love?: boolean; mutual?: boolean }[];
   flags?: { who: string; flag: string }[];
   emotions?: { who: string; emotion: Emotion }[];

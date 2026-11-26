@@ -138,4 +138,8 @@ export const EVENT_SFX: Record<string, Sfx> = {
   promised: 'magic',
   reconciled: 'magic',
   became_friends: 'love',
+  too_late: 'break',
+  jealous_rage: 'thunder',
+  forbade: 'thunder',
+  defied: 'fanfare',
 };

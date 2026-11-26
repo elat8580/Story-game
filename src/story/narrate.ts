@@ -11,4 +11,7 @@ export function captionOf(e: StoryEvent): { key: string; ids: Record<string, str
   return { key, ids };
 }
 
+/** Event types that are simulated but never captioned. */
+export const QUIET_EVENTS = ['met', 'strolled', 'chatted', 'admired_view', 'embraced', 'too_bitter', 'wedding_no_couple'];
+
 export const visibleEvents = (evs: StoryEvent[]) => evs.filter((e) => !e.quiet);

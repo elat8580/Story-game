@@ -9,6 +9,10 @@ import { addUnique, clamp, partnerOf, rel } from './world';
 export class PanelContext {
   /** Characters newly learning facts in this panel: charId -> fact ids. */
   readonly learned: Record<string, string[]> = {};
+  /** Pairs meeting for the first time in this panel. */
+  readonly firstMeet = new Set<string>();
+  /** Scratch flags for handlers that must run at most once per panel. */
+  readonly once = new Set<string>();
   private seq = 0;
 
   constructor(
@@ -98,6 +102,22 @@ export class PanelContext {
     if (!c || c.knows.includes(factId)) return;
     c.knows.push(factId);
     (this.learned[who] ??= []).push(factId);
+  }
+
+  present(id: string) {
+    return this.actors.includes(id);
+  }
+
+  /** Witnesses for an event caused by a character who may be elsewhere (e.g. reacting to news). */
+  witnessesFor(...ids: (string | undefined)[]): string[] {
+    const involved = ids.filter((x): x is string => !!x && !!this.world.chars[x]);
+    if (involved.every((x) => this.present(x))) return [...this.actors];
+    return [...new Set([...this.actors, ...involved])];
+  }
+
+  /** All characters of the level (present or not), in cast order. */
+  everyone(): string[] {
+    return Object.keys(this.world.chars);
   }
 
   fact(id: string): StoryEvent | undefined {

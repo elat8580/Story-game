@@ -70,9 +70,18 @@ export function createInitialWorld(level: LevelDef, db: ContentDB): WorldState {
       met: [],
     };
   }
-  const world: WorldState = { chars, romances: {}, friendships: {}, promises: [], events: [] };
+  const world: WorldState = { chars, romances: {}, friendships: {}, promises: [], events: [], ruler: null, objects: {} };
   const init = level.initial;
   if (!init) return world;
+  if (init.ruler !== undefined) world.ruler = init.ruler;
+  if (init.objects) world.objects = { ...init.objects };
+  for (const r of init.roles ?? []) world.chars[r.who].role = r.role;
+  for (const d of init.dead ?? []) {
+    world.chars[d].alive = false;
+  }
+  for (const c of init.curses ?? []) addUnique(world.chars[c.who].curses, c.curse);
+  for (const i of init.identities ?? []) world.chars[i.who].identity.shown = i.shown;
+  for (const k of init.knows ?? []) addUnique(world.chars[k.who].knows, k.fact);
 
   for (const r of init.relations ?? []) {
     const pairs: [string, string][] = r.mutual ? [[r.a, r.b], [r.b, r.a]] : [[r.a, r.b]];

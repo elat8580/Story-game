@@ -1,3 +1,4 @@
+import { QUIET_EVENTS } from '../src/story/narrate';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -27,9 +28,9 @@ describe('localisation', () => {
     }
   });
   it('every non-quiet event type emitted by the rules has a caption', () => {
-    const src = readFileSync('src/engine/rules.ts', 'utf8');
+    const src = readdirSync('src/engine/rules').map((f) => readFileSync(`src/engine/rules/${f}`, 'utf8')).join('\n');
     const types = new Set([...src.matchAll(/emit\('(\w+)'/g)].map((m) => m[1]));
-    const quiet = ['met', 'strolled', 'chatted', 'admired_view', 'embraced'];
+    const quiet = QUIET_EVENTS;
     for (const t of types) if (!quiet.includes(t)) expect(LOCALES.en[`event.${t}`], t).toBeTruthy();
     expect(Object.keys(SCENE_RULES).length).toBe(SCENES.length);
   });

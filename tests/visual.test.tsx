@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { QUIET_EVENTS } from '../src/story/narrate';
+import { readFileSync, readdirSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CHARACTERS } from '../src/data/characters';
@@ -48,9 +49,9 @@ describe('scenes, effects, moods', () => {
     }
   });
   it('every visible event type has a visual reaction', () => {
-    const src = readFileSync('src/engine/rules.ts', 'utf8');
+    const src = readdirSync('src/engine/rules').map((f) => readFileSync(`src/engine/rules/${f}`, 'utf8')).join('\n');
     const types = new Set([...src.matchAll(/emit\('(\w+)'/g)].map((m) => m[1]));
-    const quiet = ['met', 'strolled', 'chatted', 'admired_view', 'embraced', 'gossip', 'wedding_no_couple'];
+    const quiet = QUIET_EVENTS;
     for (const t of types) if (!quiet.includes(t)) expect(EVENT_VISUALS[t], t).toBeDefined();
   });
   it('effects, moods and badges render', () => {

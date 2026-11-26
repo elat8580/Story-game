@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import type { SceneDef } from '../../engine/types';
+import { MORE_ART } from './SceneArtMore';
 
 const INK = '#2b1a10';
 
@@ -240,6 +241,7 @@ const ART: Record<string, (props: { p: SceneDef['palette'] }) => JSX.Element> = 
   argument: Argument,
   reconciliation: Reconciliation,
   breakup: Breakup,
+  ...MORE_ART,
 };
 
 export const SceneArt = memo(function SceneArt({ scene, className }: { scene: SceneDef; className?: string }) {

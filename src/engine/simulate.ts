@@ -1,5 +1,5 @@
 import { PanelContext } from './context';
-import { runPanel } from './rules';
+import { runPanel } from './rules/index';
 import type { Board, ContentDB, LevelDef, SimulationResult, StoryEvent } from './types';
 import { cloneWorld, createInitialWorld } from './world';
 

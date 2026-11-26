@@ -19,6 +19,9 @@ export const SCENES: SceneDef[] = [
   { id: 'argument', rule: 'argument', tags: ['conflict'], palette: { sky: '#5b5f6e', ground: '#3d3a40', accent: '#e05a3a' } },
   { id: 'reconciliation', rule: 'reconciliation', tags: ['peace'], palette: { sky: '#f8c98a', ground: '#a7b86a', accent: '#f39a5b' } },
   { id: 'breakup', rule: 'breakup', tags: ['separation'], palette: { sky: '#7d8796', ground: '#4b5563', accent: '#8fb4d9' } },
+  // Chapter 2
+  { id: 'marketplace', rule: 'marketplace', tags: ['social', 'public'], palette: { sky: '#f2dcae', ground: '#c9a87a', accent: '#c0453a' } },
+  { id: 'bedroom', rule: 'bedroom', tags: ['romantic', 'private', 'calm'], palette: { sky: '#5b3a5e', ground: '#7a4f3a', accent: '#e8b6c8' } },
 ];
 
 export const ITEMS: ItemDef[] = [

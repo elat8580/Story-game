@@ -61,6 +61,15 @@ export const EVENT_VISUALS: Record<string, Rule> = {
   heartache: { actor: 'crack' },
   became_friends: { actor: 'sparkle', target: 'sparkle', mood: 'peace' },
   friendship_ended: { actor: 'crack', target: 'crack' },
+  // chapter 2
+  too_late: { actor: 'crack', target: 'exclaim' },
+  held_back: { actor: 'sweat', target: 'sweat', other: 'storm' },
+  forbidden_romance: { actor: 'hearts', target: 'hearts', other: 'storm', mood: 'romance' },
+  forbade: { actor: 'storm', target: 'crack', mood: 'storm' },
+  defied: { actor: 'shine', target: 'storm' },
+  suspicious: { actor: 'aura' },
+  jealous_rage: { actor: 'aura', target: 'storm', other: 'exclaim', mood: 'storm' },
+  news_spread: { actor: 'speech', mood: 'gossip' },
 };
 
 /** Mood priority: the most dramatic event of the panel decides. */
