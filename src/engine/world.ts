@@ -70,7 +70,7 @@ export function createInitialWorld(level: LevelDef, db: ContentDB): WorldState {
       met: [],
     };
   }
-  const world: WorldState = { chars, romances: {}, friendships: {}, promises: [], events: [], ruler: null, objects: {} };
+  const world: WorldState = { chars, romances: {}, friendships: {}, promises: [], events: [], ruler: null, objects: {}, notes: {} };
   const init = level.initial;
   if (!init) return world;
   if (init.ruler !== undefined) world.ruler = init.ruler;
@@ -124,6 +124,12 @@ export function partnerOf(world: WorldState, id: string): string | null {
     if (b.b === id) return b.a;
   }
   return null;
+}
+
+/** The rank others perceive (a mask makes anyone look like a noble stranger). */
+export function effectiveRole(world: WorldState, id: string): SocialRole {
+  const c = world.chars[id];
+  return c.flags.includes('disguised') ? 'noble' : c.role;
 }
 
 export function romanceStatus(world: WorldState, a: string, b: string) {

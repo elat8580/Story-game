@@ -148,4 +148,10 @@ export const EVENT_SFX: Record<string, Sfx> = {
   usurper_overthrown: 'fanfare',
   became_consort: 'fanfare',
   theft_foiled: 'thunder',
+  lie_spiraled: 'thunder',
+  accused: 'danger',
+  truth_revealed: 'fanfare',
+  lie_exposed: 'magic',
+  identity_revealed: 'magic',
+  read_letter: 'page',
 };

@@ -27,12 +27,16 @@ export const SCENES: SceneDef[] = [
   { id: 'royal_hall', rule: 'royal_hall', tags: ['royal', 'social'], palette: { sky: '#e8d9b5', ground: '#8a6a4a', accent: '#3b5aa0' } },
   { id: 'castle', rule: 'castle', tags: ['royal', 'private'], palette: { sky: '#1a2140', ground: '#5c6170', accent: '#f6e6a8' } },
   { id: 'secret_chamber', rule: 'secret_chamber', tags: ['private'], palette: { sky: '#2a1d14', ground: '#3d2a1c', accent: '#d98a3a' } },
+  // Chapter 4
+  { id: 'library', rule: 'library', tags: ['calm'], palette: { sky: '#6b4a2e', ground: '#4a3220', accent: '#e9c46a' } },
 ];
 
 export const ITEMS: ItemDef[] = [
   { id: 'ring', rule: 'ring' },
   { id: 'love_letter', rule: 'love_letter' },
   { id: 'bouquet', rule: 'bouquet' },
+  { id: 'letter', rule: 'letter' },
+  { id: 'mask', rule: 'mask' },
 ];
 
 const byId = <T extends { id: string }>(xs: T[]) => Object.fromEntries(xs.map((x) => [x.id, x])) as Record<string, T>;

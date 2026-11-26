@@ -5,7 +5,7 @@
  */
 import type { PanelContext } from '../context';
 import type { StoryEvent } from '../types';
-import { addUnique, NOBLE_RANK, pairKey, roleRank } from '../world';
+import { addUnique, effectiveRole, NOBLE_RANK, pairKey, roleRank } from '../world';
 
 export type SceneHandler = (ctx: PanelContext) => void;
 export type ItemHandler = (ctx: PanelContext) => void;
@@ -19,6 +19,8 @@ export interface RuleModule {
   items?: Record<string, ItemHandler>;
   reactions?: Reaction[];
   violations?: Violation[];
+  /** Runs after arrival, before the scene handler (e.g. the wise unmasking strangers). */
+  beforeScene?: SceneHandler[];
   /** Runs after scene + items, before the reaction cascade (e.g. curses ticking). */
   afterScene?: SceneHandler[];
 }
@@ -72,7 +74,7 @@ export function canFallFor(ctx: PanelContext, a: string, b: string): boolean {
   const taken = ctx.partner(a) ?? belovedOf(ctx, a, b);
   if (taken && taken !== b && !enchanted) {
     const ambitious = ctx.has(a, 'ambitious');
-    const higher = roleRank(cb.role) > roleRank(ctx.world.chars[taken].role);
+    const higher = roleRank(effectiveRole(ctx.world, b)) > roleRank(effectiveRole(ctx.world, taken));
     if (!(ambitious && higher)) return false;
   }
   if (enchanted) return true;
@@ -84,7 +86,7 @@ export function canFallFor(ctx: PanelContext, a: string, b: string): boolean {
     case 'slow':
       return r.trust >= 2;
     case 'status':
-      return roleRank(cb.role) >= NOBLE_RANK;
+      return roleRank(effectiveRole(ctx.world, b)) >= NOBLE_RANK;
     default:
       return false;
   }
@@ -107,7 +109,10 @@ export function fallingInLove(ctx: PanelContext) {
       r.love = true;
       ctx.adjust(x, y, { aff: 3 });
       ctx.feel(x, 'love');
-      ctx.emit('fell_in_love', x, { target: y, data: { firstSight: ctx.firstMeet.has(pairKey(x, y)) } });
+      const disguised = ctx.world.chars[y].flags.includes('disguised');
+      ctx.emit('fell_in_love', x, { target: y, data: { firstSight: ctx.firstMeet.has(pairKey(x, y)), ...(disguised && { disguised }) } });
+      if (disguised && ctx.def(x).loveStyle === 'status' && roleRank(ctx.world.chars[y].role) < NOBLE_RANK)
+        ctx.emit('fooled_by_disguise', x, { target: y });
       const p = ctx.partner(y);
       if (p && p !== x && hasSpurned(ctx, x, y)) {
         ctx.feel(x, 'regret');
@@ -123,7 +128,7 @@ export function disapprovingParent(ctx: PanelContext, child: string, partner: st
   for (const [p, relation] of Object.entries(fam)) {
     if (relation !== 'parent' || !ctx.world.chars[p]) continue;
     if (!ctx.has(p, 'proud')) continue;
-    if (roleRank(ctx.world.chars[partner].role) < NOBLE_RANK && roleRank(ctx.world.chars[child].role) >= NOBLE_RANK) return p;
+    if (roleRank(effectiveRole(ctx.world, partner)) < NOBLE_RANK && roleRank(ctx.world.chars[child].role) >= NOBLE_RANK) return p;
   }
   return null;
 }
@@ -261,14 +266,20 @@ export function isNotable(e: StoryEvent | undefined) {
 
 /** Share every notable fact known by `sources` with `listeners`. Returns the first teller, if any. */
 export function shareKnowledge(ctx: PanelContext, sources: string[], listeners: string[]): string | null {
+  // Lies are only passed on by the liar and by those who believe them.
+  const passesOn = (who: string, f: string) => {
+    const e = ctx.fact(f);
+    if (e?.type !== 'lie') return true;
+    return e.actor === who || ctx.world.chars[who].flags.includes(`believes:${f}`);
+  };
   const pool: string[] = [];
-  for (const id of sources) for (const f of ctx.world.chars[id].knows) if (!pool.includes(f)) pool.push(f);
+  for (const id of sources) for (const f of ctx.world.chars[id].knows) if (!pool.includes(f) && passesOn(id, f)) pool.push(f);
   const notable = pool.filter((f) => isNotable(ctx.fact(f))).sort((x, y) => factOrder(x) - factOrder(y));
   let teller: string | null = null;
   for (const id of listeners) {
     for (const f of notable) {
       if (!ctx.world.chars[id].knows.includes(f)) {
-        teller ??= sources.find((o) => ctx.world.chars[o].knows.includes(f)) ?? null;
+        teller ??= sources.find((o) => ctx.world.chars[o].knows.includes(f) && passesOn(o, f)) ?? null;
         ctx.learn(id, f);
       }
     }

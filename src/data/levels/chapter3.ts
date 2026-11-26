@@ -29,11 +29,13 @@ export const CHAPTER_3: LevelDef[] = [
       [P('royal_hall', 'aldric', 'felix'), P('tavern', 'aldric', 'felix')],
       [P('royal_hall', 'aldric', 'felix'), P('royal_hall', 'felix', 'aldric'), P('castle', 'aldric', 'felix')],
       [P('royal_hall', 'aldric', 'felix'), P('village', 'aldric', 'felix'), P('castle', 'felix', 'aldric')],
+      // Found by the engine: Felix's lie gets the guard jailed before the theft.
+      [P('royal_hall', 'aldric', 'felix'), P('royal_hall', 'aldric', 'felix'), P('castle', 'aldric', 'felix', 'roland')],
     ],
     counterexamples: [
       [P('castle', 'aldric', 'felix')],
       [P('tavern', 'aldric', 'felix')],
-      [P('royal_hall', 'aldric', 'felix'), P('royal_hall', 'aldric', 'felix'), P('castle', 'aldric', 'felix', 'roland')],
+      [P('royal_hall', 'aldric', 'felix'), P('royal_hall', 'aldric', 'felix'), P('castle', 'aldric', 'felix', 'sebastian')],
       [P('royal_hall', 'aldric', 'felix'), P('tavern', 'aldric', 'felix', 'sebastian'), P('throne_room', 'aldric', 'felix')],
     ],
   },
@@ -120,9 +122,11 @@ export const CHAPTER_3: LevelDef[] = [
       [P('tavern', 'aldric', 'felix'), P('throne_room', 'felix', 'oliver')],
       [P('royal_hall', 'aldric', 'felix'), P('castle', 'aldric', 'felix'), P('throne_room', 'felix')],
       [P('village', 'felix', 'aldric'), P('castle', 'felix', 'aldric', 'oliver'), P('throne_room', 'oliver', 'felix')],
+      // Found by the engine: the lie in the tavern jails Roland, so he cannot refuse the coronation later.
+      [P('tavern', 'aldric', 'felix'), P('throne_room', 'felix', 'roland')],
     ],
     counterexamples: [
-      [P('tavern', 'aldric', 'felix'), P('throne_room', 'felix', 'roland')],
+      [P('tavern', 'aldric', 'felix', 'roland'), P('throne_room', 'felix', 'roland')],
       [P('tavern', 'aldric', 'felix'), P('throne_room', 'felix', 'aldric')],
       [P('castle', 'aldric', 'felix'), P('throne_room', 'felix')],
       [P('royal_hall', 'aldric', 'felix'), P('castle', 'aldric', 'felix', 'sebastian'), P('throne_room', 'felix')],

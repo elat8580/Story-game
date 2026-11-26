@@ -33,6 +33,24 @@ const ART: Record<string, JSX.Element> = {
       <path d="M44 66 q6 4 12 0" fill="none" stroke="#3f7a3d" strokeWidth={3} />
     </g>
   ),
+  letter: (
+    <g stroke={INK} strokeWidth={1.4}>
+      <path d="M22 26 h50 l8 8 v42 h-58 Z" fill="#efe3c6" />
+      <path d="M72 26 v8 h8" fill="#d9c89f" />
+      <path d="M30 42 h40 M30 50 h40 M30 58 h28" strokeWidth={1.2} />
+      <circle cx={64} cy={68} r={8} fill="#a3222f" />
+      <path d="M60 68 l4 -4 l4 4 l-4 4 Z" fill="#d84a55" strokeWidth={0.8} />
+    </g>
+  ),
+  mask: (
+    <g stroke={INK} strokeWidth={1.4}>
+      <path d="M14 44 Q30 30 50 42 Q70 30 86 44 Q84 64 66 64 Q56 64 50 56 Q44 64 34 64 Q16 64 14 44 Z" fill="#3b2a5c" />
+      <ellipse cx={34} cy={48} rx={8} ry={5} fill="#f3e6cc" />
+      <ellipse cx={66} cy={48} rx={8} ry={5} fill="#f3e6cc" />
+      <path d="M86 44 q8 -10 4 -22" fill="none" stroke="#c9a227" strokeWidth={2.4} />
+      <path d="M50 42 q-2 -12 6 -18" fill="none" stroke="#e0405a" strokeWidth={3} />
+    </g>
+  ),
 };
 
 export const ItemArt = memo(function ItemArt({ id, size = 48 }: { id: string; size?: number }) {

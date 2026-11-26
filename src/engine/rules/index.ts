@@ -8,11 +8,13 @@ import { arrival, type ItemHandler, type Reaction, type RuleModule, type SceneHa
 import { baseViolations, romanceReactions, runReactions, updateFriendships, type ReactionCursor } from './reactions';
 import { romance, tavernGossip } from './romance';
 import { royal } from './royal';
+import { secrets } from './secrets';
 
 export const MODULES: RuleModule[] = [
   romance,
   { reactions: romanceReactions, violations: baseViolations, afterScene: [tavernGossip] },
   royal,
+  secrets,
 ];
 
 const merge = <T,>(pick: (m: RuleModule) => Record<string, T> | undefined) =>
@@ -23,10 +25,12 @@ export const ITEM_RULES: Record<string, ItemHandler> = merge((m) => m.items);
 const REACTIONS: Reaction[] = MODULES.flatMap((m) => m.reactions ?? []);
 const VIOLATIONS: Violation[] = MODULES.flatMap((m) => m.violations ?? []);
 const AFTER: SceneHandler[] = MODULES.flatMap((m) => m.afterScene ?? []);
+const BEFORE: SceneHandler[] = MODULES.flatMap((m) => m.beforeScene ?? []);
 
 /** Run one complete panel. Mutates ctx.world. */
 export function runPanel(ctx: PanelContext) {
   arrival(ctx);
+  for (const h of BEFORE) h(ctx);
   const handler = SCENE_RULES[ctx.scene.rule];
   if (!handler) throw new Error(`No rule handler "${ctx.scene.rule}" for scene ${ctx.scene.id}`);
   handler(ctx);

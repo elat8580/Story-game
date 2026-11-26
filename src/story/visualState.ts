@@ -86,6 +86,21 @@ export const EVENT_VISUALS: Record<string, Rule> = {
   crowned: { actor: 'sparkle', mood: 'celebration' },
   abdicated: { actor: 'shine', target: 'sparkle' },
   became_consort: { actor: 'sparkle', target: 'hearts', mood: 'celebration' },
+  // chapter 4
+  crown_missing: { actor: 'exclaim' },
+  fooled_by_disguise: { actor: 'hearts', target: 'swirl', mood: 'romance' },
+  identity_revealed: { actor: 'shine', target: 'exclaim' },
+  disguised: { actor: 'swirl' },
+  lie: { actor: 'swirl', mood: 'gossip' },
+  believed_lie: { actor: 'aura', target: 'crack' },
+  accused: { actor: 'exclaim', target: 'sweat', mood: 'ruined' },
+  released: { actor: 'shine', target: 'sparkle', mood: 'peace' },
+  lie_spiraled: { actor: 'snap', target: 'crack', mood: 'storm' },
+  lie_exposed: { actor: 'shine', target: 'exclaim', other: 'sparkle', mood: 'peace' },
+  discovered_unfaithful: { actor: 'crack', target: 'exclaim' },
+  truth_revealed: { actor: 'shine', target: 'sweat', other: 'exclaim', mood: 'gossip' },
+  wrote_letter: { actor: 'speech' },
+  read_letter: { actor: 'exclaim' },
 };
 
 /** Mood priority: the most dramatic event of the panel decides. */

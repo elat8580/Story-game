@@ -287,6 +287,8 @@ export interface WorldState {
   ruler: string | null;
   /** Unique objects (crown, jewel, letter…) -> current holder (null = lost / nobody). */
   objects: Record<string, string | null>;
+  /** Free-form engine memory (letter contents, lie believers, loop counters…). */
+  notes: Record<string, string[]>;
 }
 
 // ---------------------------------------------------------------------------

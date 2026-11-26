@@ -37,8 +37,11 @@ function steal(ctx: PanelContext, thief: string, holder: string, how: 'stole_cro
   ctx.world.objects.crown = thief;
   ctx.feel(thief, how === 'stole_crown' ? 'joy' : 'joy');
   ctx.feel(holder, how === 'stole_crown' ? 'neutral' : 'anger');
-  ctx.emit(how, thief, { target: holder, data: { crime: how === 'stole_crown', ...(how === 'stole_crown' && { secret: true }) } });
-  if (isFamily(ctx, thief, holder)) ctx.emit('betrayed', thief, { target: holder, data: { secret: true } });
+  const night = how === 'stole_crown';
+  const unseen = night ? { witnesses: ctx.actors.filter((x) => x !== holder) } : {};
+  ctx.emit(how, thief, { target: holder, data: { crime: night, ...(night && { secret: true }) }, ...unseen });
+  if (isFamily(ctx, thief, holder)) ctx.emit('betrayed', thief, { target: holder, data: { secret: true, crime: true }, ...unseen });
+  if (night) ctx.emit('crown_missing', holder, { witnesses: [holder] });
 }
 
 export const royal: RuleModule = {

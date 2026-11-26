@@ -84,7 +84,9 @@ export class PanelContext {
       witnesses: opts.witnesses ?? [...this.actors],
       ...(opts.target !== undefined && { target: opts.target }),
       ...(opts.other !== undefined && { other: opts.other }),
-      ...(opts.data !== undefined && { data: opts.data }),
+      ...((opts.data !== undefined || this.scene.tags.includes('private')) && {
+        data: { ...(opts.data ?? {}), ...(this.scene.tags.includes('private') && { secret: true }) },
+      }),
       ...(opts.quiet && { quiet: true }),
     };
     this.events.push(ev);

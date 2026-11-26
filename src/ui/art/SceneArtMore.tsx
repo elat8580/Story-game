@@ -146,3 +146,34 @@ function SecretChamber({ p }: P) {
 }
 
 Object.assign(MORE_ART, { throne_room: ThroneRoom, royal_hall: RoyalHall, castle: Castle, secret_chamber: SecretChamber });
+
+function Library({ p }: P) {
+  const shelf = (x: number) => (
+    <g key={x}>
+      <rect x={x} y={8} width={36} height={66} fill="#5a3b22" stroke={INK} strokeWidth={0.7} />
+      {[0, 1, 2, 3].map((r) =>
+        Array.from({ length: 7 }, (_, i) => (
+          <rect key={`${r}-${i}`} x={x + 2 + i * 4.8} y={11 + r * 16} width={4} height={13 - (i % 3)} fill={['#a3222f', '#2f5d8a', '#3f7a3d', '#c9a227', '#7b3fa8'][(i + r) % 5]} />
+        )),
+      )}
+      {[0, 1, 2, 3].map((r) => (
+        <rect key={r} x={x} y={24 + r * 16} width={36} height={2} fill="#3a2414" />
+      ))}
+    </g>
+  );
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {shelf(4)}
+      {shelf(120)}
+      <path d="M56 8 h48 v40 Q80 30 56 48 Z" fill="#cfe4f2" stroke={INK} strokeWidth={0.7} opacity={0.7} />
+      <rect x={0} y={74} width={160} height={26} fill={p.ground} />
+      <rect x={58} y={60} width={44} height={5} fill="#7a5233" stroke={INK} strokeWidth={0.6} />
+      <path d="M66 58 q7 -5 14 0 q7 -5 14 0 v3 h-28 Z" fill="#f4efe3" stroke={INK} strokeWidth={0.5} />
+      <circle cx={100} cy={56} r={3} fill={p.accent} />
+      <circle cx={100} cy={56} r={12} fill={p.accent} opacity={0.15} />
+    </>
+  );
+}
+
+Object.assign(MORE_ART, { library: Library });
