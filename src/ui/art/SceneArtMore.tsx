@@ -61,3 +61,88 @@ export const MORE_ART: Record<string, (props: P) => JSX.Element> = {
   marketplace: Marketplace,
   bedroom: Bedroom,
 };
+
+function ThroneRoom({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {[14, 146].map((x) => (
+        <g key={x}>
+          <rect x={x - 6} y={4} width={12} height={74} fill="#d9c79a" stroke={INK} strokeWidth={0.7} />
+          <path d={`M${x - 8} 18 h16 v24 l-8 6 l-8 -6 Z`} fill="#8a1c2c" stroke={INK} strokeWidth={0.6} />
+          <circle cx={x} cy={30} r={3} fill={p.accent} />
+        </g>
+      ))}
+      <rect x={0} y={78} width={160} height={22} fill={p.ground} />
+      <path d="M62 100 L68 78 H92 L98 100 Z" fill="#a3222f" />
+      <rect x={64} y={70} width={32} height={8} fill="#a07a3a" stroke={INK} strokeWidth={0.6} />
+      <path d="M68 70 V28 Q80 14 92 28 V70 Z" fill="#c9a227" stroke={INK} strokeWidth={0.9} />
+      <path d="M72 66 V32 Q80 22 88 32 V66 Z" fill="#7a1420" stroke={INK} strokeWidth={0.6} />
+      <path d="M74 20 l2 -6 l4 4 l4 -4 l2 6 Z" fill={p.accent} stroke={INK} strokeWidth={0.5} />
+    </>
+  );
+}
+
+function RoyalHall({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {[20, 60, 100, 140].map((x) => (
+        <g key={x}>
+          <path d={`M${x - 12} 60 V22 Q${x} 6 ${x + 12} 22 V60`} fill="#cfe4f2" stroke={INK} strokeWidth={0.7} />
+          <path d={`M${x} 10 V60 M${x - 12} 36 H${x + 12}`} stroke={INK} strokeWidth={0.5} />
+        </g>
+      ))}
+      {[40, 80, 120].map((x) => (
+        <path key={x} d={`M${x - 4} 6 h8 v10 l-4 4 l-4 -4 Z`} fill={p.accent} stroke={INK} strokeWidth={0.5} />
+      ))}
+      <rect x={0} y={60} width={160} height={40} fill={p.ground} />
+      {Array.from({ length: 8 }, (_, i) => (
+        <rect key={i} x={i * 20} y={60 + (i % 2) * 10} width={20} height={10} fill="#a8865e" opacity={0.6} />
+      ))}
+      <path d="M60 100 L70 60 H90 L100 100 Z" fill="#3b5aa0" opacity={0.85} />
+    </>
+  );
+}
+
+function Castle({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      <circle cx={130} cy={18} r={8} fill={p.accent} />
+      {[[22, 10], [60, 24], [96, 8], [146, 40]].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={0.8} fill="#fff" />
+      ))}
+      <path d="M10 100 V40 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 V100 Z" fill={p.ground} stroke={INK} strokeWidth={0.7} />
+      <path d="M100 100 V30 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 V100 Z" fill={p.ground} stroke={INK} strokeWidth={0.7} />
+      <rect x={46} y={56} width={54} height={44} fill="#4a4e5c" stroke={INK} strokeWidth={0.7} />
+      <rect x={28} y={56} width={5} height={8} fill="#f6d77c" />
+      <rect x={118} y={46} width={5} height={8} fill="#f6d77c" />
+      <path d="M66 100 V80 Q73 72 80 80 V100 Z" fill="#2a1d14" />
+      <rect x={0} y={94} width={160} height={6} fill="#2b2f3a" />
+    </>
+  );
+}
+
+function SecretChamber({ p }: P) {
+  return (
+    <>
+      <rect width={160} height={100} fill={p.sky} />
+      {Array.from({ length: 6 }, (_, r) =>
+        Array.from({ length: 9 }, (_, c) => (
+          <rect key={`${r}-${c}`} x={c * 18 + (r % 2) * 9 - 9} y={r * 12} width={18} height={12} fill="none" stroke="#4a3626" strokeWidth={0.8} />
+        )),
+      )}
+      <rect x={0} y={72} width={160} height={28} fill={p.ground} />
+      <rect x={58} y={60} width={44} height={6} fill="#5b3a1e" stroke={INK} strokeWidth={0.6} />
+      <rect x={62} y={66} width={4} height={14} fill="#5b3a1e" />
+      <rect x={94} y={66} width={4} height={14} fill="#5b3a1e" />
+      <path d="M76 52 h8 v8 h-8 Z" fill="#e9dcc0" stroke={INK} strokeWidth={0.5} />
+      <rect x={78} y={44} width={4} height={8} fill="#f4efe3" stroke={INK} strokeWidth={0.4} />
+      <path d="M80 38 q3 3 0 6 q-3 -3 0 -6 Z" fill={p.accent} />
+      <circle cx={80} cy={46} r={22} fill={p.accent} opacity={0.12} />
+    </>
+  );
+}
+
+Object.assign(MORE_ART, { throne_room: ThroneRoom, royal_hall: RoyalHall, castle: Castle, secret_chamber: SecretChamber });

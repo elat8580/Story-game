@@ -24,7 +24,10 @@ export function simulate(level: LevelDef, board: Board, db: ContentDB): Simulati
     for (const id of placed) {
       if (level.cast.includes(id) && db.characters[id]) {
         const c = world.chars[id];
-        if ((c.alive || c.ghost) && !actors.includes(id)) actors.push(id);
+        const scene = panel.scene ? db.scenes[panel.scene] : undefined;
+        const jailed = c.flags.includes('imprisoned') && !scene?.tags.includes('justice');
+        const dead = !c.alive && !c.ghost && !scene?.tags.includes('death');
+        if (!dead && !jailed && !actors.includes(id)) actors.push(id);
       } else if (level.items.includes(id) && db.items[id] && !items.includes(id)) {
         items.push(id);
       }

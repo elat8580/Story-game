@@ -142,4 +142,10 @@ export const EVENT_SFX: Record<string, Sfx> = {
   jealous_rage: 'thunder',
   forbade: 'thunder',
   defied: 'fanfare',
+  crowned: 'fanfare',
+  stole_crown: 'danger',
+  betrayed: 'break',
+  usurper_overthrown: 'fanfare',
+  became_consort: 'fanfare',
+  theft_foiled: 'thunder',
 };

@@ -56,7 +56,7 @@ export function createInitialWorld(level: LevelDef, db: ContentDB): WorldState {
       alive: true,
       ghost: def.species === 'ghost',
       emotion: 'neutral',
-      flags: def.traits.includes('lonely') ? ['lonely'] : [],
+      flags: [...(def.traits.includes('lonely') ? ['lonely'] : []), ...(['royal', 'monarch'].includes(def.role) ? ['royal_blood'] : [])],
       rel: {},
       knows: [],
       family: {},

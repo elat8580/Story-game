@@ -22,6 +22,11 @@ export const SCENES: SceneDef[] = [
   // Chapter 2
   { id: 'marketplace', rule: 'marketplace', tags: ['social', 'public'], palette: { sky: '#f2dcae', ground: '#c9a87a', accent: '#c0453a' } },
   { id: 'bedroom', rule: 'bedroom', tags: ['romantic', 'private', 'calm'], palette: { sky: '#5b3a5e', ground: '#7a4f3a', accent: '#e8b6c8' } },
+  // Chapter 3
+  { id: 'throne_room', rule: 'throne_room', tags: ['royal', 'ceremony'], palette: { sky: '#5a1622', ground: '#c9a86a', accent: '#e9c13b' } },
+  { id: 'royal_hall', rule: 'royal_hall', tags: ['royal', 'social'], palette: { sky: '#e8d9b5', ground: '#8a6a4a', accent: '#3b5aa0' } },
+  { id: 'castle', rule: 'castle', tags: ['royal', 'private'], palette: { sky: '#1a2140', ground: '#5c6170', accent: '#f6e6a8' } },
+  { id: 'secret_chamber', rule: 'secret_chamber', tags: ['private'], palette: { sky: '#2a1d14', ground: '#3d2a1c', accent: '#d98a3a' } },
 ];
 
 export const ITEMS: ItemDef[] = [

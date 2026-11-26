@@ -70,6 +70,22 @@ export const EVENT_VISUALS: Record<string, Rule> = {
   suspicious: { actor: 'aura' },
   jealous_rage: { actor: 'aura', target: 'storm', other: 'exclaim', mood: 'storm' },
   news_spread: { actor: 'speech', mood: 'gossip' },
+  // chapter 3
+  charmed_court: { actor: 'sparkle', target: 'blush' },
+  whispered: { actor: 'swirl', other: 'storm' },
+  kept_distance: { actor: 'exclaim' },
+  theft_foiled: { actor: 'shine', target: 'sweat', mood: 'danger' },
+  stole_crown: { actor: 'swirl', target: 'sweat' },
+  lost_wager: { actor: 'sparkle', target: 'crack' },
+  betrayed: { actor: 'snap', target: 'crack', mood: 'storm' },
+  persuaded: { actor: 'swirl', target: 'swirl' },
+  usurper_overthrown: { actor: 'shine', target: 'run', other: 'shine', mood: 'celebration' },
+  heir_imprisoned: { actor: 'storm', target: 'crack', mood: 'ruined' },
+  crown_reclaimed: { actor: 'shine', target: 'exclaim' },
+  coronation_refused: { actor: 'exclaim', target: 'sweat' },
+  crowned: { actor: 'sparkle', mood: 'celebration' },
+  abdicated: { actor: 'shine', target: 'sparkle' },
+  became_consort: { actor: 'sparkle', target: 'hearts', mood: 'celebration' },
 };
 
 /** Mood priority: the most dramatic event of the panel decides. */

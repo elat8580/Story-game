@@ -7,10 +7,12 @@ import type { PanelContext } from '../context';
 import { arrival, type ItemHandler, type Reaction, type RuleModule, type SceneHandler, type Violation } from './core';
 import { baseViolations, romanceReactions, runReactions, updateFriendships, type ReactionCursor } from './reactions';
 import { romance, tavernGossip } from './romance';
+import { royal } from './royal';
 
 export const MODULES: RuleModule[] = [
   romance,
   { reactions: romanceReactions, violations: baseViolations, afterScene: [tavernGossip] },
+  royal,
 ];
 
 const merge = <T,>(pick: (m: RuleModule) => Record<string, T> | undefined) =>
