@@ -102,6 +102,14 @@ export const time: RuleModule = {
           f.splice(f.indexOf('doomed'), 1);
           ctx.emit('destiny_rewritten', narrator, { target: x, witnesses: ctx.witnessesFor(narrator, x) });
         }
+        // The Narrator can also rewrite the fine print: pacts of those present are torn out of the book.
+        for (const k of ctx.world.contracts) {
+          if ((k.status !== 'active' && k.status !== 'broken') || !ctx.present(k.signer)) continue;
+          k.status = 'void';
+          const f = ctx.world.chars[k.signer].flags;
+          if (f.includes('soul_sold')) f.splice(f.indexOf('soul_sold'), 1);
+          ctx.emit('contract_rewritten', narrator, { target: k.signer });
+        }
       }
       const guide = ctx.awake().find((x) => ctx.has(x, 'wise'));
       for (const x of ctx.awake()) {

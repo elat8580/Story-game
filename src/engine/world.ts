@@ -83,6 +83,10 @@ export function createInitialWorld(level: LevelDef, db: ContentDB): WorldState {
   for (const d of init.dead ?? []) {
     world.chars[d].alive = false;
   }
+  for (const g of init.ghosts ?? []) {
+    world.chars[g].alive = false;
+    world.chars[g].ghost = true;
+  }
   for (const c of init.curses ?? []) addUnique(world.chars[c.who].curses, c.curse);
   for (const i of init.identities ?? []) world.chars[i.who].identity.shown = i.shown;
   for (const k of init.knows ?? []) addUnique(world.chars[k.who].knows, k.fact);

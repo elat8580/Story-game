@@ -4,7 +4,8 @@ import type { Board, Condition, LevelDef } from './types';
  * Structural validation for levels coming from outside the codebase
  * (editor import, future DLC files). Semantic checks are done by the validator.
  */
-const COND_KEYS = ['all', 'any', 'not', 'exists', 'romance', 'friends', 'loves', 'emotion', 'alive', 'flag', 'initialRel', 'event', 'before', 'promise', 'initialRomance', 'role', 'ruler', 'holds', 'cursed', 'ghost', 'knows', 'count', 'satisfied'];
+const COND_KEYS = ['all', 'any', 'not', 'exists', 'romance', 'friends', 'loves', 'emotion', 'alive', 'flag', 'initialRel', 'event', 'before', 'promise', 'initialRomance', 'role', 'ruler', 'holds', 'cursed', 'ghost', 'knows', 'count', 'satisfied', 'every', 'countWhere', 'roleChanged', 'contract', 'swapped', 'rel', 'same'];
+const CONSTRAINT_KINDS = ['maxCast', 'minCast', 'uniqueScenes', 'allPanels', 'forbidEvents', 'firstScene', 'lastScene', 'maxItems', 'soloPanels', 'everyCharacterOnce'];
 const MODES = ['story', 'devil', 'achievement'];
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -93,6 +94,25 @@ export function checkCondition(c: unknown, path: string, errors: string[], vars:
       if (!isObj(v) || typeof v.broken !== 'boolean') return errors.push(`${path}.promise: needs broken: boolean`);
       refs.push(...[v.from, v.to].filter((x) => x !== undefined));
       break;
+    case 'every':
+    case 'countWhere':
+      if (!isObj(v) || !isStrArr(v.vars) || v.vars.length !== 1) return errors.push(`${path}.${k}: needs { vars: [name], where }`);
+      if (v.of !== undefined && !isStrArr(v.of)) errors.push(`${path}.${k}.of: array of ids`);
+      return checkCondition(v.where, `${path}.${k}.where`, errors, [...vars, ...v.vars]);
+    case 'roleChanged':
+    case 'swapped':
+      if (!isObj(v) || typeof v.is !== 'boolean') return errors.push(`${path}.${k}: needs who, is`);
+      refs.push(v.who);
+      break;
+    case 'contract':
+      if (!isObj(v)) return errors.push(`${path}.contract: object expected`);
+      refs.push(...[v.signer, v.devil].filter((x) => x !== undefined));
+      break;
+    case 'rel':
+    case 'same':
+      if (!isObj(v)) return errors.push(`${path}.${k}: needs a, b`);
+      refs.push(v.a, v.b);
+      break;
   }
   for (const r of refs) {
     if (typeof r !== 'string') errors.push(`${path}.${k}: references must be strings`);
@@ -124,6 +144,10 @@ export function parseLevel(input: unknown): { level?: LevelDef; errors: string[]
     else (x[k] as unknown[]).forEach((b, i) => checkBoard(b, `${k}[${i}]`, errors));
   }
   if (x.initial !== undefined && !isObj(x.initial)) errors.push('initial: object expected');
+  if (x.constraints !== undefined) {
+    if (!Array.isArray(x.constraints)) errors.push('constraints: array expected');
+    else x.constraints.forEach((c, i) => (!isObj(c) || !CONSTRAINT_KINDS.includes(c.kind as string)) && errors.push(`constraints[${i}]: kind must be one of ${CONSTRAINT_KINDS.join(', ')}`));
+  }
   if (x.texts !== undefined) {
     if (!isObj(x.texts)) errors.push('texts: object expected');
     else

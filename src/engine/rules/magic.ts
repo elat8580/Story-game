@@ -140,6 +140,11 @@ export const magic: RuleModule = {
     love_potion(ctx) {
       const [x, y] = ctx.awake();
       if (!x || !y) return;
+      // Immortal hearts (demons, angels, Death, Time) are beyond the reach of potions.
+      if (ctx.has(x, 'immortal')) {
+        ctx.emit('potion_no_effect', x);
+        return;
+      }
       ctx.emit('drank_potion', x, { target: y });
       const c = ctx.world.chars[x];
       addUnique(c.effects, 'love_potion');

@@ -397,6 +397,8 @@ export interface InitialSetup {
   objects?: Record<string, string | null>;
   roles?: { who: string; role: SocialRole }[];
   dead?: string[];
+  /** Dead characters who linger as ghosts (their unfinished business goes in notes `business:<id>`). */
+  ghosts?: string[];
   curses?: { who: string; curse: string }[];
   identities?: { who: string; shown: string }[];
   knows?: { who: string; fact: string }[];

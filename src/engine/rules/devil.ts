@@ -209,7 +209,7 @@ function checkClauses(ctx: PanelContext) {
         broken = here && ctx.hasTag('holy');
         break;
       case 'secret':
-        broken = !!k.beneficiary && ctx.world.chars[k.beneficiary].knows.includes(k.fact);
+        broken = !!k.beneficiary && k.beneficiary !== k.devil && ctx.world.chars[k.beneficiary].knows.includes(k.fact);
         break;
       case 'no_mercy':
         broken = acts(['reconciled', 'apologized', 'befriended_ghost', 'became_friends']);
@@ -260,6 +260,13 @@ export function swapIdentity(ctx: PanelContext, x: string, y: string) {
       delete store[key];
       store[pairKey(na, nb)] = { ...bond, a: na, b: nb };
     }
+  }
+  // Whoever now sits on the throne without royal blood is a usurper.
+  for (const p of [x, y]) {
+    const f = w.chars[p].flags;
+    if (w.ruler === p && !f.includes('royal_blood') && !f.includes('heir')) addUnique(f, 'usurper');
+    else if (w.ruler !== p && f.includes('usurper') && w.notes[`usurpedBySwap:${p}`]) removeFlag(ctx, p, 'usurper');
+    if (w.ruler === p && f.includes('usurper')) w.notes[`usurpedBySwap:${p}`] = ['1'];
   }
   const shown = cx.identity.shown;
   cx.identity.shown = cy.identity.shown;
@@ -367,17 +374,27 @@ export const devil: RuleModule = {
       for (const x of ctx.actors) {
         const c = ctx.world.chars[x];
         if (!c.flags.includes('soul_sold')) continue;
+        if (!c.alive && !c.flags.includes('damned')) continue;
         const rescuer = ctx.awake().find((y) => y !== x && ctx.world.chars[y].alive && ctx.rel(y, x).love && ctx.has(y, 'brave'));
         if (rescuer) {
           removeFlag(ctx, x, 'soul_sold');
+          if (c.flags.includes('damned')) {
+            removeFlag(ctx, x, 'damned');
+            c.alive = true;
+          }
           for (const k of ctx.world.contracts) if (k.signer === x && k.status !== 'outwitted') k.status = 'void';
           ctx.feel(x, 'joy');
           ctx.emit('soul_rescued', rescuer, { target: x, ...(lucifer && { other: lucifer }) });
           continue;
         }
-        if (!lucifer) continue;
+        if (!lucifer || !c.alive) continue;
         c.alive = false;
         addUnique(c.flags, 'damned');
+        for (const [o, h] of Object.entries(ctx.world.objects)) if (h === x) ctx.world.objects[o] = null;
+        if (ctx.world.ruler === x) {
+          ctx.world.ruler = null;
+          ctx.emit('throne_empty', x);
+        }
         for (const k of ctx.world.contracts) if (k.signer === x && (k.status === 'active' || k.status === 'broken')) k.status = 'collected';
         ctx.emit('soul_claimed', lucifer, { target: x });
       }
@@ -431,9 +448,11 @@ export const devil: RuleModule = {
      */
     devils_gift(ctx) {
       const giver = ctx.everyone().find((x) => isDevil(ctx, x)) ?? ctx.actors[0];
+      // From a charming masked stranger, even the kind and the honest accept a gift. The wise never do.
+      const masked = ctx.present(giver) && ctx.world.chars[giver].flags.includes('disguised');
       for (const x of ctx.awake()) {
         if (!touchable(ctx, x)) continue;
-        if (ctx.has(x, 'kind') || ctx.has(x, 'honest') || ctx.has(x, 'wise')) {
+        if (ctx.has(x, 'wise') || (!masked && (ctx.has(x, 'kind') || ctx.has(x, 'honest')))) {
           if (isDemon(ctx, giver)) resisted(ctx, giver, x);
           ctx.emit('refused_gift', x);
           continue;

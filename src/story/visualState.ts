@@ -30,6 +30,8 @@ type Rule = { actor?: Effect; target?: Effect; other?: Effect; mood?: SceneMood 
 
 export const EVENT_VISUALS: Record<string, Rule> = {
   soul_redeemed: { actor: 'shine', target: 'sparkle', mood: 'peace' },
+  contract_rewritten: { actor: 'shine', target: 'sparkle' },
+  potion_no_effect: { actor: 'sweat' },
   false_happiness: { actor: 'aura' },
   riches_granted: { actor: 'sparkle' },
   devil_outwitted: { actor: 'shine', target: 'storm' },

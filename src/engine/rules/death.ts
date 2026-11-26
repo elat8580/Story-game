@@ -200,6 +200,11 @@ export const death: RuleModule = {
       for (const g of ctx.actors) {
         const c = ctx.world.chars[g];
         if (!c.ghost || !c.flags.includes('at_peace')) continue;
+        // A soul that belongs to the devil cannot ascend.
+        if (c.flags.includes('soul_sold')) {
+          ctx.emit('turned_away', g);
+          continue;
+        }
         c.ghost = false;
         addUnique(c.flags, 'ascended');
         ctx.emit('ascended', g);
