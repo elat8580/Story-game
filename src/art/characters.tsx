@@ -11,6 +11,8 @@ import { Puppet } from './puppet/Puppet';
 import { hasPuppet } from './puppet/styles';
 import { rasterUrl } from './registry';
 import { RIGS } from './manifest';
+import { useApp } from '../store/appStore';
+import { REWARDS } from '../game/rewards';
 
 export interface CharacterArtProps {
   id: string;
@@ -28,7 +30,19 @@ export interface CharacterArtProps {
 export const characterTier = (id: string): 'raster' | 'rig' | 'legacy' =>
   rasterUrl('characters', id, 'pose_stand') ? 'raster' : hasPuppet(id) ? 'rig' : 'legacy';
 
+/** Alternative looks unlocked in the Collection are applied to every art tier. */
 export const CharacterArt = memo(function CharacterArt(p: CharacterArtProps) {
+  const skin = useApp((s) => s.save.cosmetics.skins[p.id]);
+  const filter = skin ? REWARDS.find((r) => r.id === skin)?.filter : undefined;
+  if (!filter) return <CharacterArtInner {...p} />;
+  return (
+    <div className="skinned" style={{ filter, height: '100%', display: 'inline-flex', justifyContent: 'center' }}>
+      <CharacterArtInner {...p} />
+    </div>
+  );
+});
+
+const CharacterArtInner = memo(function CharacterArtInner(p: CharacterArtProps) {
   const { id, emotion = 'neutral', pose = 'stand', facing = 'right', crop = 'full', height, title } = p;
   const tier = characterTier(id);
   if (tier === 'raster') {

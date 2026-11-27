@@ -72,7 +72,7 @@ const SP = process.argv[2] || 'e2e-shots'; require('fs').mkdirSync(SP + '/shots'
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Čeština' }).click();
   await page.getByRole('button', { name: 'Zpět' }).click();
-  console.log('czech menu:', await page.locator('.menu-buttons .btn.big').innerText());
+  console.log('czech menu:', await page.locator('.mode-story strong').innerText());
   await page.screenshot({ path: `${SP}/shots/8-menu-cs.png` });
   // Offline: service worker serves the app shell
   await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 10000 }).catch(() => {});
@@ -83,7 +83,7 @@ const SP = process.argv[2] || 'e2e-shots'; require('fs').mkdirSync(SP + '/shots'
   // Performance on a throttled CPU: time to re-simulate on each edit
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
-  await page.locator('.btn.big').click();
+  await page.locator('.mode-story').click();
   await page.locator('.level-card').nth(1).click();
   const t0 = Date.now();
   await page.locator('.card').first().click();

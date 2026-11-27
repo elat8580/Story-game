@@ -21,7 +21,7 @@ export function Playback({ levelId }: { levelId: string }) {
 
   useEffect(() => {
     if (step >= used.length) {
-      go({ name: 'complete', levelId });
+      go(level.sandbox ? { name: 'game', levelId } : { name: 'complete', levelId });
       return;
     }
     play('page');
@@ -33,7 +33,7 @@ export function Playback({ levelId }: { levelId: string }) {
       clearTimeout(h);
       timers.forEach(clearTimeout);
     };
-  }, [step, used, sim, go, levelId, reduced]);
+  }, [step, used, sim, go, levelId, reduced, level]);
 
   if (!board) return null;
   const cur = used[Math.min(step, used.length - 1)];
@@ -51,7 +51,7 @@ export function Playback({ levelId }: { levelId: string }) {
           <span key={i} className={i <= step ? 'on' : ''} />
         ))}
       </div>
-      <button className="btn secondary skip" onClick={(e) => { e.stopPropagation(); go({ name: 'complete', levelId }); }}>
+      <button className="btn secondary skip" onClick={(e) => { e.stopPropagation(); go(level.sandbox ? { name: 'game', levelId } : { name: 'complete', levelId }); }}>
         {t('playback.skip')}
       </button>
     </div>

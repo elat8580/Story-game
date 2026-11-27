@@ -1,4 +1,5 @@
-import { LEVELS, LEVELS_BY_ID } from '../../data/levels';
+import { LEVELS_BY_ID } from '../../data/levels';
+import { nextLevel } from '../../game/progression';
 import { useApp } from '../../store/appStore';
 import { Frame, Seal } from '../components/Ornament';
 import { useT } from '../hooks/useT';
@@ -8,8 +9,11 @@ export function Complete({ levelId }: { levelId: string }) {
   const go = useApp((s) => s.go);
   const progress = useApp((s) => s.save.levels[levelId]);
   const level = LEVELS_BY_ID[levelId];
-  const idx = LEVELS.findIndex((l) => l.id === levelId);
-  const next = level.custom ? undefined : LEVELS[idx + 1];
+  const isUnlocked = useApp((s) => s.isUnlocked);
+  const recordPlayback = useApp((s) => s.recordPlayback);
+  const board = useApp((s) => s.finishedBoard);
+  const cand = nextLevel(levelId);
+  const next = cand && isUnlocked(cand.id) ? cand : undefined;
   const seals = progress?.seals;
   return (
     <div className="screen complete">
@@ -37,7 +41,7 @@ export function Complete({ levelId }: { levelId: string }) {
               {t('complete.next')}
             </button>
           )}
-          <button className="btn secondary" onClick={() => go({ name: 'playback', levelId })}>
+          <button className="btn secondary" onClick={() => board && recordPlayback(board, levelId)}>
             {t('complete.replay')}
           </button>
           {level.custom ? (
@@ -45,7 +49,7 @@ export function Complete({ levelId }: { levelId: string }) {
               {t('complete.to_editor')}
             </button>
           ) : (
-            <button className="btn secondary" onClick={() => go({ name: 'book' })}>
+            <button className="btn secondary" onClick={() => go({ name: 'book', mode: level.mode })}>
               {t('complete.to_book')}
             </button>
           )}

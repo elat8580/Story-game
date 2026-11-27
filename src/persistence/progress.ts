@@ -20,8 +20,35 @@ export interface Settings {
   quality: 'high' | 'low';
 }
 
+export interface PlayerStats {
+  storiesFinished: number;
+  hintsUsed: number;
+  /** Highest hint tier ever requested (for the 'hint master' achievement). */
+  maxHintTier: number;
+  panelsPlaced: number;
+  playbacks: number;
+  /** Largest number of visible events in one Sandbox story. */
+  sandboxBest: number;
+  sandboxStories: number;
+}
+
+/** Cosmetic choices unlocked through play (never sold for gameplay advantage). */
+export interface Cosmetics {
+  frame: string;
+  cover: string;
+  title: string;
+  /** characterId -> skin id */
+  skins: Record<string, string>;
+}
+
 export interface SaveData {
   version: 1;
+  stats: PlayerStats;
+  /** Discovered easter eggs (ids from game/eggs.ts). */
+  eggs: string[];
+  /** Achievements already announced (ids from game/rewards.ts). */
+  achievements: string[];
+  cosmetics: Cosmetics;
   levels: Record<string, LevelProgress>;
   settings: Settings;
   /** Characters and scenes the player has placed at least once. */
@@ -43,6 +70,10 @@ export function defaultSave(lang: Lang): SaveData {
   return {
     version: 1,
     levels: {},
+    stats: { storiesFinished: 0, hintsUsed: 0, maxHintTier: 0, panelsPlaced: 0, playbacks: 0, sandboxBest: 0, sandboxStories: 0 },
+    eggs: [],
+    achievements: [],
+    cosmetics: { frame: 'classic', cover: 'storybook', title: 'none', skins: {} },
     settings: { lang, sound: true, haptics: true, reducedMotion: false, quality: defaultQuality() },
     seenCharacters: [],
     seenScenes: [],
@@ -52,7 +83,14 @@ export function defaultSave(lang: Lang): SaveData {
 export async function loadSave(lang: Lang): Promise<SaveData> {
   const s = await kvGet<SaveData>(SAVE_KEY);
   if (!s || s.version !== 1) return defaultSave(lang);
-  return { ...defaultSave(lang), ...s, settings: { ...defaultSave(lang).settings, ...s.settings } };
+  const d = defaultSave(lang);
+  return {
+    ...d,
+    ...s,
+    settings: { ...d.settings, ...s.settings },
+    stats: { ...d.stats, ...s.stats },
+    cosmetics: { ...d.cosmetics, ...s.cosmetics, skins: { ...(s.cosmetics?.skins ?? {}) } },
+  };
 }
 
 export function writeSave(s: SaveData) {

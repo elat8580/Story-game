@@ -445,6 +445,8 @@ export interface LevelDef {
   /** Localisation keys are derived from the id: level.<id>.title / .goal / .hint1 / .hint2 */
   /** Editor-made levels carry their own texts and are not part of the campaign. */
   custom?: boolean;
+  /** The free-play Sandbox: no goal, never "won", not part of any campaign. */
+  sandbox?: boolean;
   texts?: Record<string, LevelTexts>;
 }
 

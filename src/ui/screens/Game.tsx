@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useFitGrid } from '../hooks/useFitGrid';
 import { DB } from '../../data/world';
 import { LEVELS_BY_ID } from '../../data/levels';
-import { isWin } from '../../engine/conditions';
+import { brokenConstraints, isWin } from '../../engine/conditions';
+import { detectEggs } from '../../game/eggs';
 import { getHint, type Hint } from '../../engine/hints';
 import { simulate } from '../../engine/simulate';
 import { play } from '../../audio/sfx';
@@ -28,6 +29,13 @@ export function Game({ levelId }: { levelId: string }) {
   const saveDraft = useApp((s) => s.saveDraft);
   const markSeen = useApp((s) => s.markSeen);
   const finishLevel = useApp((s) => s.finishLevel);
+  const recordEggs = useApp((s) => s.recordEggs);
+  const recordPlacement = useApp((s) => s.recordPlacement);
+  const recordHint = useApp((s) => s.recordHint);
+  const recordPlayback = useApp((s) => s.recordPlayback);
+  const recordSandbox = useApp((s) => s.recordSandbox);
+  const frame = useApp((s) => s.save.cosmetics.frame);
+  const [showRules, setShowRules] = useState(true);
   const g = useGame();
   const over = useDragStore((s) => s.over);
   const dragging = useDragStore((s) => s.payload);
@@ -44,7 +52,16 @@ export function Game({ levelId }: { levelId: string }) {
 
   const board = g.levelId === levelId ? g.board : [];
   const sim = useMemo(() => simulate(level, board, DB), [level, board]);
-  const won = useMemo(() => isWin({ sim, level }), [sim, level]);
+  const won = useMemo(() => !level?.sandbox && isWin({ sim, level }), [sim, level]);
+  const broken = useMemo(() => (level?.constraints?.length && sim.lastPanel >= 0 ? brokenConstraints({ sim, level }) : []), [sim, level]);
+
+  // Secrets are recognised after the story is simulated; they never change it.
+  useEffect(() => {
+    if (g.levelId !== levelId || sim.lastPanel < 0) return;
+    const found = detectEggs(sim, level);
+    if (found.length) recordEggs(found);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sim]);
 
   // Persist the draft and discovery whenever the board changes.
   useEffect(() => {
@@ -74,10 +91,14 @@ export function Game({ levelId }: { levelId: string }) {
     if (DB.scenes[id]) {
       g.placeScene(panel, id);
       play('place');
+      recordPlacement();
       return;
     }
     const status = g.placePiece(panel, id);
-    if (status === 'ok') play('place');
+    if (status === 'ok') {
+      play('place');
+      recordPlacement();
+    }
     else {
       play('deny');
       if (status === 'full') setToast(t('game.panel_full'));
@@ -144,6 +165,7 @@ export function Game({ levelId }: { levelId: string }) {
 
   const askHint = () => {
     const tier = g.nextHint();
+    recordHint(tier);
     setHint(getHint(level, board, tier, DB));
     play('hint');
   };
@@ -151,29 +173,64 @@ export function Game({ levelId }: { levelId: string }) {
   const finish = () => {
     finishLevel(levelId, board, g.hintsUsed);
     play('page');
-    go({ name: 'playback', levelId });
+    recordPlayback(board, levelId);
   };
+
+  const readSandbox = () => {
+    recordSandbox(sim.panelEvents.reduce((n, evs) => n + visibleEvents(evs).length, 0));
+    play('page');
+    recordPlayback(board, levelId);
+  };
+  const backTo = level.sandbox ? { name: 'menu' as const } : level.custom ? { name: 'editor' as const } : { name: 'book' as const, mode: level.mode };
+  const tag = level.sandbox
+    ? t('mode.sandbox')
+    : level.mode === 'devil'
+      ? `${t('devil.act', { n: level.chapter })} · ${level.index}`
+      : level.mode === 'achievement'
+        ? `${t('ach.category', { n: level.chapter })} · ${level.index}`
+        : `${t('book.chapter', { n: level.chapter })} · ${level.index}`;
 
   const skippedOf = (i: number) => sim.skipped.find((s) => s.panel === i)?.reason;
 
   return (
-    <div className="screen game premium">
+    <div className={`screen game premium frame-${frame}`}>
       <header className="game-top">
-        <button className="medallion back" onClick={() => go(level.custom ? { name: 'editor' } : { name: 'book' })} aria-label={t('common.back')}>
+        <button className="medallion back" onClick={() => go(backTo)} aria-label={t('common.back')}>
           <Icon name="back" />
         </button>
         <div className="title-cartouche">
-          <span className="chapter-tag">{t('book.chapter', { n: level.chapter })} · {level.index}</span>
+          <span className="chapter-tag">{tag}</span>
           <h2>{t(`level.${level.id}.title`)}</h2>
           <p className="goal-ribbon">{t(`level.${level.id}.goal`)}</p>
+          {!!level.constraints?.length && (
+            <div className={`rules-ribbon ${showRules ? 'open' : ''}`}>
+              <button className="rules-toggle" onClick={() => setShowRules((v) => !v)} aria-expanded={showRules}>
+                {t('ach.rules')} ({level.constraints.length})
+              </button>
+              {showRules && (
+                <ul>
+                  {level.constraints.map((k, i) => (
+                    <li key={i} className={broken.includes(i) ? 'broken' : ''}>
+                      {k.kind === 'forbidEvents'
+                        ? t(k.key)
+                        : t(`constraint.${k.kind}`, {
+                            n: 'n' in k ? k.n : 0,
+                            scenes: 'scenes' in k ? k.scenes.map((x) => t(`scene.${x}.name`)).join(' / ') : '',
+                          })}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
         </div>
-        <div className={`story-seal ${won ? 'met' : ''}`} aria-live="polite" title={won ? t('game.goal_met') : t('game.goal_not_met')}>
+        {!level.sandbox && <div className={`story-seal ${won ? 'met' : ''}`} aria-live="polite" title={won ? t('game.goal_met') : t('game.goal_not_met')}>
           <svg viewBox="0 0 60 60" aria-hidden>
             <path d="M30 3 l6 6 8 -2 3 8 8 3 -2 8 6 6 -6 6 2 8 -8 3 -3 8 -8 -2 -6 6 -6 -6 -8 2 -3 -8 -8 -3 2 -8 -6 -6 6 -6 -2 -8 8 -3 3 -8 8 2 Z" />
             <path d="M20 31 l7 7 13 -15" className="seal-check" />
           </svg>
           <span>{won ? t('game.goal_met') : t('game.goal_not_met')}</span>
-        </div>
+        </div>}
       </header>
 
       <main ref={boardRef} className={`board ${dragging ? 'is-dragging' : ''}`}>
@@ -208,9 +265,11 @@ export function Game({ levelId }: { levelId: string }) {
         <button className="medallion" onClick={() => { g.reset(); play('page'); }} disabled={board.every((p) => !p.scene && !p.slots.length)} aria-label={t('game.reset')} title={t('game.reset')}>
           <Icon name="reset" />
         </button>
-        <button className="medallion hint" onClick={askHint} disabled={won} aria-label={t('game.hint')} title={t('game.hint')}>
-          <Icon name="hint" />
-        </button>
+        {!level.sandbox && (
+          <button className="medallion hint" onClick={askHint} disabled={won} aria-label={t('game.hint')} title={t('game.hint')}>
+            <Icon name="hint" />
+          </button>
+        )}
         {DEV && (
           <button className="medallion dev" onClick={() => setInspect((v) => !v)} aria-label={t('game.inspector')} title={t('game.inspector')}>
             <Icon name="eye" />
@@ -222,6 +281,11 @@ export function Game({ levelId }: { levelId: string }) {
         {won && (
           <button className="finish-btn" onClick={finish}>
             {t('game.finish')}
+          </button>
+        )}
+        {level.sandbox && sim.lastPanel >= 0 && (
+          <button className="finish-btn" onClick={readSandbox}>
+            {t('sandbox.read')}
           </button>
         )}
       </div>

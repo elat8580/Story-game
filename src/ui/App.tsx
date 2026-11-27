@@ -12,6 +12,8 @@ import { Settings } from './screens/Settings';
 import { Editor } from './screens/Editor';
 import { ArtSheet } from './screens/ArtSheet';
 import { DEV } from './dev';
+import { Achievements, Collection, NoticeBanner, Stats } from './screens/Meta';
+import { LEVELS_BY_ID } from '../data/levels';
 
 export function App() {
   const ready = useApp((s) => s.ready);
@@ -30,12 +32,17 @@ export function App() {
   }, [settings]);
 
   if (!ready) return <div className="loading" aria-busy="true" />;
+  const levelMode = 'levelId' in screen ? LEVELS_BY_ID[screen.levelId]?.mode : undefined;
+  const mode = screen.name === 'book' ? (screen.mode ?? 'story') : (levelMode ?? 'story');
 
   return (
-    <div className={`app quality-${settings.quality ?? 'high'}`} data-mode="story" key={screen.name + ('levelId' in screen ? screen.levelId : '')}>
+    <div className={`app quality-${settings.quality ?? 'high'}`} data-mode={mode} key={screen.name + ('levelId' in screen ? screen.levelId : '')}>
       <ArtDefs />
       {screen.name === 'menu' && <MainMenu />}
-      {screen.name === 'book' && <Book />}
+      {screen.name === 'book' && <Book mode={screen.mode} />}
+      {screen.name === 'stats' && <Stats />}
+      {screen.name === 'achievements' && <Achievements />}
+      {screen.name === 'collection' && <Collection />}
       {screen.name === 'game' && <Game levelId={screen.levelId} />}
       {screen.name === 'playback' && <Playback levelId={screen.levelId} />}
       {screen.name === 'complete' && <Complete levelId={screen.levelId} />}
@@ -44,6 +51,7 @@ export function App() {
       {screen.name === 'settings' && <Settings />}
       {DEV && screen.name === 'editor' && <Editor />}
       {DEV && screen.name === 'artsheet' && <ArtSheet />}
+      <NoticeBanner />
     </div>
   );
 }

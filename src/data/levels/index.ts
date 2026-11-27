@@ -1,5 +1,7 @@
 import type { LevelDef } from '../../engine/types';
 import { registerTexts } from '../../i18n';
+import { CHARACTERS } from '../characters';
+import { ITEMS, SCENES } from '../world';
 import { CHAPTER_1 } from './chapter1';
 import { CHAPTER_2 } from './chapter2';
 import { CHAPTER_3 } from './chapter3';
@@ -23,6 +25,17 @@ export const ALL_LEVELS = LEVELS;
 
 /** All playable levels by id, including editor-made levels registered at runtime. */
 export const LEVELS_BY_ID: Record<string, LevelDef> = Object.fromEntries(LEVELS.map((l) => [l.id, l]));
+
+/** Sandbox: every character, scene and item, ten panels, no goal. */
+export const SANDBOX: LevelDef = {
+  id: 'SANDBOX', mode: 'story', chapter: 0, index: 0, difficulty: 1, panels: 10, slotsPerPanel: 4,
+  cast: CHARACTERS.map((c) => c.id),
+  scenes: SCENES.map((s) => s.id),
+  items: ITEMS.map((i) => i.id),
+  win: { event: { type: '__sandbox__' } },
+  parPanels: 1, solutions: [], counterexamples: [], sandbox: true,
+};
+LEVELS_BY_ID.SANDBOX = SANDBOX;
 
 /** Register (or replace) an editor level so the game screen can play-test it. */
 export function registerCustomLevel(level: LevelDef) {
