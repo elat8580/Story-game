@@ -104,7 +104,7 @@ export const CHAPTER_9: LevelDef[] = [
     ],
   },
   {
-    id: 'S44', mode: 'story', chapter: 9, index: 4, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'S44', mode: 'story', chapter: 9, index: 4, difficulty: 5, panels: 6, slotsPerPanel: 3,
     cast: ['oliver', 'rose', 'chronos', 'victor', 'eleanor'],
     scenes: ['village', 'ball', 'time_portal', 'garden', 'balcony'],
     items: [],

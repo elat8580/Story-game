@@ -16,7 +16,7 @@ const SPEECH = ['became_couple', 'rejected', 'lie', 'gossip_spread', 'news_sprea
 export const ACHIEVEMENT_LEVELS: LevelDef[] = [
   // ───────────────────────── Romance Challenges ─────────────────────────
   A({
-    id: 'A01', chapter: 1, index: 1, difficulty: 2, panels: 6, slotsPerPanel: 3,
+    id: 'A01', chapter: 1, index: 1, difficulty: 5, panels: 6, slotsPerPanel: 3,
     cast: ['adrian', 'rose', 'lucian', 'elara', 'cedric', 'felix', 'victor'],
     scenes: ['ball', 'garden', 'wedding', 'engagement', 'village'],
     items: ['ring'],
@@ -35,7 +35,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A02', chapter: 1, index: 2, difficulty: 2, panels: 4, slotsPerPanel: 3,
+    id: 'A02', chapter: 1, index: 2, difficulty: 3, panels: 4, slotsPerPanel: 3,
     cast: ['oliver', 'sebastian', 'rose', 'eleanor'],
     scenes: ['garden', 'village', 'magic_mirror', 'balcony', 'ball'],
     items: ['love_letter'],
@@ -59,7 +59,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A03', chapter: 1, index: 3, difficulty: 2, panels: 4, slotsPerPanel: 3,
+    id: 'A03', chapter: 1, index: 3, difficulty: 3, panels: 4, slotsPerPanel: 3,
     cast: ['dracula', 'alice', 'rose', 'oliver', 'cedric'],
     scenes: ['vampire_manor', 'ball', 'garden', 'bedroom', 'village'],
     items: [],
@@ -78,7 +78,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A04', chapter: 1, index: 4, difficulty: 3, panels: 7, slotsPerPanel: 2,
+    id: 'A04', chapter: 1, index: 4, difficulty: 5, panels: 7, slotsPerPanel: 2,
     cast: ['adrian', 'rose', 'oliver', 'sebastian', 'victor', 'aurora'],
     scenes: ['ball', 'garden', 'balcony', 'village', 'tavern'],
     items: [],
@@ -115,7 +115,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A06', chapter: 1, index: 6, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'A06', chapter: 1, index: 6, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['adrian', 'rose', 'echo', 'chronos', 'victor'],
     scenes: ['garden', 'ball', 'time_portal', 'argument', 'village'],
     items: [],
@@ -136,7 +136,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A07', chapter: 1, index: 7, difficulty: 2, panels: 6, slotsPerPanel: 2,
+    id: 'A07', chapter: 1, index: 7, difficulty: 5, panels: 6, slotsPerPanel: 2,
     cast: ['adrian', 'rose', 'victor', 'eleanor'],
     scenes: ['ball', 'garden', 'breakup', 'balcony', 'argument'],
     items: [],
@@ -155,7 +155,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A08', chapter: 1, index: 8, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'A08', chapter: 1, index: 8, difficulty: 4, panels: 5, slotsPerPanel: 3,
     cast: ['rose', 'victor', 'adrian', 'oliver', 'elara'],
     scenes: ['ball', 'garden', 'engagement', 'wedding', 'village'],
     items: ['love_potion', 'ring'],
@@ -177,7 +177,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A09', chapter: 1, index: 9, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'A09', chapter: 1, index: 9, difficulty: 1, panels: 6, slotsPerPanel: 3,
     cast: ['roland', 'felix', 'lilith', 'rose', 'sebastian', 'aurora'],
     scenes: ['garden', 'ball', 'reconciliation', 'village', 'tavern', 'balcony'],
     items: [],
@@ -196,7 +196,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A10', chapter: 1, index: 10, difficulty: 3, panels: 4, slotsPerPanel: 4,
+    id: 'A10', chapter: 1, index: 10, difficulty: 2, panels: 4, slotsPerPanel: 4,
     cast: ['adrian', 'rose', 'oliver', 'eleanor', 'victor', 'sebastian'],
     scenes: ['ball', 'garden', 'engagement', 'wedding', 'village'],
     items: ['ring'],
@@ -275,7 +275,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A13', chapter: 2, index: 3, difficulty: 2, panels: 4, slotsPerPanel: 3,
+    id: 'A13', chapter: 2, index: 3, difficulty: 1, panels: 4, slotsPerPanel: 3,
     cast: ['isadora', 'aldric', 'sebastian', 'victor', 'roland'],
     scenes: ['castle', 'throne_room', 'royal_hall', 'village', 'tavern'],
     items: [],
@@ -324,7 +324,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A15', chapter: 2, index: 5, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'A15', chapter: 2, index: 5, difficulty: 2, panels: 6, slotsPerPanel: 3,
     cast: ['aldric', 'isadora', 'lucian', 'morgana', 'grim', 'elara', 'roland'],
     scenes: ['village', 'witch_hut', 'throne_room', 'forest', 'castle', 'church'],
     items: [],
@@ -382,7 +382,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A17', chapter: 2, index: 7, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'A17', chapter: 2, index: 7, difficulty: 4, panels: 6, slotsPerPanel: 3,
     cast: ['aldric', 'felix', 'lucian', 'roland', 'isadora', 'sebastian'],
     scenes: ['castle', 'throne_room', 'tavern', 'royal_hall', 'village'],
     items: [],
@@ -405,7 +405,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A18', chapter: 2, index: 8, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'A18', chapter: 2, index: 8, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['sebastian', 'aldric', 'felix', 'roland', 'rose'],
     scenes: ['royal_hall', 'castle', 'tavern', 'village', 'garden'],
     items: [],
@@ -450,7 +450,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A20', chapter: 2, index: 10, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'A20', chapter: 2, index: 10, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['aldric', 'roland', 'sebastian', 'rose', 'felix', 'isadora'],
     scenes: ['tavern', 'village', 'royal_hall', 'castle', 'throne_room'],
     items: [],
@@ -476,7 +476,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
 
   // ───────────────────────── Supernatural Challenges ─────────────────────────
   A({
-    id: 'A21', chapter: 3, index: 1, difficulty: 5, panels: 7, slotsPerPanel: 4,
+    id: 'A21', chapter: 3, index: 1, difficulty: 3, panels: 7, slotsPerPanel: 4,
     cast: ['grim', 'oliver', 'adrian', 'rose', 'cedric', 'elara'],
     scenes: ['ball', 'forest', 'village', 'garden', 'cemetery'],
     items: [],
@@ -496,7 +496,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A22', chapter: 3, index: 2, difficulty: 2, panels: 4, slotsPerPanel: 3,
+    id: 'A22', chapter: 3, index: 2, difficulty: 1, panels: 4, slotsPerPanel: 3,
     cast: ['dracula', 'adrian', 'eleanor', 'aurora', 'rose', 'cedric', 'oliver'],
     scenes: ['tavern', 'vampire_manor', 'village', 'garden', 'ball'],
     items: [],
@@ -514,7 +514,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A23', chapter: 3, index: 3, difficulty: 2, panels: 4, slotsPerPanel: 3,
+    id: 'A23', chapter: 3, index: 3, difficulty: 1, panels: 4, slotsPerPanel: 3,
     cast: ['victor', 'morgana', 'rose', 'oliver', 'eleanor', 'roland'],
     scenes: ['witch_hut', 'village', 'tavern', 'garden', 'laboratory'],
     items: [],
@@ -538,7 +538,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A24', chapter: 3, index: 4, difficulty: 3, panels: 4, slotsPerPanel: 3,
+    id: 'A24', chapter: 3, index: 4, difficulty: 1, panels: 4, slotsPerPanel: 3,
     cast: ['gabriel', 'lucifer', 'lilith', 'grim', 'chronos', 'rose'],
     scenes: ['garden', 'ball', 'village', 'heaven', 'church'],
     items: [],
@@ -582,7 +582,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A26', chapter: 3, index: 6, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'A26', chapter: 3, index: 6, difficulty: 4, panels: 6, slotsPerPanel: 3,
     cast: ['ember', 'aurora', 'lucian', 'rose', 'roland', 'isadora'],
     scenes: ['garden', 'ball', 'dragon_cave', 'wedding', 'engagement', 'village'],
     items: ['ring'],
@@ -600,7 +600,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A27', chapter: 3, index: 7, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'A27', chapter: 3, index: 7, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['phantom', 'aldric', 'lilith', 'rose', 'eleanor', 'roland'],
     scenes: ['argument', 'hall_of_illusions', 'throne_room', 'cemetery', 'library'],
     items: [],
@@ -619,7 +619,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A28', chapter: 3, index: 8, difficulty: 3, panels: 4, slotsPerPanel: 3,
+    id: 'A28', chapter: 3, index: 8, difficulty: 1, panels: 4, slotsPerPanel: 3,
     cast: ['morgana', 'victor', 'elara', 'rose', 'eleanor'],
     scenes: ['witch_hut', 'magic_circle', 'laboratory', 'magic_mirror', 'village'],
     items: [],
@@ -649,7 +649,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A29', chapter: 3, index: 9, difficulty: 4, panels: 4, slotsPerPanel: 3,
+    id: 'A29', chapter: 3, index: 9, difficulty: 2, panels: 4, slotsPerPanel: 3,
     cast: ['eleanor', 'morgana', 'lucian', 'aurora', 'rose', 'felix'],
     scenes: ['witch_hut', 'magic_mirror', 'village', 'ball', 'library'],
     items: ['mask'],
@@ -708,7 +708,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
 
   // ───────────────────────── Chaos Challenges ─────────────────────────
   A({
-    id: 'A31', chapter: 4, index: 1, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'A31', chapter: 4, index: 1, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['isadora', 'felix', 'rose', 'oliver', 'lucian', 'eleanor', 'aldric'],
     scenes: ['tavern', 'marketplace', 'royal_hall', 'library', 'village'],
     items: [],
@@ -728,7 +728,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A32', chapter: 4, index: 2, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'A32', chapter: 4, index: 2, difficulty: 3, panels: 6, slotsPerPanel: 3,
     cast: ['felix', 'aldric', 'blake', 'arthur', 'rose', 'roland'],
     scenes: ['castle', 'crime_scene', 'detective_office', 'court', 'prison', 'village'],
     items: [],
@@ -755,7 +755,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A33', chapter: 4, index: 3, difficulty: 4, panels: 8, slotsPerPanel: 3,
+    id: 'A33', chapter: 4, index: 3, difficulty: 5, panels: 8, slotsPerPanel: 3,
     cast: ['roland', 'felix', 'rose', 'sebastian', 'isadora'],
     scenes: ['argument', 'reconciliation', 'tavern', 'village'],
     items: [],
@@ -779,7 +779,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A34', chapter: 4, index: 4, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'A34', chapter: 4, index: 4, difficulty: 4, panels: 5, slotsPerPanel: 3,
     cast: ['cedric', 'adrian', 'rose', 'oliver', 'victor'],
     scenes: ['bridge', 'forest', 'breakup', 'ball', 'village'],
     items: [],
@@ -806,7 +806,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A35', chapter: 4, index: 5, difficulty: 4, panels: 5, slotsPerPanel: 4,
+    id: 'A35', chapter: 4, index: 5, difficulty: 3, panels: 5, slotsPerPanel: 4,
     cast: ['adrian', 'rose', 'victor', 'eleanor', 'lilith', 'cedric'],
     scenes: ['ball', 'wedding', 'engagement', 'bedroom', 'garden', 'village'],
     items: ['mask'],
@@ -830,7 +830,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A36', chapter: 4, index: 6, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'A36', chapter: 4, index: 6, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['cedric', 'roland', 'rose', 'echo', 'oliver', 'ember'],
     scenes: ['forest', 'alt_reality', 'village', 'dragon_cave', 'tavern'],
     items: [],
@@ -849,7 +849,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A37', chapter: 4, index: 7, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'A37', chapter: 4, index: 7, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['fenrir', 'cedric', 'rose', 'sebastian', 'felix'],
     scenes: ['village', 'reconciliation', 'tavern', 'forest', 'garden'],
     items: [],
@@ -867,7 +867,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A38', chapter: 4, index: 8, difficulty: 4, panels: 7, slotsPerPanel: 3,
+    id: 'A38', chapter: 4, index: 8, difficulty: 5, panels: 7, slotsPerPanel: 3,
     cast: ['victor', 'rose', 'isadora', 'lucian', 'morgana', 'blake', 'arthur', 'aldric', 'felix'],
     scenes: ['ball', 'tavern', 'witch_hut', 'funeral', 'castle', 'detective_office', 'court'],
     items: ['mask'],
@@ -914,7 +914,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A40', chapter: 4, index: 10, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'A40', chapter: 4, index: 10, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['adrian', 'rose', 'oliver', 'victor', 'eleanor', 'roland'],
     scenes: ['argument', 'tavern', 'breakup', 'ball', 'village', 'garden'],
     items: [],
@@ -939,7 +939,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
 
   // ───────────────────────── Mastermind Challenges ─────────────────────────
   A({
-    id: 'A41', chapter: 5, index: 1, difficulty: 4, panels: 3, slotsPerPanel: 3,
+    id: 'A41', chapter: 5, index: 1, difficulty: 3, panels: 3, slotsPerPanel: 3,
     cast: ['aldric', 'felix', 'isadora', 'blake', 'arthur', 'roland'],
     scenes: ['castle', 'detective_office', 'court', 'crime_scene', 'tavern'],
     items: [],
@@ -959,7 +959,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A42', chapter: 5, index: 2, difficulty: 4, panels: 5, slotsPerPanel: 3,
+    id: 'A42', chapter: 5, index: 2, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['aurora', 'lucian', 'morgana', 'rose', 'oliver'],
     scenes: ['village', 'garden', 'witch_hut', 'ball', 'balcony'],
     items: [],
@@ -1005,7 +1005,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A44', chapter: 5, index: 4, difficulty: 3, panels: 4, slotsPerPanel: 4,
+    id: 'A44', chapter: 5, index: 4, difficulty: 4, panels: 4, slotsPerPanel: 4,
     cast: ['adrian', 'rose', 'lucian', 'elara', 'victor', 'aurora'],
     scenes: ['ball', 'garden', 'engagement', 'wedding', 'village'],
     items: ['ring'],
@@ -1047,7 +1047,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A46', chapter: 5, index: 6, difficulty: 4, panels: 5, slotsPerPanel: 3,
+    id: 'A46', chapter: 5, index: 6, difficulty: 3, panels: 5, slotsPerPanel: 3,
     cast: ['isadora', 'morgana', 'lucian', 'rose', 'eleanor', 'oliver'],
     scenes: ['tavern', 'witch_hut', 'funeral', 'village', 'library', 'marketplace'],
     items: [],
@@ -1121,7 +1121,7 @@ export const ACHIEVEMENT_LEVELS: LevelDef[] = [
     ],
   }),
   A({
-    id: 'A49', chapter: 5, index: 9, difficulty: 5, panels: 6, slotsPerPanel: 2,
+    id: 'A49', chapter: 5, index: 9, difficulty: 4, panels: 6, slotsPerPanel: 2,
     cast: ['narrator', 'aldric', 'rose', 'lucian', 'oliver', 'adrian', 'eleanor', 'grim'],
     scenes: ['crossroads', 'laboratory', 'funeral', 'afterlife_gate', 'village', 'church'],
     items: [],

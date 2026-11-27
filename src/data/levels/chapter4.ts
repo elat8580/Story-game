@@ -13,7 +13,7 @@ const KING = { ruler: 'aldric', objects: { crown: 'aldric' } };
 
 export const CHAPTER_4: LevelDef[] = [
   {
-    id: 'S16', mode: 'story', chapter: 4, index: 1, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'S16', mode: 'story', chapter: 4, index: 1, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['victor', 'eleanor', 'aurora', 'sebastian', 'adrian'],
     scenes: ['bedroom', 'ball', 'garden', 'village', 'tavern'],
     items: ['letter'],
@@ -47,7 +47,7 @@ export const CHAPTER_4: LevelDef[] = [
     ],
   },
   {
-    id: 'S17', mode: 'story', chapter: 4, index: 2, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'S17', mode: 'story', chapter: 4, index: 2, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['felix', 'aldric', 'roland', 'oliver', 'eleanor'],
     scenes: ['royal_hall', 'tavern', 'village', 'library', 'castle'],
     items: [],
@@ -77,7 +77,7 @@ export const CHAPTER_4: LevelDef[] = [
     ],
   },
   {
-    id: 'S18', mode: 'story', chapter: 4, index: 3, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'S18', mode: 'story', chapter: 4, index: 3, difficulty: 5, panels: 5, slotsPerPanel: 3,
     cast: ['aldric', 'felix', 'oliver', 'rose', 'eleanor'],
     scenes: ['castle', 'tavern', 'marketplace', 'village', 'library'],
     items: ['letter'],
@@ -96,7 +96,7 @@ export const CHAPTER_4: LevelDef[] = [
     ],
   },
   {
-    id: 'S19', mode: 'story', chapter: 4, index: 4, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'S19', mode: 'story', chapter: 4, index: 4, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['rose', 'victor', 'eleanor', 'oliver', 'lucian'],
     scenes: ['ball', 'garden', 'village', 'library', 'marketplace'],
     items: ['mask'],
@@ -126,7 +126,7 @@ export const CHAPTER_4: LevelDef[] = [
     ],
   },
   {
-    id: 'S20', mode: 'story', chapter: 4, index: 5, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'S20', mode: 'story', chapter: 4, index: 5, difficulty: 2, panels: 6, slotsPerPanel: 3,
     cast: ['isadora', 'adrian', 'rose', 'lucian', 'aldric', 'sebastian', 'eleanor'],
     scenes: ['royal_hall', 'tavern', 'marketplace', 'village', 'library', 'garden'],
     items: [],

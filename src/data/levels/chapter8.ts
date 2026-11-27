@@ -13,7 +13,7 @@ const KING = { ruler: 'aldric', objects: { crown: 'aldric' } };
 
 export const CHAPTER_8: LevelDef[] = [
   {
-    id: 'S36', mode: 'story', chapter: 8, index: 1, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'S36', mode: 'story', chapter: 8, index: 1, difficulty: 2, panels: 6, slotsPerPanel: 3,
     cast: ['aurora', 'felix', 'eleanor', 'ember', 'roland'],
     scenes: ['castle', 'tavern', 'library', 'dragon_cave', 'village', 'marketplace'],
     items: [],
@@ -67,7 +67,7 @@ export const CHAPTER_8: LevelDef[] = [
     ],
   },
   {
-    id: 'S38', mode: 'story', chapter: 8, index: 3, difficulty: 4, panels: 7, slotsPerPanel: 3,
+    id: 'S38', mode: 'story', chapter: 8, index: 3, difficulty: 5, panels: 7, slotsPerPanel: 3,
     cast: ['felix', 'arthur', 'blake', 'rose', 'aldric'],
     scenes: ['castle', 'crime_scene', 'detective_office', 'court', 'marketplace', 'prison'],
     items: [],
@@ -111,7 +111,7 @@ export const CHAPTER_8: LevelDef[] = [
     ],
   },
   {
-    id: 'S40', mode: 'story', chapter: 8, index: 5, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'S40', mode: 'story', chapter: 8, index: 5, difficulty: 1, panels: 6, slotsPerPanel: 3,
     cast: ['felix', 'oliver', 'blake', 'aldric', 'sebastian', 'rose'],
     scenes: ['detective_office', 'court', 'marketplace', 'prison', 'village', 'tavern'],
     items: ['letter'],

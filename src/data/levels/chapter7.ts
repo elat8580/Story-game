@@ -14,7 +14,7 @@ const HUMAN = (v: string) => ({ not: { flag: { who: v, flag: 'monster' } } });
 
 export const CHAPTER_7: LevelDef[] = [
   {
-    id: 'S31', mode: 'story', chapter: 7, index: 1, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'S31', mode: 'story', chapter: 7, index: 1, difficulty: 1, panels: 6, slotsPerPanel: 3,
     cast: ['ember', 'felix', 'eleanor', 'alice', 'cedric'],
     scenes: ['library', 'dragon_cave', 'tavern', 'village', 'forest', 'marketplace'],
     items: [],
@@ -33,7 +33,7 @@ export const CHAPTER_7: LevelDef[] = [
     ],
   },
   {
-    id: 'S32', mode: 'story', chapter: 7, index: 2, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'S32', mode: 'story', chapter: 7, index: 2, difficulty: 1, panels: 6, slotsPerPanel: 3,
     cast: ['rose', 'beast', 'eleanor', 'victor', 'oliver'],
     scenes: ['village', 'forest', 'garden', 'ball', 'library'],
     items: [],
@@ -58,7 +58,7 @@ export const CHAPTER_7: LevelDef[] = [
     ],
   },
   {
-    id: 'S33', mode: 'story', chapter: 7, index: 3, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'S33', mode: 'story', chapter: 7, index: 3, difficulty: 5, panels: 6, slotsPerPanel: 3,
     cast: ['cedric', 'rose', 'eleanor', 'ember', 'roland', 'felix'],
     scenes: ['ball', 'garden', 'library', 'dragon_cave', 'tavern', 'forest'],
     items: [],
@@ -87,7 +87,7 @@ export const CHAPTER_7: LevelDef[] = [
     ],
   },
   {
-    id: 'S34', mode: 'story', chapter: 7, index: 4, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'S34', mode: 'story', chapter: 7, index: 4, difficulty: 2, panels: 6, slotsPerPanel: 3,
     cast: ['dracula', 'alice', 'rose', 'eleanor', 'roland'],
     scenes: ['vampire_manor', 'ball', 'garden', 'tavern', 'village', 'cemetery'],
     items: [],
@@ -109,7 +109,7 @@ export const CHAPTER_7: LevelDef[] = [
     ],
   },
   {
-    id: 'S35', mode: 'story', chapter: 7, index: 5, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'S35', mode: 'story', chapter: 7, index: 5, difficulty: 1, panels: 6, slotsPerPanel: 3,
     cast: ['fenrir', 'rose', 'oliver', 'felix', 'roland'],
     scenes: ['village', 'forest', 'tavern', 'marketplace', 'garden'],
     items: [],

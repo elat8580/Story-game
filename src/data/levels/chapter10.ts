@@ -10,7 +10,7 @@ const LOSES = (who: string) => ({ satisfied: { who, is: false }, hint: 'hint.eve
 
 export const CHAPTER_10: LevelDef[] = [
   {
-    id: 'S46', mode: 'story', chapter: 10, index: 1, difficulty: 5, panels: 8, slotsPerPanel: 3,
+    id: 'S46', mode: 'story', chapter: 10, index: 1, difficulty: 4, panels: 8, slotsPerPanel: 3,
     cast: ['isadora', 'adrian', 'rose', 'lucian', 'aldric', 'oliver', 'sebastian'],
     scenes: ['garden', 'tavern', 'marketplace', 'royal_hall', 'village', 'library'],
     items: [],
@@ -40,7 +40,7 @@ export const CHAPTER_10: LevelDef[] = [
     ],
   },
   {
-    id: 'S47', mode: 'story', chapter: 10, index: 2, difficulty: 5, panels: 8, slotsPerPanel: 3,
+    id: 'S47', mode: 'story', chapter: 10, index: 2, difficulty: 4, panels: 8, slotsPerPanel: 3,
     cast: ['rose', 'adrian', 'grim', 'lucifer', 'gabriel', 'cedric'],
     scenes: ['village', 'funeral', 'afterlife_gate', 'wedding', 'devil_contract', 'cemetery', 'hell'],
     items: [],
@@ -77,7 +77,7 @@ export const CHAPTER_10: LevelDef[] = [
     ],
   },
   {
-    id: 'S48', mode: 'story', chapter: 10, index: 3, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'S48', mode: 'story', chapter: 10, index: 3, difficulty: 5, panels: 6, slotsPerPanel: 3,
     cast: ['oliver', 'victor', 'rose', 'lucifer', 'gabriel', 'aldric'],
     scenes: ['village', 'ball', 'argument', 'devil_contract', 'church', 'hell', 'tavern'],
     items: [],
@@ -103,7 +103,7 @@ export const CHAPTER_10: LevelDef[] = [
     ],
   },
   {
-    id: 'S49', mode: 'story', chapter: 10, index: 4, difficulty: 5, panels: 8, slotsPerPanel: 3,
+    id: 'S49', mode: 'story', chapter: 10, index: 4, difficulty: 3, panels: 8, slotsPerPanel: 3,
     cast: ['adrian', 'rose', 'victor', 'aldric', 'felix', 'grim'],
     scenes: ['argument', 'village', 'tavern', 'throne_room', 'forest', 'ball', 'bridge'],
     items: [],

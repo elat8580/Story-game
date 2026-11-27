@@ -19,7 +19,7 @@ const hates = (a: string, b: string): Condition => ({ rel: { a, b, maxAff: -2 } 
 export const DEVIL_LEVELS: LevelDef[] = [
   // ───────────────────────── Act I · Temptation ─────────────────────────
   D({
-    id: 'D01', chapter: 1, index: 1, difficulty: 2, panels: 5, slotsPerPanel: 3,
+    id: 'D01', chapter: 1, index: 1, difficulty: 3, panels: 5, slotsPerPanel: 3,
     cast: ['oliver', 'rose', 'adrian', 'lucifer', 'gabriel', 'eleanor'],
     scenes: ['village', 'ball', 'balcony', 'devil_contract', 'garden', 'magic_mirror', 'argument'],
     items: [],
@@ -45,7 +45,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D02', chapter: 1, index: 2, difficulty: 2, panels: 5, slotsPerPanel: 3,
+    id: 'D02', chapter: 1, index: 2, difficulty: 3, panels: 5, slotsPerPanel: 3,
     cast: ['adrian', 'rose', 'lucifer', 'gabriel', 'grim', 'cedric'],
     scenes: ['village', 'funeral', 'cemetery', 'devil_contract', 'church', 'afterlife_gate', 'wedding'],
     items: [],
@@ -74,7 +74,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D03', chapter: 1, index: 3, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'D03', chapter: 1, index: 3, difficulty: 4, panels: 5, slotsPerPanel: 3,
     cast: ['felix', 'aurora', 'rose', 'lucifer', 'roland', 'eleanor'],
     scenes: ['argument', 'devil_contract', 'ball', 'garden', 'throne_room', 'village', 'tavern'],
     items: [],
@@ -104,7 +104,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D04', chapter: 1, index: 4, difficulty: 4, panels: 7, slotsPerPanel: 3,
+    id: 'D04', chapter: 1, index: 4, difficulty: 5, panels: 7, slotsPerPanel: 3,
     cast: ['beast', 'eleanor', 'lucifer', 'gabriel', 'rose', 'oliver'],
     scenes: ['village', 'argument', 'devil_contract', 'magic_mirror', 'garden', 'ball', 'church'],
     items: [],
@@ -127,7 +127,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D05', chapter: 1, index: 5, difficulty: 2, panels: 4, slotsPerPanel: 2,
+    id: 'D05', chapter: 1, index: 5, difficulty: 1, panels: 4, slotsPerPanel: 2,
     cast: ['lucian', 'aurora', 'rose', 'felix', 'lucifer', 'eleanor'],
     scenes: ['ball', 'garden', 'village', 'balcony', 'library'],
     items: ['devils_gift'],
@@ -180,7 +180,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
 
   // ───────────────────────── Act II · Chaos ─────────────────────────
   D({
-    id: 'D07', chapter: 2, index: 1, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'D07', chapter: 2, index: 1, difficulty: 5, panels: 6, slotsPerPanel: 3,
     cast: ['adrian', 'rose', 'victor', 'oliver', 'lilith'],
     scenes: ['argument', 'ball', 'village', 'tavern', 'reconciliation'],
     items: [],
@@ -213,7 +213,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D08', chapter: 2, index: 2, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'D08', chapter: 2, index: 2, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['victor', 'eleanor', 'aurora', 'lucifer', 'gabriel', 'adrian'],
     scenes: ['bedroom', 'wedding', 'garden', 'ball', 'village', 'magic_mirror'],
     items: [],
@@ -241,7 +241,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D09', chapter: 2, index: 3, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'D09', chapter: 2, index: 3, difficulty: 4, panels: 6, slotsPerPanel: 3,
     cast: ['aldric', 'victor', 'lucifer', 'isadora', 'sebastian', 'gabriel'],
     scenes: ['argument', 'devil_contract', 'reconciliation', 'throne_room', 'village', 'tavern', 'church'],
     items: [],
@@ -260,7 +260,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D10', chapter: 2, index: 4, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'D10', chapter: 2, index: 4, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['oliver', 'aldric', 'lilith', 'gabriel', 'rose', 'eleanor'],
     scenes: ['argument', 'hall_of_illusions', 'village', 'royal_hall', 'library'],
     items: [],
@@ -284,7 +284,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D11', chapter: 2, index: 5, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'D11', chapter: 2, index: 5, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['oliver', 'felix', 'rose', 'aldric', 'roland', 'lilith'],
     scenes: ['village', 'hall_of_illusions', 'tavern', 'argument', 'library'],
     items: [],
@@ -312,7 +312,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D12', chapter: 2, index: 6, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'D12', chapter: 2, index: 6, difficulty: 3, panels: 6, slotsPerPanel: 3,
     cast: ['adrian', 'rose', 'lucifer', 'victor', 'eleanor', 'gabriel'],
     scenes: ['hall_of_illusions', 'magic_mirror', 'garden', 'village', 'argument', 'balcony'],
     items: [],
@@ -369,7 +369,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D14', chapter: 3, index: 2, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'D14', chapter: 3, index: 2, difficulty: 4, panels: 6, slotsPerPanel: 3,
     cast: ['roland', 'cedric', 'lilith', 'gabriel', 'rose', 'aurora'],
     scenes: ['bridge', 'village', 'forest', 'tavern', 'church', 'garden'],
     items: [],
@@ -398,7 +398,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D15', chapter: 3, index: 3, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'D15', chapter: 3, index: 3, difficulty: 3, panels: 6, slotsPerPanel: 3,
     cast: ['felix', 'aldric', 'isadora', 'lilith', 'roland', 'eleanor'],
     scenes: ['argument', 'hall_of_illusions', 'throne_room', 'royal_hall', 'library', 'village'],
     items: [],
@@ -430,7 +430,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D16', chapter: 3, index: 4, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'D16', chapter: 3, index: 4, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['lucifer', 'rose', 'adrian', 'eleanor', 'gabriel', 'oliver'],
     scenes: ['ball', 'village', 'garden', 'library', 'marketplace'],
     items: ['mask', 'devils_gift'],
@@ -483,7 +483,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D18', chapter: 3, index: 6, difficulty: 4, panels: 7, slotsPerPanel: 3,
+    id: 'D18', chapter: 3, index: 6, difficulty: 5, panels: 7, slotsPerPanel: 3,
     cast: ['felix', 'aldric', 'rose', 'lucifer', 'blake', 'arthur', 'roland'],
     scenes: ['argument', 'devil_contract', 'detective_office', 'court', 'crime_scene', 'village'],
     items: [],
@@ -515,7 +515,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
 
   // ───────────────────────── Act IV · Damnation ─────────────────────────
   D({
-    id: 'D19', chapter: 4, index: 1, difficulty: 4, panels: 7, slotsPerPanel: 3,
+    id: 'D19', chapter: 4, index: 1, difficulty: 5, panels: 7, slotsPerPanel: 3,
     cast: ['morgana', 'lucian', 'aurora', 'lucifer', 'gabriel', 'elara'],
     scenes: ['argument', 'devil_contract', 'garden', 'church', 'laboratory', 'magic_circle', 'ball'],
     items: [],
@@ -544,7 +544,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D20', chapter: 4, index: 2, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'D20', chapter: 4, index: 2, difficulty: 3, panels: 6, slotsPerPanel: 3,
     cast: ['aldric', 'isadora', 'lucifer', 'roland', 'lucian', 'gabriel'],
     scenes: ['funeral', 'argument', 'devil_contract', 'hell', 'throne_room', 'church'],
     items: [],
@@ -573,7 +573,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D21', chapter: 4, index: 3, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'D21', chapter: 4, index: 3, difficulty: 1, panels: 6, slotsPerPanel: 3,
     cast: ['rose', 'adrian', 'lucifer', 'gabriel', 'cedric', 'grim'],
     scenes: ['cemetery', 'hell', 'ball', 'garden', 'afterlife_gate', 'funeral'],
     items: ['love_potion'],
@@ -603,7 +603,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D22', chapter: 4, index: 4, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'D22', chapter: 4, index: 4, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['victor', 'eleanor', 'lucifer', 'rose', 'isadora', 'gabriel'],
     scenes: ['reconciliation', 'balcony', 'garden', 'throne_room', 'argument', 'village'],
     items: [],
@@ -633,7 +633,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D23', chapter: 4, index: 5, difficulty: 5, panels: 8, slotsPerPanel: 3,
+    id: 'D23', chapter: 4, index: 5, difficulty: 4, panels: 8, slotsPerPanel: 3,
     cast: ['rose', 'aldric', 'phantom', 'adrian', 'aurora', 'oliver', 'lucifer'],
     scenes: ['cemetery', 'heaven', 'hell', 'abandoned_house', 'funeral', 'afterlife_gate'],
     items: [],
@@ -669,7 +669,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D24', chapter: 4, index: 6, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'D24', chapter: 4, index: 6, difficulty: 2, panels: 6, slotsPerPanel: 3,
     cast: ['lucifer', 'blake', 'arthur', 'aldric', 'felix', 'roland', 'rose'],
     scenes: ['detective_office', 'court', 'crime_scene', 'prison', 'tavern', 'royal_hall'],
     items: [],
@@ -697,7 +697,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
 
   // ───────────────────────── Act V · The Devil's Defeat ─────────────────────────
   D({
-    id: 'D25', chapter: 5, index: 1, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'D25', chapter: 5, index: 1, difficulty: 2, panels: 6, slotsPerPanel: 3,
     cast: ['rose', 'lucifer', 'adrian', 'gabriel', 'eleanor', 'victor'],
     scenes: ['ball', 'argument', 'devil_contract', 'garden', 'village', 'church'],
     items: [],
@@ -720,7 +720,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D26', chapter: 5, index: 2, difficulty: 3, panels: 6, slotsPerPanel: 3,
+    id: 'D26', chapter: 5, index: 2, difficulty: 1, panels: 6, slotsPerPanel: 3,
     cast: ['lucifer', 'rose', 'eleanor', 'oliver', 'victor', 'gabriel'],
     scenes: ['village', 'garden', 'ball', 'devil_contract', 'argument', 'balcony'],
     items: ['devils_gift'],
@@ -782,7 +782,7 @@ export const DEVIL_LEVELS: LevelDef[] = [
     ],
   }),
   D({
-    id: 'D29', chapter: 5, index: 5, difficulty: 5, panels: 7, slotsPerPanel: 3,
+    id: 'D29', chapter: 5, index: 5, difficulty: 2, panels: 7, slotsPerPanel: 3,
     cast: ['lucifer', 'lilith', 'rose', 'felix', 'eleanor', 'oliver', 'adrian'],
     scenes: ['village', 'garden', 'ball', 'hell', 'devil_contract', 'marketplace'],
     items: ['devils_gift'],

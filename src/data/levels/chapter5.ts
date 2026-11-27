@@ -13,7 +13,7 @@ const LOVE: ['together', 'engaged', 'married'] = ['together', 'engaged', 'marrie
 
 export const CHAPTER_5: LevelDef[] = [
   {
-    id: 'S21', mode: 'story', chapter: 5, index: 1, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'S21', mode: 'story', chapter: 5, index: 1, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['lucian', 'morgana', 'aurora', 'felix', 'roland'],
     scenes: ['witch_hut', 'argument', 'tavern', 'garden', 'village'],
     items: [],
@@ -38,7 +38,7 @@ export const CHAPTER_5: LevelDef[] = [
     ],
   },
   {
-    id: 'S22', mode: 'story', chapter: 5, index: 2, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'S22', mode: 'story', chapter: 5, index: 2, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['morgana', 'elara', 'felix', 'oliver', 'victor'],
     scenes: ['witch_hut', 'tavern', 'argument', 'village', 'library'],
     items: [],
@@ -57,7 +57,7 @@ export const CHAPTER_5: LevelDef[] = [
     ],
   },
   {
-    id: 'S23', mode: 'story', chapter: 5, index: 3, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'S23', mode: 'story', chapter: 5, index: 3, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['lucian', 'rose', 'morgana', 'oliver', 'adrian'],
     scenes: ['witch_hut', 'garden', 'balcony', 'ball', 'laboratory'],
     items: ['love_potion'],
@@ -82,7 +82,7 @@ export const CHAPTER_5: LevelDef[] = [
     ],
   },
   {
-    id: 'S24', mode: 'story', chapter: 5, index: 4, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'S24', mode: 'story', chapter: 5, index: 4, difficulty: 5, panels: 5, slotsPerPanel: 3,
     cast: ['sebastian', 'aurora', 'lucian', 'isadora', 'roland'],
     scenes: ['magic_mirror', 'garden', 'village', 'ball', 'balcony', 'engagement', 'wedding'],
     items: ['ring'],
@@ -113,7 +113,7 @@ export const CHAPTER_5: LevelDef[] = [
     ],
   },
   {
-    id: 'S25', mode: 'story', chapter: 5, index: 5, difficulty: 4, panels: 6, slotsPerPanel: 3,
+    id: 'S25', mode: 'story', chapter: 5, index: 5, difficulty: 2, panels: 6, slotsPerPanel: 3,
     cast: ['victor', 'morgana', 'elara', 'rose', 'eleanor'],
     scenes: ['magic_mirror', 'magic_circle', 'reconciliation', 'tavern', 'garden', 'witch_hut'],
     items: [],

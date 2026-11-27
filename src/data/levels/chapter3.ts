@@ -13,7 +13,7 @@ const KING = { ruler: 'aldric', objects: { crown: 'aldric' } };
 
 export const CHAPTER_3: LevelDef[] = [
   {
-    id: 'S11', mode: 'story', chapter: 3, index: 1, difficulty: 2, panels: 4, slotsPerPanel: 3,
+    id: 'S11', mode: 'story', chapter: 3, index: 1, difficulty: 3, panels: 4, slotsPerPanel: 3,
     cast: ['aldric', 'felix', 'roland', 'sebastian'],
     scenes: ['royal_hall', 'castle', 'tavern', 'village', 'throne_room'],
     items: [],
@@ -40,7 +40,7 @@ export const CHAPTER_3: LevelDef[] = [
     ],
   },
   {
-    id: 'S12', mode: 'story', chapter: 3, index: 2, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'S12', mode: 'story', chapter: 3, index: 2, difficulty: 5, panels: 5, slotsPerPanel: 3,
     cast: ['rose', 'lucian', 'aldric', 'oliver'],
     scenes: ['ball', 'garden', 'wedding', 'throne_room', 'tavern'],
     items: ['ring'],
@@ -67,7 +67,7 @@ export const CHAPTER_3: LevelDef[] = [
     ],
   },
   {
-    id: 'S13', mode: 'story', chapter: 3, index: 3, difficulty: 3, panels: 5, slotsPerPanel: 3,
+    id: 'S13', mode: 'story', chapter: 3, index: 3, difficulty: 2, panels: 5, slotsPerPanel: 3,
     cast: ['aldric', 'isadora', 'lucian', 'sebastian', 'roland'],
     scenes: ['castle', 'secret_chamber', 'garden', 'royal_hall', 'throne_room'],
     items: [],

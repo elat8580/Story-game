@@ -32,7 +32,7 @@ export const CHAPTER_6: LevelDef[] = [
     ],
   },
   {
-    id: 'S27', mode: 'story', chapter: 6, index: 2, difficulty: 3, panels: 5, slotsPerPanel: 2,
+    id: 'S27', mode: 'story', chapter: 6, index: 2, difficulty: 4, panels: 5, slotsPerPanel: 2,
     cast: ['rose', 'adrian', 'grim', 'oliver', 'eleanor'],
     scenes: ['ball', 'village', 'garden', 'cemetery', 'forest', 'church'],
     items: [],
@@ -78,7 +78,7 @@ export const CHAPTER_6: LevelDef[] = [
     ],
   },
   {
-    id: 'S29', mode: 'story', chapter: 6, index: 4, difficulty: 4, panels: 5, slotsPerPanel: 3,
+    id: 'S29', mode: 'story', chapter: 6, index: 4, difficulty: 1, panels: 5, slotsPerPanel: 3,
     cast: ['rose', 'adrian', 'cedric', 'grim', 'gabriel'],
     scenes: ['funeral', 'cemetery', 'afterlife_gate', 'church', 'village'],
     items: [],

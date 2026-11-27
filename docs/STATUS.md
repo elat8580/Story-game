@@ -1,6 +1,6 @@
 # Project status: honest phase audit
 
-Current totals: `npm test` → 872 tests passing; `npm run e2e` → 3 browser scenarios (mobile touch, editor, desktop modes), 0 console errors; `npm run build` clean from `npm ci`.
+Current totals: `npm test` → 885 tests passing; `npm run e2e` → 4 browser suites (mobile touch, editor, desktop modes, 9 screen sizes), 0 console errors. **Release assessment: see [RELEASE_READINESS.md](../RELEASE_READINESS.md).**
 
 ## Phase 1: Architecture & story engine ✅ done, audited
 - Data model with all required character state fields (see ENGINE_RULES.md); deterministic pure simulation, full recompute per edit.
@@ -88,10 +88,10 @@ No emoji, no third-party art or audio.
 
 ## Not built yet (honest list)
 - **Painted art**: waiting for the raster deliveries; the vector art stays as the fallback (not further polished by decision).
-- **Music**: no orchestral soundtrack yet (only original synthesised sound effects); per-mode music is not implemented.
+- **Music**: the music system is implemented (per-mode tracks, crossfades, volumes, background pause, iOS unlock, offline) but the compositions are not delivered yet (`docs/audio/MUSIC_MANIFEST.md`).
 - **Devil/Achievement visuals**: own colour themes and the Hall of Illusions backdrop, but no mode-specific illustrations yet.
 - **Czech grammar**: captions use gender-neutral constructions; a gender field + declension tables are still planned.
-- **Capacitor builds and monetisation hooks**: architecture only (see `docs/MONETIZATION.md`), no store builds, no purchase code.
+- **Native builds**: Capacitor/Electron configuration and skeletons only (`docs/release/PLATFORMS.md`), no store builds; monetisation not implemented by decision.
 
 ## Graphics overhaul — status
 - **Approved:** technical direction of the S05 vertical slice (rig, engine-driven staging, game screen layout, asset pipeline, graphics/engine separation).

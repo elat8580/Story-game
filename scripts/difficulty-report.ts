@@ -129,4 +129,12 @@ writeFileSync('docs/DIFFICULTY_AUDIT.md', doc);
 console.log(`written docs/DIFFICULTY_AUDIT.md — ${flagged.length} levels with findings`);
 const suggestions = LEVELS.filter((l) => byId[l.id] && l.difficulty !== index(byId[l.id])).map((l) => `${l.id}:${l.difficulty}->${index(byId[l.id])}`);
 console.log(`ratings that differ from measurement (${suggestions.length}): ${suggestions.join(' ')}`);
-if (process.argv.includes('--apply')) writeFileSync('tmp-difficulty/measured.json', JSON.stringify(Object.fromEntries(LEVELS.filter((l) => byId[l.id]).map((l) => [l.id, index(byId[l.id])]))));
+/** Player-facing rating: quintiles of the raw index inside each mode (players compare levels within a mode). */
+const modeRating: Record<string, number> = {};
+for (const mode of ['story', 'devil', 'achievement']) {
+  const ls = LEVELS.filter((l) => l.mode === mode && byId[l.id]);
+  const xs = ls.map((l) => raw(byId[l.id])).sort((a, b) => a - b);
+  const mc = [0.2, 0.4, 0.6, 0.8].map((k) => xs[Math.floor((xs.length - 1) * k)]);
+  for (const l of ls) modeRating[l.id] = 1 + mc.filter((c) => raw(byId[l.id]) > c).length;
+}
+if (process.argv.includes('--apply')) writeFileSync('tmp-difficulty/measured.json', JSON.stringify(modeRating));
