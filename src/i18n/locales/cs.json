@@ -1669,5 +1669,10 @@
   "intro.achievement.1": "Každá výzva má vlastní pravidla, zobrazená pod zadáním. Porušené pravidlo při stavění zčervená.",
   "intro.achievement.2": "Pravidla jsou součástí hádanky: méně postav, neopakující se scény, zakázané události, daná první či poslední scéna.",
   "intro.achievement.3": "Kategorie se odemykají postupem v Příběhovém režimu; uvnitř kategorie můžete hrát v libovolném pořadí.",
-  "intro.achievement.4": "Vše, co jste se naučili, stále platí — kombinujte mechaniky nečekanými způsoby."
+  "intro.achievement.4": "Vše, co jste se naučili, stále platí — kombinujte mechaniky nečekanými způsoby.",
+  "settings.backup": "Záloha postupu",
+  "settings.backup_export": "Uložit do souboru",
+  "settings.backup_import": "Načíst ze souboru",
+  "settings.backup_ok": "Postup byl obnoven ze souboru.",
+  "settings.backup_bad": "Soubor není platná záloha Twisted Tales (nebo je poškozený). Nic nebylo změněno."
 }

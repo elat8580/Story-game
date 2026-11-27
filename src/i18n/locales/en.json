@@ -1669,5 +1669,10 @@
   "intro.achievement.1": "Every challenge has its own rules, shown under its goal. A broken rule turns red while you build.",
   "intro.achievement.2": "Rules are part of the puzzle: fewer characters, unique scenes, forbidden events, a fixed first or last scene.",
   "intro.achievement.3": "Categories open as you progress through Story Mode; inside a category you may play in any order.",
-  "intro.achievement.4": "Everything you learned still works — combine mechanics in unusual ways."
+  "intro.achievement.4": "Everything you learned still works — combine mechanics in unusual ways.",
+  "settings.backup": "Backup of your progress",
+  "settings.backup_export": "Save to file",
+  "settings.backup_import": "Load from file",
+  "settings.backup_ok": "Progress restored from the file.",
+  "settings.backup_bad": "This file is not a valid Twisted Tales save (or it is damaged). Nothing was changed."
 }

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { LEVELS, LEVELS_BY_ID, registerCustomLevel } from '../data/levels';
 import { loadEditorLevels } from '../editor/storage';
+import { requestPersistentStorage } from '../persistence/db';
 import type { Board, LevelMode } from '../engine/types';
 import { detectLang, translate } from '../i18n';
 import { defaultSave, loadSave, writeSave, type Cosmetics, type LevelProgress, type SaveData, type Settings } from '../persistence/progress';
@@ -54,6 +55,8 @@ interface AppState {
   dismissNotice(): void;
   markShown(key: string): void;
   resetProgress(): void;
+  /** Replace the whole save (imported backup file). */
+  replaceSave(s: SaveData): void;
   /** Dev tool (?dev only): mark every campaign level as completed. */
   devCompleteAll(): void;
   isUnlocked(levelId: string): boolean;
@@ -104,6 +107,7 @@ export const useApp = create<AppState>((set, get) => ({
   lastSeals: null,
   notices: [],
   async init() {
+    void requestPersistentStorage();
     const save = await loadSave(detectLang());
     // Editor levels are registered so play-tests survive a reload (dev only, never in the campaign).
     for (const l of await loadEditorLevels().catch(() => [])) {
@@ -211,6 +215,10 @@ export const useApp = create<AppState>((set, get) => ({
   },
   dismissNotice() {
     set({ notices: get().notices.slice(1) });
+  },
+  replaceSave(save) {
+    set({ save: { ...save, settings: get().save.settings }, notices: [] });
+    persist({ ...save, settings: get().save.settings });
   },
   resetProgress() {
     const save = { ...defaultSave(get().save.settings.lang), settings: get().save.settings };

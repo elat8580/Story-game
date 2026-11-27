@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { clearPlaytest, exportPlaytest, loadPlaytest } from '../../game/playtest';
+import { exportSaveFile, importSaveFile } from '../../persistence/progress';
 import { LANGS } from '../../i18n';
 import { useApp } from '../../store/appStore';
 import { Icon } from '../components/Icon';
@@ -13,6 +14,7 @@ export function Settings() {
   const set = useApp((s) => s.setSetting);
   const resetProgress = useApp((s) => s.resetProgress);
   const [confirm, setConfirm] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
   const slider = (k: 'musicVolume' | 'sfxVolume', label: string, disabled: boolean) => (
     <div className="setting-row">
       <span>{label}</span>
@@ -71,6 +73,38 @@ export function Settings() {
             ))}
           </div>
         </div>
+        <div className="setting-row">
+          <span>{t('settings.backup')}</span>
+          <span className="seg">
+            <button
+              onClick={() => {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([exportSaveFile(useApp.getState().save)], { type: 'application/json' }));
+                a.download = 'twisted-tales-save.json';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+              }}
+            >
+              {t('settings.backup_export')}
+            </button>
+            <label className="file-btn">
+              {t('settings.backup_import')}
+              <input
+                type="file"
+                accept="application/json,.json"
+                onChange={async (e) => {
+                  const f = e.target.files?.[0];
+                  if (!f) return;
+                  const s = importSaveFile(await f.text(), settings.lang);
+                  if (s) useApp.getState().replaceSave(s);
+                  setNote(s ? t('settings.backup_ok') : t('settings.backup_bad'));
+                  e.target.value = '';
+                }}
+              />
+            </label>
+          </span>
+        </div>
+        {note && <p className="setting-note" role="status">{note}</p>}
         {toggle('playtest', t('settings.playtest'))}
         <p className="setting-note">{t('settings.playtest_note')}</p>
         <div className="setting-row">

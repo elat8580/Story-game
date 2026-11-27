@@ -89,9 +89,38 @@ export function defaultSave(lang: Lang): SaveData {
   };
 }
 
-export async function loadSave(lang: Lang): Promise<SaveData> {
-  const s = await kvGet<SaveData>(SAVE_KEY);
-  if (!s || s.version !== 1) return defaultSave(lang);
+/** Small, fast checksum (FNV-1a) to detect truncated or corrupted save records. */
+export function checksum(text: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16);
+}
+
+interface SealedSave {
+  sum: string;
+  json: string;
+  savedAt: number;
+}
+export const BACKUP_KEY = 'save-v1-backup';
+
+function unseal(rec: unknown): SaveData | null {
+  if (!rec || typeof rec !== 'object') return null;
+  // Legacy saves (before checksums) were the bare object.
+  if ('version' in rec && (rec as SaveData).version === 1) return rec as SaveData;
+  const r = rec as SealedSave;
+  if (typeof r.json !== 'string' || checksum(r.json) !== r.sum) return null;
+  try {
+    const d = JSON.parse(r.json) as SaveData;
+    return d.version === 1 ? d : null;
+  } catch {
+    return null;
+  }
+}
+
+function migrate(s: SaveData, lang: Lang): SaveData {
   const d = defaultSave(lang);
   return {
     ...d,
@@ -99,9 +128,44 @@ export async function loadSave(lang: Lang): Promise<SaveData> {
     settings: { ...d.settings, ...s.settings },
     stats: { ...d.stats, ...s.stats },
     cosmetics: { ...d.cosmetics, ...s.cosmetics, skins: { ...(s.cosmetics?.skins ?? {}) } },
+    seen: s.seen ?? [],
   };
 }
 
-export function writeSave(s: SaveData) {
-  return kvSet(SAVE_KEY, s);
+/** Load the save; a corrupted main record falls back to the previous good copy. */
+export async function loadSave(lang: Lang): Promise<SaveData> {
+  const main = unseal(await kvGet<unknown>(SAVE_KEY));
+  if (main) return migrate(main, lang);
+  const backup = unseal(await kvGet<unknown>(BACKUP_KEY));
+  return backup ? migrate(backup, lang) : defaultSave(lang);
+}
+
+/** Write the save with a checksum; the previous good record becomes the backup. Writes are serialised. */
+let queue: Promise<void> = Promise.resolve();
+export function writeSave(s: SaveData): Promise<void> {
+  queue = queue
+    .catch(() => undefined)
+    .then(async () => {
+      const prev = await kvGet<unknown>(SAVE_KEY);
+      if (unseal(prev)) await kvSet(BACKUP_KEY, prev);
+      const json = JSON.stringify(s);
+      await kvSet<SealedSave>(SAVE_KEY, { sum: checksum(json), json, savedAt: Date.now() });
+    });
+  return queue;
+}
+
+/** Manual backup: the whole save as a file the player keeps (Settings → export / import). */
+export function exportSaveFile(s: SaveData): string {
+  const json = JSON.stringify(s);
+  return JSON.stringify({ format: 'twisted-tales-save', sum: checksum(json), json });
+}
+export function importSaveFile(text: string, lang: Lang): SaveData | null {
+  try {
+    const f = JSON.parse(text) as { format?: string; sum: string; json: string };
+    if (f.format !== 'twisted-tales-save') return null;
+    const d = unseal({ sum: f.sum, json: f.json, savedAt: 0 });
+    return d ? migrate(d, lang) : null;
+  } catch {
+    return null;
+  }
 }

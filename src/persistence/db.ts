@@ -26,7 +26,32 @@ function open(): Promise<IDBDatabase | null> {
   return dbPromise;
 }
 
+/**
+ * Platform storage adapter. The web build uses IndexedDB (below); native
+ * wrappers (Capacitor Preferences/Filesystem on iOS/Android, a file in the
+ * user-data folder for Steam/Electron, which Steam Cloud can sync) install their
+ * own adapter at start-up with setStorageAdapter — nothing else changes.
+ */
+export interface StorageAdapter {
+  get(key: string): Promise<unknown>;
+  set(key: string, value: unknown): Promise<void>;
+}
+let adapter: StorageAdapter | null = null;
+export function setStorageAdapter(a: StorageAdapter | null) {
+  adapter = a;
+}
+
+/** Ask the browser not to evict our data under storage pressure (Safari/Chrome). */
+export async function requestPersistentStorage(): Promise<boolean> {
+  try {
+    return (await navigator.storage?.persist?.()) ?? false;
+  } catch {
+    return false;
+  }
+}
+
 export async function kvGet<T>(key: string): Promise<T | undefined> {
+  if (adapter) return (await adapter.get(key)) as T | undefined;
   const db = await open();
   if (!db) return memory.get(key) as T | undefined;
   return new Promise((resolve) => {
@@ -37,6 +62,7 @@ export async function kvGet<T>(key: string): Promise<T | undefined> {
 }
 
 export async function kvSet<T>(key: string, value: T): Promise<void> {
+  if (adapter) return adapter.set(key, value);
   const db = await open();
   if (!db) {
     memory.set(key, value);

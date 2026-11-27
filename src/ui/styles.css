@@ -799,3 +799,34 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 .mode-intro li { margin: 6px 0; }
 .intro-devil { border-color: #d4a63a; }
 .intro-achievement { border-color: #e0be55; }
+.file-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; padding: 6px 12px; cursor: pointer; } .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* ---- Phones in landscape (and other short screens): palette beside the board ---- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .game.premium {
+    display: grid; gap: 4px 8px;
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 36%);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'top top' 'board side' 'tools side';
+  }
+  .game.premium .game-top { grid-area: top; }
+  .game.premium .board { grid-area: board; }
+  .game.premium .toolbar { grid-area: tools; }
+  .game.premium .coach, .game.premium .palette { grid-column: 2; }
+  .game.premium .coach { grid-row: 3; align-self: end; font-size: 0.74rem; margin: 0; padding: 4px 8px; }
+  .game.premium .palette { grid-row: 2; margin: 0; overflow-y: auto; border-radius: 10px 0 0 0; }
+  .game.premium .cards { flex-wrap: wrap; overflow-x: visible; justify-content: flex-start; }
+  .game.premium .card { width: 84px; }
+  .game.premium .card-art { height: 62px; }
+  .game.premium .title-cartouche { padding: 2px 10px; }
+  .game.premium .goal-ribbon { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .game.premium .chapter-tag { display: none; }
+}
+/* ---- Large monitors: scale the whole interface and keep panels a readable size ---- */
+@media (min-width: 1700px) and (min-height: 950px) {
+  html { font-size: clamp(16px, 0.95vw, 26px); }
+  .premium .board-grid { max-width: 78%; margin: 0 auto; }
+  .premium .card { width: 128px; }
+  .premium .card-art { height: 128px; }
+  .medallion { width: 54px; height: 54px; }
+}
