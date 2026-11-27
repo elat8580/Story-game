@@ -58,9 +58,24 @@ interface AppState {
   isUnlocked(levelId: string): boolean;
 }
 
-const persist = (s: SaveData) => {
-  void writeSave(s).catch(() => undefined);
+/** Saves are coalesced (one IndexedDB write per burst of edits) and flushed when the page is hidden. */
+let pending: SaveData | null = null;
+let timer: ReturnType<typeof setTimeout> | null = null;
+const flush = () => {
+  if (timer) clearTimeout(timer);
+  timer = null;
+  if (pending) void writeSave(pending).catch(() => undefined);
+  pending = null;
 };
+const persist = (s: SaveData) => {
+  pending = s;
+  if (!timer) timer = setTimeout(flush, 200);
+};
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && flush());
+}
+export const flushSave = flush;
 
 /** Apply a save update, announce anything newly earned, persist. */
 function commit(get: () => AppState, set: (p: Partial<AppState>) => void, next: SaveData, extra: Partial<AppState> = {}) {

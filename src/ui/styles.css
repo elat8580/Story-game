@@ -407,6 +407,9 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 }
 
 .game.premium {
+  /* The game screen is exactly one viewport tall: the board measures the space it is given
+     (never its own content), so the panel grid cannot feed back into its own size. */
+  height: 100vh; height: 100dvh; overflow: hidden; flex: none;
   padding: max(8px, env(safe-area-inset-top)) 10px 0;
   gap: 6px;
   max-width: none;
@@ -604,7 +607,9 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 .drag-ghost .rig-char { height: 96px; }
 
 @media (min-width: 900px) {
-  .premium .cards { justify-content: center; }
+  /* Centre short card rows without making the start of long (overflowing) rows unreachable. */
+  .premium .cards > :first-child { margin-left: auto; }
+  .premium .cards > :last-child { margin-right: auto; }
   .premium .card { width: 100px; }
   .premium .card-art { height: 100px; }
 }

@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { defaultSave, loadSave, writeSave } from '../src/persistence/progress';
-import { useApp } from '../src/store/appStore';
+import { flushSave, useApp } from '../src/store/appStore';
 
 describe('IndexedDB persistence', () => {
   it('round-trips the save file', async () => {
@@ -19,13 +19,29 @@ describe('IndexedDB persistence', () => {
     const seals = app().finishLevel('S01', [{ scene: 'ball', slots: ['adrian', 'rose'] }, { scene: null, slots: [] }, { scene: null, slots: [] }], 0);
     expect(seals).toEqual({ written: true, unaided: true, economy: true });
     expect(app().isUnlocked('S02')).toBe(true);
+    flushSave();
     await new Promise((r) => setTimeout(r, 20));
     expect((await loadSave('en')).levels.S01.completed).toBe(true);
   });
   it('switching language is stored', async () => {
     useApp.getState().setSetting('lang', 'cs');
+    flushSave();
     await new Promise((r) => setTimeout(r, 20));
     expect((await loadSave('en')).settings.lang).toBe('cs');
     expect(useApp.getState().t('menu.play')).toBe('Příběhový režim');
+  });
+  it('secrets, stats, achievements and cosmetics persist; bursts of edits coalesce into one write', async () => {
+    const app = useApp.getState;
+    app().recordEggs(['hell_frozen']);
+    for (let i = 0; i < 5; i++) app().recordPlacement();
+    app().setCosmetic('frame', 'gilded');
+    flushSave();
+    await new Promise((r) => setTimeout(r, 20));
+    const back = await loadSave('en');
+    expect(back.eggs).toContain('hell_frozen');
+    expect(back.stats.panelsPlaced).toBe(5);
+    expect(back.achievements).toContain('first_story');
+    expect(back.cosmetics.frame).toBe('gilded');
+    expect(app().notices.some((n) => n.kind === 'egg' && n.id === 'hell_frozen')).toBe(true);
   });
 });

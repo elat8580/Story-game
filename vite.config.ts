@@ -20,9 +20,18 @@ export default defineConfig({
         orientation: 'any',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,json}'] },
+      // Painted raster layers (WebP) are precached too, so the whole game plays offline.
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,json,webp,png}'], maximumFileSizeToCacheInBytes: 6 * 1024 * 1024 },
     }),
   ],
+  build: {
+    chunkSizeWarningLimit: 700,
+    rollupOptions: {
+      output: {
+        manualChunks: (id) => (id.includes('node_modules/react') || id.includes('node_modules/scheduler') ? 'react' : id.includes('/src/i18n/locales/') ? 'locales' : undefined),
+      },
+    },
+  },
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],

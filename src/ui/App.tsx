@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { configureFeedback } from '../audio/sfx';
 import { useApp } from '../store/appStore';
 import { ArtDefs } from '../art/defs';
@@ -9,12 +9,14 @@ import { Characters, Scenes } from './screens/Library';
 import { MainMenu } from './screens/MainMenu';
 import { Playback } from './screens/Playback';
 import { Settings } from './screens/Settings';
-import { Editor } from './screens/Editor';
-import { ArtSheet } from './screens/ArtSheet';
 import { DEV } from './dev';
 import { Achievements, Collection, NoticeBanner, Stats } from './screens/Meta';
-import { Pivots } from './screens/Pivots';
 import { LEVELS_BY_ID } from '../data/levels';
+
+// Developer tools are split into their own chunks: players never download them.
+const Editor = lazy(() => import('./screens/Editor').then((m) => ({ default: m.Editor })));
+const ArtSheet = lazy(() => import('./screens/ArtSheet').then((m) => ({ default: m.ArtSheet })));
+const Pivots = lazy(() => import('./screens/Pivots').then((m) => ({ default: m.Pivots })));
 
 export function App() {
   const ready = useApp((s) => s.ready);
@@ -50,9 +52,13 @@ export function App() {
       {screen.name === 'characters' && <Characters />}
       {screen.name === 'scenes' && <Scenes />}
       {screen.name === 'settings' && <Settings />}
-      {DEV && screen.name === 'editor' && <Editor />}
-      {DEV && screen.name === 'artsheet' && <ArtSheet />}
-      {DEV && screen.name === 'pivots' && <Pivots />}
+      {DEV && (
+        <Suspense fallback={<div className="loading" aria-busy="true" />}>
+          {screen.name === 'editor' && <Editor />}
+          {screen.name === 'artsheet' && <ArtSheet />}
+          {screen.name === 'pivots' && <Pivots />}
+        </Suspense>
+      )}
       <NoticeBanner />
     </div>
   );
