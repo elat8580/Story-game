@@ -330,6 +330,8 @@ export interface EventPattern {
   target?: Ref;
   other?: Ref;
   data?: Record<string, string | number | boolean>;
+  /** Actor and target are these two, in either order. */
+  between?: [Ref, Ref];
   /** Restrict to the last non-empty panel of the story. */
   inLastPanel?: boolean;
 }
@@ -359,7 +361,7 @@ export type Condition = CondBase &
     | { cursed: { who: Ref; curse?: string; is: boolean } }
     | { ghost: { who: Ref; is: boolean } }
     | { knows: { who: Ref; event: EventPattern } }
-    | { count: { event: EventPattern; min?: number; max?: number; distinct?: 'actor' | 'target' } }
+    | { count: { event: EventPattern; min?: number; max?: number; distinct?: 'actor' | 'target' | 'type' } }
     | { satisfied: { who: Ref; is: boolean } }
     | { event: EventPattern }
     | { before: [EventPattern, EventPattern] }

@@ -11,13 +11,14 @@ import { CHAPTER_8 } from './chapter8';
 import { CHAPTER_9 } from './chapter9';
 import { CHAPTER_10 } from './chapter10';
 import { DEVIL_LEVELS } from './devil';
+import { ACHIEVEMENT_LEVELS } from './achievement';
 
 /** Story Mode: 10 chapters × 5 levels. */
 export const STORY_LEVELS: LevelDef[] = [...CHAPTER_1, ...CHAPTER_2, ...CHAPTER_3, ...CHAPTER_4, ...CHAPTER_5, ...CHAPTER_6, ...CHAPTER_7, ...CHAPTER_8, ...CHAPTER_9, ...CHAPTER_10];
-export { DEVIL_LEVELS };
+export { DEVIL_LEVELS, ACHIEVEMENT_LEVELS };
 
 /** Every campaign level of all three modes. New chapters are appended here as data only. */
-export const LEVELS: LevelDef[] = [...STORY_LEVELS, ...DEVIL_LEVELS];
+export const LEVELS: LevelDef[] = [...STORY_LEVELS, ...DEVIL_LEVELS, ...ACHIEVEMENT_LEVELS];
 export const ALL_LEVELS = LEVELS;
 
 /** All playable levels by id, including editor-made levels registered at runtime. */

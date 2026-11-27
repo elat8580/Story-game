@@ -24,6 +24,10 @@ function matchEvent(e: StoryEvent, p: EventPattern, b: Bindings, env: EvalEnv): 
   if (p.actor && e.actor !== resolve(p.actor, b)) return false;
   if (p.target && e.target !== resolve(p.target, b)) return false;
   if (p.other && e.other !== resolve(p.other, b)) return false;
+  if (p.between) {
+    const [x, y] = p.between.map((r) => resolve(r, b));
+    if (!((e.actor === x && e.target === y) || (e.actor === y && e.target === x))) return false;
+  }
   if (p.inLastPanel && e.panel !== env.sim.lastPanel) return false;
   if (p.data) for (const [k, v] of Object.entries(p.data)) if (e.data?.[k] !== v) return false;
   return true;
