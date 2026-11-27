@@ -760,3 +760,24 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 .rules-ribbon li { color: #3a1d10; }
 .rules-ribbon li.broken { color: #a8323e; }
 .rules-toggle { color: #3a1d10; }
+
+/* Raster rig: blink layer and joint easing shared with the vector puppet */
+.raster-char { display: flex; justify-content: center; }
+.raster-puppet .pp-joint { transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.raster-puppet .rr-blink { opacity: 0; animation: rr-blink 5.2s steps(1) infinite; }
+@keyframes rr-blink { 0%, 95% { opacity: 0; } 96%, 98% { opacity: 1; } }
+.reduced-motion .raster-puppet .rr-blink { animation: none; }
+.quality-low .raster-puppet .rr-blink { animation: none; }
+
+/* Dev: pivot calibration */
+.pv-empty { text-align: center; font-style: italic; margin-top: 40px; }
+.pv-layout { display: grid; grid-template-columns: 1fr minmax(220px, 300px); gap: 14px; }
+@media (max-width: 720px) { .pv-layout { grid-template-columns: 1fr; } }
+.pv-stage { display: flex; gap: 12px; justify-content: center; align-items: flex-end; background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 24px 24px; border-radius: 12px; padding: 12px; overflow: auto; }
+.pv-figure.ref { opacity: 0.55; }
+.pv-controls { display: flex; flex-direction: column; gap: 8px; }
+.pv-controls fieldset { border: 1px solid var(--ink-soft); border-radius: 8px; display: grid; gap: 4px; }
+.pv-num { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 0.86rem; }
+.pv-num input, .pv-num select { width: 120px; font: inherit; }
+.pv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pv-note { font-size: 0.78rem; font-style: italic; }

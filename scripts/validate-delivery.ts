@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
-import { CHROMA_KEY, FACE_GRID, s05Deliverables, type Deliverable, type Rect } from '../src/art/production';
+import { allCharacterDeliverables, CHROMA_KEY, FACE_GRID, s05Deliverables, type Deliverable, type Rect } from '../src/art/production';
 
 const strict = process.argv.includes('--strict');
 const key = [parseInt(CHROMA_KEY.slice(1, 3), 16), parseInt(CHROMA_KEY.slice(3, 5), 16), parseInt(CHROMA_KEY.slice(5, 7), 16)];
@@ -108,11 +108,13 @@ function validateInner(d: Deliverable, path: string) {
   if (img.keyed) warnings.push(`${d.file}: uses the ${CHROMA_KEY} key instead of alpha (will be keyed out on import)`);
 }
 
-const D = s05Deliverables();
+// S05 scenes/items + all 30 characters; only S05 files are required with --strict.
+const S05 = new Set(s05Deliverables().map((d) => d.file));
+const D = [...s05Deliverables().filter((d) => !['model_sheet', 'body_parts', 'faces', 'hair_back'].includes(d.kind)), ...allCharacterDeliverables()];
 for (const d of D) {
   const path = join(d.dir, d.file);
   if (!existsSync(path)) {
-    (d.shipped && strict ? errors : warnings).push(`missing: ${path}`);
+    if (S05.has(d.file)) (d.shipped && strict ? errors : warnings).push(`missing: ${path}`);
     continue;
   }
   validate(d, path);
@@ -125,5 +127,5 @@ for (const f of walk('art-source')) if (f.endsWith('.png') && !known.has(f)) err
 console.log(ok.join('\n') || 'no deliveries yet');
 if (warnings.length) console.log('\nWARNINGS\n  ' + warnings.join('\n  '));
 if (errors.length) console.log('\nERRORS\n  ' + errors.join('\n  '));
-console.log(`\n${ok.length}/${D.length} delivered and valid, ${errors.length} errors, ${warnings.length} warnings`);
+console.log(`\n${ok.length}/${D.length} files delivered and valid (S05 slice: ${S05.size}), ${errors.length} errors, ${warnings.length} warnings`);
 if (errors.length) process.exitCode = 1;

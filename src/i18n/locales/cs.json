@@ -1627,5 +1627,16 @@
   "notice.reward": "Nová odměna ve sbírce",
   "notice.egg": "Objeveno tajemství!",
   "notice.egg_hint": "Nová stránka v Kronice.",
-  "dev.complete_all": "Dokončit vše (dev)"
+  "dev.complete_all": "Dokončit vše (dev)",
+  "pivots.title": "Kalibrace pivotů",
+  "pivots.none": "Zatím nejsou naimportované žádné rastrové rigy. Vložte zvalidovanou dodávku do art-source/ a spusťte npm run art:import.",
+  "pivots.character": "Postava",
+  "pivots.pose": "Póza",
+  "pivots.emotion": "Emoce",
+  "pivots.scale": "Celkové měřítko",
+  "pivots.head": "Hlava",
+  "pivots.part": "Díl",
+  "pivots.copy": "Kopírovat rig.json",
+  "pivots.download": "Stáhnout rig.json",
+  "pivots.note": "Úpravy se ihned projeví v celé hře. Uložíte je nahrazením src/assets/art/characters/<id>/rig.json; nový import kalibraci zachová."
 }

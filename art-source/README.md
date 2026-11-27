@@ -12,3 +12,10 @@ Put the delivered PNG files here with the exact names from
     art-source/items/ring.png
 
 Then run `npx vite-node scripts/validate-delivery.ts`.
+
+## Import (Phase 6)
+
+After validation, `npm run art:import` (or `npm run art:import adrian`) turns the deliveries into game layers in
+`src/assets/art/` (see `docs/graphics/RASTER_PIPELINE.md`). All 30 characters are supported; the file names follow
+the same pattern as the S05 slice (`<id>_body_parts.png`, `<id>_faces.png`, optional `<id>_hair_back.png`).
+Fine-tune pivots on the dev screen (`?dev` → Pivots).

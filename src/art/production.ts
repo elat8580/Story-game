@@ -15,6 +15,8 @@
  */
 import type { Emotion } from '../engine/types';
 import { POSES, type Pose } from '../story/staging';
+import { CHARACTERS } from '../data/characters';
+import { CHARACTER_DESIGNS } from './manifest';
 
 // ---------------------------------------------------------------------------
 // Image-generator constraints (ChatGPT image generation supports these sizes)
@@ -393,4 +395,61 @@ export function productionEstimate(characters = 30, scenes = 40, items = 7, long
   const modularShipped = characters * 2 + longHair + special * 2 + scenes * 2 + items; // parts + faces (+hair) (+ extra sheets for non-humanoids)
   const modularGenerations = modularShipped + characters; // + model sheets (reference)
   return { oldTotal, modularShipped, modularGenerations, poses: POSES.length };
+}
+
+// ---------------------------------------------------------------------------
+// All 30 characters (Phase 6): every character is ready for raster delivery.
+// The S05 specs above are the detailed briefs; the others derive from the
+// design notes in manifest.ts and the character data, and use the same rig.
+// ---------------------------------------------------------------------------
+
+/** Long garments (gowns, robes, cloaks) use the gowned sheet: the skirt part becomes the robe/cloak hem. */
+export const bodyOf = (id: string): 'trousered' | 'gowned' => {
+  const s = S05_CHARACTERS.find((c) => c.id === id);
+  if (s) return s.body;
+  const o = CHARACTERS.find((c) => c.id === id)!.portrait.outfit.style;
+  return ['gown', 'dress', 'robe', 'cloak'].includes(o) ? 'gowned' : 'trousered';
+};
+export const layoutOf = (id: string) => (bodyOf(id) === 'trousered' ? BODY_TROUSERED : BODY_GOWNED);
+export const hasBackHair = (id: string) => S05_CHARACTERS.find((c) => c.id === id)?.backHair ?? ['long', 'braid'].includes(CHARACTERS.find((c) => c.id === id)!.portrait.hair.style);
+
+export const ALL_CHARACTER_SPECS: CharacterSpec[] = CHARACTERS.map((c) => {
+  const s05 = S05_CHARACTERS.find((x) => x.id === c.id);
+  if (s05) return s05;
+  const p = c.portrait;
+  return {
+    id: c.id,
+    name: c.id[0].toUpperCase() + c.id.slice(1),
+    body: bodyOf(c.id),
+    backHair: hasBackHair(c.id),
+    design: CHARACTER_DESIGNS[c.id] ?? c.id,
+    palette: `main ${p.outfit.color}, accent ${p.outfit.accent}, hair ${p.hair.color}, skin ${p.skin}`,
+    silhouette: `${p.build} build, ${p.headwear !== 'none' ? p.headwear + ', ' : ''}${p.accessory !== 'none' ? p.accessory : 'no accessory'}`,
+    personality: c.traits.join(', '),
+  };
+});
+
+/** Deliverables for every character (model sheet, parts, faces, back hair). Scenes/items of S05 come from s05Deliverables. */
+export function allCharacterDeliverables(): Deliverable[] {
+  const s05 = s05Deliverables().filter((d) => ['model_sheet', 'body_parts', 'faces', 'hair_back'].includes(d.kind));
+  const out: Deliverable[] = [...s05];
+  for (const c of ALL_CHARACTER_SPECS) {
+    if (S05_CHARACTERS.some((x) => x.id === c.id)) continue;
+    const template = s05.filter((d) => d.subject === (c.body === 'trousered' ? 'adrian' : 'rose'));
+    for (const t of template) {
+      if (t.kind === 'hair_back' && !c.backHair) continue;
+      out.push({
+        ...t,
+        file: t.file.replace(t.subject, c.id),
+        dir: `art-source/characters/${c.id}`,
+        subject: c.id,
+        prompt: t.prompt.split(t.subject).join(c.id),
+      });
+    }
+    if (c.backHair && !template.some((t) => t.kind === 'hair_back')) {
+      const hb = s05.find((d) => d.kind === 'hair_back')!;
+      out.push({ ...hb, file: `${c.id}_hair_back.png`, dir: `art-source/characters/${c.id}`, subject: c.id, prompt: hb.prompt.split(hb.subject).join(c.id) });
+    }
+  }
+  return out;
 }

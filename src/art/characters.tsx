@@ -1,6 +1,7 @@
 /**
- * Character art facade. Priority: painted raster rig (pose sprite + face layer
- * from the manifest) → rigged vector puppet → legacy procedural portrait.
+ * Character art facade. Priority: imported painted raster rig (rig.json +
+ * layers, see scripts/import-art.ts) → rigged vector puppet → legacy portrait.
+ * Every tier uses the same poses, so the story engine and staging never change.
  */
 import { memo } from 'react';
 import type { Emotion } from '../engine/types';
@@ -9,8 +10,8 @@ import { DB } from '../data/world';
 import { Portrait } from '../ui/art/Portrait';
 import { Puppet } from './puppet/Puppet';
 import { hasPuppet } from './puppet/styles';
-import { rasterUrl } from './registry';
-import { RIGS } from './manifest';
+import { hasRasterRig, IMPORTED_RIGS, useRigEdits } from './raster/rig';
+import { RasterPuppet } from './raster/RasterPuppet';
 import { useApp } from '../store/appStore';
 import { REWARDS } from '../game/rewards';
 
@@ -27,8 +28,7 @@ export interface CharacterArtProps {
   paint?: boolean;
 }
 
-export const characterTier = (id: string): 'raster' | 'rig' | 'legacy' =>
-  rasterUrl('characters', id, 'pose_stand') ? 'raster' : hasPuppet(id) ? 'rig' : 'legacy';
+export const characterTier = (id: string): 'raster' | 'rig' | 'legacy' => (hasRasterRig(id) ? 'raster' : hasPuppet(id) ? 'rig' : 'legacy');
 
 /** Alternative looks unlocked in the Collection are applied to every art tier. */
 export const CharacterArt = memo(function CharacterArt(p: CharacterArtProps) {
@@ -45,23 +45,12 @@ export const CharacterArt = memo(function CharacterArt(p: CharacterArtProps) {
 const CharacterArtInner = memo(function CharacterArtInner(p: CharacterArtProps) {
   const { id, emotion = 'neutral', pose = 'stand', facing = 'right', crop = 'full', height, title } = p;
   const tier = characterTier(id);
+  const edit = useRigEdits((s) => s.edits[id]);
   if (tier === 'raster') {
-    const body = rasterUrl('characters', id, `pose_${pose}`) ?? rasterUrl('characters', id, 'pose_stand')!;
-    const face = rasterUrl('characters', id, `face_${emotion}`) ?? rasterUrl('characters', id, 'face_neutral');
-    const rig = RIGS.find((r) => r.id === id)!;
+    const rig = edit ? { ...IMPORTED_RIGS[id], calibration: edit } : IMPORTED_RIGS[id];
     return (
-      <div className={`raster-char ${facing}`} style={{ height: height ?? '100%', aspectRatio: '1024 / 1536' }} role="img" aria-label={title}>
-        <img src={body} alt="" loading="lazy" decoding="async" />
-        {face && (
-          <img
-            src={face}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="raster-face"
-            style={{ left: `${(rig.pivots.neck[0] / 1024) * 100 - 25}%`, top: `${(rig.pivots.neck[1] / 1536) * 100 - 30}%`, width: '50%' }}
-          />
-        )}
+      <div className="raster-char" style={{ height: height ?? '100%', aspectRatio: crop === 'bust' ? '600 / 680' : '1024 / 1536' }}>
+        <RasterPuppet rig={rig} emotion={emotion} pose={pose} facing={facing} holding={p.holding} crop={crop} title={title} />
       </div>
     );
   }

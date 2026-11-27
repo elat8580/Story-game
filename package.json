@@ -12,7 +12,10 @@
     "typecheck": "tsc -b --noEmit",
     "e2e": "node tests/e2e/smoke.cjs && node tests/e2e/editor.cjs",
     "art:package": "vite-node scripts/production-package.ts && node scripts/production-templates.cjs",
-    "art:validate": "vite-node scripts/validate-delivery.ts"
+    "art:validate": "vite-node scripts/validate-delivery.ts",
+    "art:import": "vite-node scripts/import-art.ts",
+    "art:fake": "vite-node scripts/fake-delivery.ts",
+    "audit": "vite-node scripts/audit.ts"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -28,6 +31,7 @@
     "fake-indexeddb": "^6.0.0",
     "jsdom": "^25.0.1",
     "pngjs": "^7.0.0",
+    "sharp": "^0.33.5",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
     "vite-plugin-pwa": "^0.21.1",

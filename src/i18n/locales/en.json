@@ -1627,5 +1627,16 @@
   "notice.reward": "New reward in your collection",
   "notice.egg": "Secret discovered!",
   "notice.egg_hint": "A new page in the Chronicle.",
-  "dev.complete_all": "Complete all (dev)"
+  "dev.complete_all": "Complete all (dev)",
+  "pivots.title": "Pivot calibration",
+  "pivots.none": "No raster rigs imported yet. Put a validated delivery into art-source/ and run npm run art:import.",
+  "pivots.character": "Character",
+  "pivots.pose": "Pose",
+  "pivots.emotion": "Emotion",
+  "pivots.scale": "Overall scale",
+  "pivots.head": "Head",
+  "pivots.part": "Part",
+  "pivots.copy": "Copy rig.json",
+  "pivots.download": "Download rig.json",
+  "pivots.note": "Edits preview live in the whole game. Save them by replacing src/assets/art/characters/<id>/rig.json; re-importing keeps the calibration."
 }

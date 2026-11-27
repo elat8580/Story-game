@@ -13,6 +13,7 @@ import { Editor } from './screens/Editor';
 import { ArtSheet } from './screens/ArtSheet';
 import { DEV } from './dev';
 import { Achievements, Collection, NoticeBanner, Stats } from './screens/Meta';
+import { Pivots } from './screens/Pivots';
 import { LEVELS_BY_ID } from '../data/levels';
 
 export function App() {
@@ -51,6 +52,7 @@ export function App() {
       {screen.name === 'settings' && <Settings />}
       {DEV && screen.name === 'editor' && <Editor />}
       {DEV && screen.name === 'artsheet' && <ArtSheet />}
+      {DEV && screen.name === 'pivots' && <Pivots />}
       <NoticeBanner />
     </div>
   );

@@ -22,17 +22,17 @@ const SHIN = 54;
 const UPPER = 42;
 const FORE = 38;
 
-type Hand = 'open' | 'fist' | 'point' | 'hold' | 'heart';
-interface Arm {
+export type Hand = 'open' | 'fist' | 'point' | 'hold' | 'heart';
+export interface Arm {
   a: number; // shoulder angle, degrees: 0 = down, + = forward
   b: number; // elbow bend, degrees, + = forearm forward/up
   hand: Hand;
 }
-interface Leg {
+export interface Leg {
   t: number; // thigh angle, + = backward, - = forward
   s: number; // knee bend, + = shin backward
 }
-interface BodyPose {
+export interface BodyPose {
   lean: number;
   tilt: number; // head tilt, + = down/forward
   turn: number; // head turn towards facing (-1..1)
@@ -49,7 +49,7 @@ const ARM = (a: number, b: number, hand: Hand = 'open'): Arm => ({ a, b, hand })
 const STAND: [Leg, Leg] = [{ t: -3, s: 3 }, { t: 4, s: -2 }];
 const STEP: [Leg, Leg] = [{ t: -16, s: 14 }, { t: 9, s: -3 }];
 
-const POSES: Record<Pose, BodyPose> = {
+export const POSES: Record<Pose, BodyPose> = {
   stand: { lean: 0, tilt: 0, turn: 0, drop: 0, shrug: 0, near: ARM(9, 12), far: ARM(-7, 10), legs: STAND },
   lean_in: { lean: 7, tilt: 7, turn: 0.4, drop: 0, shrug: 0, near: ARM(28, 118, 'heart'), far: ARM(-4, 14), legs: STEP },
   shy: { lean: -2, tilt: 14, turn: -0.5, drop: 0, shrug: 2, near: ARM(22, 46, 'fist'), far: ARM(14, 58, 'fist'), legs: [{ t: -2, s: 6 }, { t: -6, s: 8 }] },
