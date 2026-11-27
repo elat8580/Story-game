@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { configureFeedback } from '../audio/sfx';
+import { installUnlock, setBackground, setVolumes } from '../audio/bus';
+import { music } from '../audio/music';
 import { useApp } from '../store/appStore';
 import { ArtDefs } from '../art/defs';
 import { Book } from './screens/Book';
@@ -26,13 +28,31 @@ export function App() {
 
   useEffect(() => {
     void init();
+    installUnlock();
+    const onVis = () => {
+      const hidden = document.visibilityState === 'hidden';
+      music().setHidden(hidden);
+      setBackground(hidden);
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
   }, [init]);
 
   useEffect(() => {
     configureFeedback({ sound: settings.sound, haptics: settings.haptics });
+    setVolumes({ sfx: settings.sfxVolume, music: settings.musicVolume });
+    music().setEnabled(settings.sound && settings.music);
     document.documentElement.lang = settings.lang;
     document.documentElement.classList.toggle('reduced-motion', settings.reducedMotion);
   }, [settings]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const lid = 'levelId' in screen ? screen.levelId : undefined;
+    const m = screen.name === 'book' ? (screen.mode ?? 'story') : ((lid ? LEVELS_BY_ID[lid]?.mode : undefined) ?? 'story');
+    const play = ['book', 'game', 'playback', 'complete'].includes(screen.name);
+    music().setTrack(lid === 'SANDBOX' ? 'sandbox' : play ? m : 'menu');
+  }, [screen, ready]);
 
   if (!ready) return <div className="loading" aria-busy="true" />;
   const levelMode = 'levelId' in screen ? LEVELS_BY_ID[screen.levelId]?.mode : undefined;

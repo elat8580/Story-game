@@ -1638,5 +1638,8 @@
   "pivots.part": "Part",
   "pivots.copy": "Copy rig.json",
   "pivots.download": "Download rig.json",
-  "pivots.note": "Edits preview live in the whole game. Save them by replacing src/assets/art/characters/<id>/rig.json; re-importing keeps the calibration."
+  "pivots.note": "Edits preview live in the whole game. Save them by replacing src/assets/art/characters/<id>/rig.json; re-importing keeps the calibration.",
+  "settings.sfx_volume": "Effects volume",
+  "settings.music": "Music",
+  "settings.music_volume": "Music volume"
 }

@@ -14,6 +14,10 @@ export interface LevelProgress {
 export interface Settings {
   lang: Lang;
   sound: boolean;
+  /** Music on/off and volumes (0..1), independent of the effects. */
+  music: boolean;
+  musicVolume: number;
+  sfxVolume: number;
   haptics: boolean;
   reducedMotion: boolean;
   /** 'low' disables painterly filters and particles (weak devices). */
@@ -74,7 +78,7 @@ export function defaultSave(lang: Lang): SaveData {
     eggs: [],
     achievements: [],
     cosmetics: { frame: 'classic', cover: 'storybook', title: 'none', skins: {} },
-    settings: { lang, sound: true, haptics: true, reducedMotion: false, quality: defaultQuality() },
+    settings: { lang, sound: true, music: true, musicVolume: 0.6, sfxVolume: 0.8, haptics: true, reducedMotion: false, quality: defaultQuality() },
     seenCharacters: [],
     seenScenes: [],
   };

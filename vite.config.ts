@@ -20,8 +20,8 @@ export default defineConfig({
         orientation: 'any',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
       },
-      // Painted raster layers (WebP) are precached too, so the whole game plays offline.
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,json,webp,png}'], maximumFileSizeToCacheInBytes: 6 * 1024 * 1024 },
+      // Painted raster layers (WebP) and the music are precached too, so the whole game plays offline.
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,json,webp,png,ogg,m4a,mp3}'], maximumFileSizeToCacheInBytes: 12 * 1024 * 1024 },
     }),
   ],
   build: {

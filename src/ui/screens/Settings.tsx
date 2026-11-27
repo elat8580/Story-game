@@ -12,7 +12,22 @@ export function Settings() {
   const set = useApp((s) => s.setSetting);
   const resetProgress = useApp((s) => s.resetProgress);
   const [confirm, setConfirm] = useState(false);
-  const toggle = (k: 'sound' | 'haptics' | 'reducedMotion', label: string) => (
+  const slider = (k: 'musicVolume' | 'sfxVolume', label: string, disabled: boolean) => (
+    <div className="setting-row">
+      <span>{label}</span>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        step={5}
+        value={Math.round(settings[k] * 100)}
+        disabled={disabled}
+        aria-label={label}
+        onChange={(e) => set(k, Number(e.target.value) / 100)}
+      />
+    </div>
+  );
+  const toggle = (k: 'sound' | 'music' | 'haptics' | 'reducedMotion', label: string) => (
     <div className="setting-row">
       <span>{label}</span>
       <button className={`switch ${settings[k] ? 'on' : ''}`} role="switch" aria-checked={settings[k]} onClick={() => set(k, !settings[k])}>
@@ -40,6 +55,9 @@ export function Settings() {
           </div>
         </div>
         {toggle('sound', t('settings.sound'))}
+        {slider('sfxVolume', t('settings.sfx_volume'), !settings.sound)}
+        {toggle('music', t('settings.music'))}
+        {slider('musicVolume', t('settings.music_volume'), !settings.sound || !settings.music)}
         {toggle('haptics', t('settings.haptics'))}
         {toggle('reducedMotion', t('settings.motion'))}
         <div className="setting-row">

@@ -1,10 +1,11 @@
 /**
  * Original procedural sound effects synthesised with WebAudio (no samples,
- * no licensing concerns). Music arrives in phase 9.
+ * no licensing concerns). They play through the shared sfx bus (bus.ts),
+ * so the effects volume is independent of the music volume.
  */
+import { audio } from './bus';
 export type Sfx = 'place' | 'remove' | 'page' | 'success' | 'deny' | 'hint' | 'event' | 'love' | 'break' | 'fanfare' | 'thunder' | 'danger' | 'magic';
 
-let ctx: AudioContext | null = null;
 let enabled = true;
 let haptics = true;
 
@@ -13,13 +14,13 @@ export function configureFeedback(opts: { sound: boolean; haptics: boolean }) {
   haptics = opts.haptics;
 }
 
+let out: AudioNode | null = null;
 function ac(): AudioContext | null {
-  if (typeof window === 'undefined') return null;
-  const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!AC) return null;
-  ctx ??= new AC();
-  if (ctx.state === 'suspended') void ctx.resume();
-  return ctx;
+  const a = audio();
+  if (!a) return null;
+  out = a.sfx;
+  if (a.ctx.state === 'suspended' && document.visibilityState !== 'hidden') void a.ctx.resume();
+  return a.ctx;
 }
 
 function tone(c: AudioContext, freq: number, start: number, dur: number, type: OscillatorType, gain = 0.12) {
@@ -30,7 +31,7 @@ function tone(c: AudioContext, freq: number, start: number, dur: number, type: O
   g.gain.setValueAtTime(0, c.currentTime + start);
   g.gain.linearRampToValueAtTime(gain, c.currentTime + start + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + start + dur);
-  o.connect(g).connect(c.destination);
+  o.connect(g).connect(out ?? c.destination);
   o.start(c.currentTime + start);
   o.stop(c.currentTime + start + dur + 0.02);
 }
@@ -51,7 +52,7 @@ function rustle(c: AudioContext, dur = 0.25) {
   f.frequency.value = 2400;
   const g = c.createGain();
   g.gain.value = 0.18;
-  src.connect(f).connect(g).connect(c.destination);
+  src.connect(f).connect(g).connect(out ?? c.destination);
   src.start();
 }
 

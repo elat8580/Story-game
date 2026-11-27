@@ -1,0 +1,96 @@
+{
+  "targetDir": "src/assets/audio/music/",
+  "format": {
+    "primary": "Ogg Opus, 48 kHz stereo, 128 kbps (Chrome, Firefox, Android, Steam/Electron)",
+    "fallback": "AAC-LC in .m4a, 48 kHz stereo, 160 kbps (Safari / iOS)",
+    "loudness": "-16 LUFS integrated, true peak <= -1 dBTP",
+    "loop": "seamless: the last bar flows into the first; no fade-out, no silence at start or end"
+  },
+  "tracks": [
+    {
+      "id": "menu",
+      "title": "Once Upon a Page",
+      "mood": "warm storybook overture, harp + strings + celesta, curious and inviting, 70–84 BPM",
+      "files": [
+        "menu.ogg",
+        "menu.m4a"
+      ],
+      "lengthSec": [
+        90,
+        180
+      ],
+      "targetPaths": [
+        "src/assets/audio/music/menu.ogg",
+        "src/assets/audio/music/menu.m4a"
+      ]
+    },
+    {
+      "id": "story",
+      "title": "Ink and Destiny",
+      "mood": "gentle fairytale chamber orchestra, woodwinds and pizzicato, light enough to think over, 80–96 BPM",
+      "files": [
+        "story.ogg",
+        "story.m4a"
+      ],
+      "lengthSec": [
+        150,
+        240
+      ],
+      "targetPaths": [
+        "src/assets/audio/music/story.ogg",
+        "src/assets/audio/music/story.m4a"
+      ]
+    },
+    {
+      "id": "devil",
+      "title": "The Fine Print",
+      "mood": "dark baroque waltz, harpsichord, low strings, choir pads, seductive not scary, 84–100 BPM",
+      "files": [
+        "devil.ogg",
+        "devil.m4a"
+      ],
+      "lengthSec": [
+        150,
+        240
+      ],
+      "targetPaths": [
+        "src/assets/audio/music/devil.ogg",
+        "src/assets/audio/music/devil.m4a"
+      ]
+    },
+    {
+      "id": "achievement",
+      "title": "The Challenge Codex",
+      "mood": "mysterious arcane puzzle theme, music box, glass harmonica, soft pulses, 90–104 BPM",
+      "files": [
+        "achievement.ogg",
+        "achievement.m4a"
+      ],
+      "lengthSec": [
+        150,
+        240
+      ],
+      "targetPaths": [
+        "src/assets/audio/music/achievement.ogg",
+        "src/assets/audio/music/achievement.m4a"
+      ]
+    },
+    {
+      "id": "sandbox",
+      "title": "Blank Pages",
+      "mood": "calm improvisational piano and strings, unobtrusive, creative, 66–80 BPM",
+      "files": [
+        "sandbox.ogg",
+        "sandbox.m4a"
+      ],
+      "lengthSec": [
+        180,
+        300
+      ],
+      "targetPaths": [
+        "src/assets/audio/music/sandbox.ogg",
+        "src/assets/audio/music/sandbox.m4a"
+      ]
+    }
+  ]
+}
