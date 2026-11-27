@@ -1641,5 +1641,10 @@
   "pivots.note": "Edits preview live in the whole game. Save them by replacing src/assets/art/characters/<id>/rig.json; re-importing keeps the calibration.",
   "settings.sfx_volume": "Effects volume",
   "settings.music": "Music",
-  "settings.music_volume": "Music volume"
+  "settings.music_volume": "Music volume",
+  "settings.playtest": "Help with playtesting",
+  "settings.playtest_note": "Optional. Records anonymous statistics on this device only (time per level, attempts, resets, hints, edits, failed boards). Nothing is ever sent anywhere; you can export the data as a JSON file and share it yourself, or delete it.",
+  "settings.playtest_data": "Playtest data",
+  "settings.playtest_export": "Export JSON",
+  "settings.playtest_clear": "Delete"
 }

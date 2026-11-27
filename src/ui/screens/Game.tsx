@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFitGrid } from '../hooks/useFitGrid';
 import { DB } from '../../data/world';
 import { LEVELS_BY_ID } from '../../data/levels';
 import { brokenConstraints, isWin } from '../../engine/conditions';
 import { detectEggs } from '../../game/eggs';
+import { recordPlaytest, type PlaytestEvent } from '../../game/playtest';
 import { getHint, type Hint } from '../../engine/hints';
 import { simulate } from '../../engine/simulate';
 import { play } from '../../audio/sfx';
@@ -36,6 +37,7 @@ export function Game({ levelId }: { levelId: string }) {
   const recordSandbox = useApp((s) => s.recordSandbox);
   const frame = useApp((s) => s.save.cosmetics.frame);
   const [showRules, setShowRules] = useState(true);
+  const playtest = useApp((s) => s.save.settings.playtest);
   const g = useGame();
   const over = useDragStore((s) => s.over);
   const dragging = useDragStore((s) => s.payload);
@@ -54,6 +56,50 @@ export function Game({ levelId }: { levelId: string }) {
   const sim = useMemo(() => simulate(level, board, DB), [level, board]);
   const won = useMemo(() => !level?.sandbox && isWin({ sim, level }), [sim, level]);
   const broken = useMemo(() => (level?.constraints?.length && sim.lastPanel >= 0 ? brokenConstraints({ sim, level }) : []), [sim, level]);
+
+  // ---- optional local playtest statistics (opt-in, never leaves the device) ----
+  const pt = useRef({ start: 0, active: 0, won: false, first: true });
+  const rec = (e: PlaytestEvent) => {
+    if (playtest && level && !level.sandbox) recordPlaytest(e);
+  };
+  const activeMs = () => pt.current.active + (pt.current.start ? performance.now() - pt.current.start : 0);
+  useEffect(() => {
+    pt.current = { start: performance.now(), active: 0, won: false, first: true };
+    rec({ type: 'open', level: levelId });
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') {
+        pt.current.active = activeMs();
+        pt.current.start = 0;
+      } else pt.current.start = performance.now();
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+      rec({ type: 'leave', level: levelId, activeMs: activeMs(), won: pt.current.won });
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [levelId]);
+  useEffect(() => {
+    if (g.levelId !== levelId) return;
+    if (pt.current.first) {
+      pt.current.first = false;
+      return;
+    }
+    rec({ type: 'edit', level: levelId });
+    // A complete story that misses the goal counts as an attempt once the player pauses on it.
+    const used = board.filter((p) => p.scene && p.slots.some(Boolean)).length;
+    if (won || used < (level?.parPanels ?? 1)) return;
+    const h = setTimeout(() => rec({ type: 'attempt', level: levelId, board }), 2000);
+    return () => clearTimeout(h);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [board]);
+  useEffect(() => {
+    if (won && !pt.current.won) {
+      pt.current.won = true;
+      rec({ type: 'win', level: levelId, activeMs: activeMs() });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [won]);
 
   // Secrets are recognised after the story is simulated; they never change it.
   useEffect(() => {
@@ -166,6 +212,7 @@ export function Game({ levelId }: { levelId: string }) {
   const askHint = () => {
     const tier = g.nextHint();
     recordHint(tier);
+    rec({ type: 'hint', level: levelId, tier });
     setHint(getHint(level, board, tier, DB));
     play('hint');
   };
@@ -262,7 +309,7 @@ export function Game({ levelId }: { levelId: string }) {
         <button className="medallion" onClick={g.redo} disabled={!g.future.length} aria-label={t('game.redo')} title={t('game.redo')}>
           <Icon name="redo" />
         </button>
-        <button className="medallion" onClick={() => { g.reset(); play('page'); }} disabled={board.every((p) => !p.scene && !p.slots.length)} aria-label={t('game.reset')} title={t('game.reset')}>
+        <button className="medallion" onClick={() => { g.reset(); play('page'); rec({ type: 'reset', level: levelId }); }} disabled={board.every((p) => !p.scene && !p.slots.length)} aria-label={t('game.reset')} title={t('game.reset')}>
           <Icon name="reset" />
         </button>
         {!level.sandbox && (

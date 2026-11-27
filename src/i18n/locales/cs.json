@@ -1641,5 +1641,10 @@
   "pivots.note": "Úpravy se ihned projeví v celé hře. Uložíte je nahrazením src/assets/art/characters/<id>/rig.json; nový import kalibraci zachová.",
   "settings.sfx_volume": "Hlasitost efektů",
   "settings.music": "Hudba",
-  "settings.music_volume": "Hlasitost hudby"
+  "settings.music_volume": "Hlasitost hudby",
+  "settings.playtest": "Pomoc s testováním",
+  "settings.playtest_note": "Volitelné. Ukládá anonymní statistiky pouze v tomto zařízení (čas u levelu, pokusy, resety, nápovědy, úpravy, neúspěšné sestavy). Nic se nikam neodesílá; data můžete exportovat jako soubor JSON a sdílet sami, nebo je smazat.",
+  "settings.playtest_data": "Data z testování",
+  "settings.playtest_export": "Exportovat JSON",
+  "settings.playtest_clear": "Smazat"
 }

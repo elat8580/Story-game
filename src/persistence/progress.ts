@@ -19,6 +19,8 @@ export interface Settings {
   musicVolume: number;
   sfxVolume: number;
   haptics: boolean;
+  /** Opt-in: record anonymous local playtest statistics (never sent anywhere). */
+  playtest: boolean;
   reducedMotion: boolean;
   /** 'low' disables painterly filters and particles (weak devices). */
   quality: 'high' | 'low';
@@ -78,7 +80,7 @@ export function defaultSave(lang: Lang): SaveData {
     eggs: [],
     achievements: [],
     cosmetics: { frame: 'classic', cover: 'storybook', title: 'none', skins: {} },
-    settings: { lang, sound: true, music: true, musicVolume: 0.6, sfxVolume: 0.8, haptics: true, reducedMotion: false, quality: defaultQuality() },
+    settings: { lang, sound: true, music: true, musicVolume: 0.6, sfxVolume: 0.8, haptics: true, playtest: false, reducedMotion: false, quality: defaultQuality() },
     seenCharacters: [],
     seenScenes: [],
   };

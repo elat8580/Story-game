@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { clearPlaytest, exportPlaytest, loadPlaytest } from '../../game/playtest';
 import { LANGS } from '../../i18n';
 import { useApp } from '../../store/appStore';
 import { Icon } from '../components/Icon';
@@ -27,7 +28,7 @@ export function Settings() {
       />
     </div>
   );
-  const toggle = (k: 'sound' | 'music' | 'haptics' | 'reducedMotion', label: string) => (
+  const toggle = (k: 'sound' | 'music' | 'haptics' | 'reducedMotion' | 'playtest', label: string) => (
     <div className="setting-row">
       <span>{label}</span>
       <button className={`switch ${settings[k] ? 'on' : ''}`} role="switch" aria-checked={settings[k]} onClick={() => set(k, !settings[k])}>
@@ -69,6 +70,26 @@ export function Settings() {
               </button>
             ))}
           </div>
+        </div>
+        {toggle('playtest', t('settings.playtest'))}
+        <p className="setting-note">{t('settings.playtest_note')}</p>
+        <div className="setting-row">
+          <span>{t('settings.playtest_data')}</span>
+          <span className="seg">
+            <button
+              onClick={async () => {
+                const json = JSON.stringify(exportPlaytest(await loadPlaytest()), null, 2);
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+                a.download = 'twisted-tales-playtest.json';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+              }}
+            >
+              {t('settings.playtest_export')}
+            </button>
+            <button onClick={() => void clearPlaytest()}>{t('settings.playtest_clear')}</button>
+          </span>
         </div>
         <div className="setting-row">
           <span>{confirm ? t('settings.reset_confirm') : t('settings.reset_progress')}</span>
