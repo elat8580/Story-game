@@ -128,7 +128,7 @@ export const CHAPTER_4: LevelDef[] = [
   {
     id: 'S20', mode: 'story', chapter: 4, index: 5, difficulty: 4, panels: 6, slotsPerPanel: 3,
     cast: ['isadora', 'adrian', 'rose', 'lucian', 'aldric', 'sebastian', 'eleanor'],
-    scenes: ['royal_hall', 'tavern', 'marketplace', 'village', 'library'],
+    scenes: ['royal_hall', 'tavern', 'marketplace', 'village', 'library', 'garden'],
     items: [],
     initial: {
       ruler: 'aldric',
@@ -141,17 +141,24 @@ export const CHAPTER_4: LevelDef[] = [
         { a: 'sebastian', b: 'isadora', trust: 1 },
       ],
     },
-    win: { exists: { vars: ['x'], where: { event: { type: 'lie_spiraled', actor: '$x' } } }, hint: 'hint.lie_needs_believers' },
+    // One lie, two consequences: Rose leaves Adrian because of it, and the king throws him in prison.
+    win: {
+      all: [
+        { event: { type: 'broke_up', actor: 'rose', target: 'adrian', data: { reason: 'lie' } }, hint: 'hint.lie_breaks_love' },
+        { flag: { who: 'adrian', flag: 'imprisoned' }, hint: 'hint.lie_reaches_king' },
+      ],
+    },
     parPanels: 2,
     solutions: [
-      [P('tavern', 'isadora', 'lucian'), P('marketplace', 'lucian')],
-      [P('royal_hall', 'aldric', 'isadora'), P('marketplace', 'aldric')],
-      [P('royal_hall', 'isadora', 'lucian', 'sebastian'), P('tavern', 'sebastian', 'aldric')],
+      [P('village', 'isadora', 'rose', 'aldric'), P('village', 'isadora', 'rose')],
+      [P('village', 'isadora', 'rose', 'eleanor'), P('village', 'isadora', 'rose', 'eleanor'), P('royal_hall', 'aldric', 'isadora')],
+      [P('village', 'rose', 'isadora'), P('tavern', 'isadora', 'rose'), P('marketplace', 'rose')],
     ],
     counterexamples: [
-      [P('marketplace', 'isadora', 'lucian', 'sebastian')],
-      [P('tavern', 'isadora', 'lucian'), P('tavern', 'lucian', 'eleanor')],
-      [P('tavern', 'isadora', 'eleanor'), P('marketplace', 'eleanor')],
+      [P('tavern', 'isadora', 'lucian'), P('marketplace', 'lucian')],
+      [P('village', 'isadora', 'rose', 'aldric')],
+      [P('garden', 'rose', 'isadora'), P('royal_hall', 'aldric', 'isadora', 'rose')],
+      [P('royal_hall', 'aldric', 'isadora'), P('library', 'eleanor', 'aldric'), P('village', 'isadora', 'rose')],
     ],
   },
 ];

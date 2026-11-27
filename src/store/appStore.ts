@@ -52,6 +52,7 @@ interface AppState {
   recordPlayback(board: Board, levelId: string): void;
   recordSandbox(visibleEvents: number): void;
   dismissNotice(): void;
+  markShown(key: string): void;
   resetProgress(): void;
   /** Dev tool (?dev only): mark every campaign level as completed. */
   devCompleteAll(): void;
@@ -67,8 +68,10 @@ const flush = () => {
   if (pending) void writeSave(pending).catch(() => undefined);
   pending = null;
 };
-const persist = (s: SaveData) => {
+/** Important changes are written at once; only drafts and counters are coalesced. */
+const persist = (s: SaveData, lazy = false) => {
   pending = s;
+  if (!lazy) return flush();
   if (!timer) timer = setTimeout(flush, 200);
 };
 if (typeof window !== 'undefined') {
@@ -78,7 +81,7 @@ if (typeof window !== 'undefined') {
 export const flushSave = flush;
 
 /** Apply a save update, announce anything newly earned, persist. */
-function commit(get: () => AppState, set: (p: Partial<AppState>) => void, next: SaveData, extra: Partial<AppState> = {}) {
+function commit(get: () => AppState, set: (p: Partial<AppState>) => void, next: SaveData, extra: Partial<AppState> = {}, lazy = false) {
   const before = get().save;
   const notices: Notice[] = [];
   const earned = earnedAchievements(next).filter((a) => !next.achievements.includes(a));
@@ -90,7 +93,7 @@ function commit(get: () => AppState, set: (p: Partial<AppState>) => void, next: 
     if (!had.has(r) && def.kind !== 'note' && def.how !== 'reward.how.start') notices.push({ kind: 'reward', id: r });
   }
   set({ save: next, ...extra, ...(notices.length && { notices: [...get().notices, ...notices] }) });
-  persist(next);
+  persist(next, lazy && !earned.length);
 }
 
 export const useApp = create<AppState>((set, get) => ({
@@ -142,7 +145,7 @@ export const useApp = create<AppState>((set, get) => ({
       : { completed: false, seals: { written: false, unaided: false, economy: false }, hintsUsed: 0, bestPanels: null, draft: board };
     const save = { ...get().save, levels: { ...get().save.levels, [levelId]: lp } };
     set({ save });
-    persist(save);
+    persist(save, true);
   },
   markSeen({ characters = [], scenes = [] }) {
     const s = get().save;
@@ -184,7 +187,7 @@ export const useApp = create<AppState>((set, get) => ({
   },
   recordPlacement() {
     const s = get().save;
-    commit(get, set, { ...s, stats: { ...s.stats, panelsPlaced: s.stats.panelsPlaced + 1 } });
+    commit(get, set, { ...s, stats: { ...s.stats, panelsPlaced: s.stats.panelsPlaced + 1 } }, {}, true);
   },
   recordHint(tier) {
     const s = get().save;
@@ -198,6 +201,13 @@ export const useApp = create<AppState>((set, get) => ({
   recordSandbox(n) {
     const s = get().save;
     commit(get, set, { ...s, stats: { ...s.stats, sandboxStories: s.stats.sandboxStories + 1, sandboxBest: Math.max(s.stats.sandboxBest, n) } });
+  },
+  markShown(key) {
+    const s = get().save;
+    if (s.seen.includes(key)) return;
+    const save = { ...s, seen: [...s.seen, key] };
+    set({ save });
+    persist(save);
   },
   dismissNotice() {
     set({ notices: get().notices.slice(1) });

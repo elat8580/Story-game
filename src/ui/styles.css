@@ -787,3 +787,15 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 .pv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .pv-note { font-size: 0.78rem; font-style: italic; }
 .setting-note { font-size: 0.8rem; font-style: italic; margin: -4px 0 8px; opacity: 0.85; }
+
+/* Onboarding: contextual coach, mode introductions, continue button */
+.continue-btn { align-self: center; margin: 8px auto 2px; max-width: min(560px, 100%); white-space: normal; text-align: center; }
+.coach { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; padding: 8px 10px; border-radius: 12px; background: #fff6d8; color: #2b1a10; border: 1.5px solid var(--gold); box-shadow: 0 4px 12px rgba(43, 26, 16, 0.25); animation: coach-in 0.4s ease-out; font-size: 0.88rem; }
+.coach p { margin: 0; flex: 1; line-height: 1.35; }
+.coach-icon { color: #b8901c; flex: none; margin-top: 1px; }
+.coach-close { background: none; border: 0; padding: 2px; color: #5a4330; }
+@keyframes coach-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.mode-intro ul { text-align: left; padding-left: 18px; line-height: 1.4; }
+.mode-intro li { margin: 6px 0; }
+.intro-devil { border-color: #d4a63a; }
+.intro-achievement { border-color: #e0be55; }

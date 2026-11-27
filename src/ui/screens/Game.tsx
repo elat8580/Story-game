@@ -14,6 +14,7 @@ import { visibleEvents } from '../../story/narrate';
 import { PanelView } from '../components/PanelView';
 import { Palette } from '../components/Palette';
 import { HintDialog } from '../components/HintDialog';
+import { Coach } from '../components/Coach';
 import { Inspector } from '../components/Inspector';
 import { DragGhost } from '../components/DragGhost';
 import { useDragSource, useDragStore, type DragPayload } from '../hooks/useDrag';
@@ -218,6 +219,8 @@ export function Game({ levelId }: { levelId: string }) {
   };
 
   const finish = () => {
+    if (levelId === 'S01') useApp.getState().markShown('tutorial_s01');
+    if (levelId === 'S02') useApp.getState().markShown('tutorial_hint');
     finishLevel(levelId, board, g.hintsUsed);
     play('page');
     recordPlayback(board, levelId);
@@ -337,6 +340,7 @@ export function Game({ levelId }: { levelId: string }) {
         )}
       </div>
 
+      <Coach levelId={levelId} board={board} won={won} />
       <Palette level={level} selected={g.selected} onSelect={g.select} />
 
       {hint && <HintDialog hint={hint} tier={g.hintTier || 1} onClose={() => setHint(null)} onMore={g.hintTier < 3 ? askHint : undefined} />}

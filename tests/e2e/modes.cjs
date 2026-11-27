@@ -26,6 +26,8 @@ const URL = (process.env.URL || 'http://localhost:4173/') + '?dev';
   };
   // Devil Mode D06: vow on the bridge, Lilith twists hearts in the village
   await page.locator('.mode-devil').click();
+  console.log('devil intro shown:', await page.locator('.mode-intro').count() === 1);
+  await page.getByRole('button', { name: "Let's begin" }).click();
   await page.locator('.level-card', { hasText: 'The Broken Oath' }).click();
   await page.waitForSelector('.panel');
   await place(0, 'Scenes', 'Bridge of Vows'); await place(0, 'Characters', 'Adrian'); await place(0, 'Characters', 'Rose');
@@ -40,6 +42,7 @@ const URL = (process.env.URL || 'http://localhost:4173/') + '?dev';
   // Achievement A16: at most two characters — break the rule, see it flagged
   await page.goto(URL); await page.waitForSelector('.title');
   await page.locator('.mode-achievement').click();
+  await page.getByRole('button', { name: "Let's begin" }).click();
   await page.locator('.level-card', { hasText: 'The Royal Impostor' }).click();
   await page.waitForSelector('.rules-ribbon');
   await place(0, 'Scenes', 'Village'); await place(0, 'Characters', 'Aldric'); await place(0, 'Characters', 'Felix'); await place(0, 'Characters', 'Rose');

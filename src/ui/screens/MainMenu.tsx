@@ -1,7 +1,7 @@
 import { ACHIEVEMENT_LEVELS, DEVIL_LEVELS, LEVELS, STORY_LEVELS } from '../../data/levels';
 import { DB } from '../../data/world';
 import type { LevelMode } from '../../engine/types';
-import { achievementUnlockChapter, completedCount, DEVIL_UNLOCK_CHAPTER, modeUnlocked } from '../../game/progression';
+import { achievementUnlockChapter, completedCount, continueLevel, DEVIL_UNLOCK_CHAPTER, modeUnlocked } from '../../game/progression';
 import { useApp } from '../../store/appStore';
 import { Portrait } from '../art/Portrait';
 import { Icon } from '../components/Icon';
@@ -27,6 +27,7 @@ export function MainMenu() {
     { mode: 'achievement', levels: ACHIEVEMENT_LEVELS.length, lockKey: t('menu.unlock_after', { n: achievementUnlockChapter(1) }) },
   ];
   const title = save.cosmetics.title;
+  const next = continueLevel(save);
   return (
     <div className="screen menu">
       <div className="curtain left" aria-hidden />
@@ -45,6 +46,11 @@ export function MainMenu() {
           </div>
         ))}
       </div>
+      {next && (
+        <button className="btn big continue-btn" onClick={nav({ name: 'game', levelId: next.id })}>
+          <Icon name="play" /> {t(done === 0 ? 'menu.begin' : 'menu.continue', { title: t(`level.${next.id}.title`) })}
+        </button>
+      )}
       <nav className="mode-cards" aria-label={t('menu.modes')}>
         {modes.map(({ mode, levels, lockKey }) => {
           const open = modeUnlocked(save, mode);

@@ -15,6 +15,7 @@ const SP = process.argv[2] || 'e2e-shots'; require('fs').mkdirSync(SP + '/shots'
   await page.screenshot({ path: `${SP}/shots/2-book.png` });
   await page.locator('.level-card').first().click();
   await page.waitForSelector('.panel');
+  console.log('tutorial:', (await page.locator('.coach p').innerText()).slice(0, 40));
   // drag helper using real pointer moves
   async function drag(src, dst) {
     const a = await src.boundingBox(); const b = await dst.boundingBox();

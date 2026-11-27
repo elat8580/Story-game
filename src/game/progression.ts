@@ -66,3 +66,13 @@ export function sealCount(p: ProgressView, levels: LevelDef[] = LEVELS) {
 export function completedCount(p: ProgressView, levels: LevelDef[] = LEVELS) {
   return levels.filter((l) => done(p, l.id)).length;
 }
+
+/** Where "Continue" leads: the first unlocked, unfinished level (Story first, then the other modes). */
+export function continueLevel(p: ProgressView): LevelDef | undefined {
+  for (const mode of ['story', 'devil', 'achievement'] as LevelMode[]) {
+    if (!modeUnlocked(p, mode)) continue;
+    const l = MODE_LEVELS[mode].find((x) => !done(p, x.id) && levelUnlocked(p, x.id));
+    if (l) return l;
+  }
+  return undefined;
+}

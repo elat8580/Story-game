@@ -2,6 +2,7 @@ import type { LevelDef, LevelMode } from '../../engine/types';
 import { achievementUnlockChapter, categoryUnlocked, MODE_LEVELS, modeUnlocked } from '../../game/progression';
 import { useApp } from '../../store/appStore';
 import { Icon } from '../components/Icon';
+import { ModeIntro } from '../components/Coach';
 import { Frame, Seal } from '../components/Ornament';
 import { useT } from '../hooks/useT';
 import { play } from '../../audio/sfx';
@@ -40,6 +41,7 @@ export function Book({ mode = 'story' }: { mode?: LevelMode }) {
         </button>
         <h2>{t(`book.title.${mode}`)}</h2>
       </header>
+      {mode !== 'story' && <ModeIntro mode={mode} />}
       {mode !== 'story' && <p className="book-subtitle">{t(mode === 'devil' ? 'devil.subtitle' : 'ach.subtitle')}</p>}
       {groups.map((ch) => {
         const h = head(ch);

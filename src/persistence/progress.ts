@@ -55,6 +55,8 @@ export interface SaveData {
   /** Achievements already announced (ids from game/rewards.ts). */
   achievements: string[];
   cosmetics: Cosmetics;
+  /** One-time things already shown (tutorial steps, mode introductions). */
+  seen: string[];
   levels: Record<string, LevelProgress>;
   settings: Settings;
   /** Characters and scenes the player has placed at least once. */
@@ -80,6 +82,7 @@ export function defaultSave(lang: Lang): SaveData {
     eggs: [],
     achievements: [],
     cosmetics: { frame: 'classic', cover: 'storybook', title: 'none', skins: {} },
+    seen: [],
     settings: { lang, sound: true, music: true, musicVolume: 0.6, sfxVolume: 0.8, haptics: true, playtest: false, reducedMotion: false, quality: defaultQuality() },
     seenCharacters: [],
     seenScenes: [],

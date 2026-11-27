@@ -138,7 +138,8 @@ describe('damnation and the devil\'s defeat', () => {
     const init = { dead: ['felix'], flags: [{ who: 'felix', flag: 'damned' }] };
     const h = run([P('village', 'rose', 'devils_gift'), P('garden', 'lucifer', 'rose'), P('hell', 'lucifer')], { initial: init });
     expect(h.final.chars.felix.alive).toBe(true);
-    expect(types([P('village', 'rose', 'devils_gift'), P('garden', 'lucifer', 'rose'), P('devil_contract', 'lucifer', 'oliver')])).toContain('devil_powerless');
+    expect(types([P('village', 'rose', 'devils_gift'), P('garden', 'lucifer', 'rose'), P('village', 'oliver'), P('devil_contract', 'lucifer', 'oliver')])).toContain('devil_powerless');
+    expect(types([P('village', 'rose', 'devils_gift'), P('garden', 'lucifer', 'rose'), P('devil_contract', 'lucifer', 'oliver')])).not.toContain('devil_powerless');
   });
   it('the devil regrets a pact with someone he loves', () => {
     const s = run(

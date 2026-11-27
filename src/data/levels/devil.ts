@@ -772,9 +772,10 @@ export const DEVIL_LEVELS: LevelDef[] = [
       [P('village', 'rose', 'devils_gift'), P('garden', 'lucifer', 'rose'), P('argument', 'oliver', 'felix'), P('devil_contract', 'oliver', 'lucifer')],
       [P('argument', 'felix', 'adrian'), P('devil_contract', 'lucifer', 'felix', 'eleanor'), P('ball', 'eleanor', 'lucifer'), P('ball', 'lucifer', 'eleanor'), P('argument', 'adrian', 'felix'), P('devil_contract', 'adrian', 'lucifer')],
       [P('argument', 'oliver', 'felix'), P('tavern', 'eleanor', 'devils_gift'), P('garden', 'lucifer', 'eleanor'), P('garden', 'eleanor', 'lucifer'), P('devil_contract', 'lucifer', 'oliver')],
-      [P('village', 'rose', 'devils_gift'), P('garden', 'lucifer', 'rose'), P('devil_contract', 'oliver', 'lucifer')],
+      [P('garden', 'lucifer', 'felix', 'devils_gift'), P('argument', 'oliver', 'rose'), P('devil_contract', 'lucifer', 'oliver')],
     ],
     counterexamples: [
+      [P('village', 'rose', 'devils_gift'), P('garden', 'lucifer', 'rose'), P('devil_contract', 'oliver', 'lucifer')],
       [P('argument', 'oliver', 'felix'), P('devil_contract', 'oliver', 'lucifer')],
       [P('garden', 'lucifer', 'rose'), P('argument', 'oliver', 'felix'), P('devil_contract', 'oliver', 'lucifer')],
       [P('garden', 'lucifer', 'rose'), P('village', 'rose', 'devils_gift'), P('devil_contract', 'oliver', 'lucifer')],
@@ -816,9 +817,10 @@ export const DEVIL_LEVELS: LevelDef[] = [
     id: 'D30', chapter: 5, index: 6, difficulty: 5, panels: 10, slotsPerPanel: 3,
     cast: ['lucifer', 'rose', 'oliver', 'victor', 'eleanor', 'aldric', 'grim'],
     scenes: ['village', 'garden', 'ball', 'devil_contract', 'argument', 'hell', 'funeral'],
-    items: ['devils_gift'],
+    items: [],
     initial: {
       ruler: 'aldric',
+      flags: [{ who: 'aldric', flag: 'doomed' }],
       objects: { crown: 'aldric' },
       contracts: [
         { signer: 'victor', devil: 'lucifer', wish: 'power', clause: 'no_mercy' },
@@ -835,15 +837,14 @@ export const DEVIL_LEVELS: LevelDef[] = [
     },
     parPanels: 5,
     solutions: [
-      [P('village', 'rose', 'devils_gift'), P('argument', 'rose', 'victor'), P('devil_contract', 'rose', 'lucifer'), P('garden', 'lucifer', 'rose'), P('hell', 'lucifer')],
-      [P('argument', 'victor', 'rose'), P('village', 'rose', 'devils_gift'), P('devil_contract', 'lucifer', 'rose'), P('ball', 'rose', 'lucifer'), P('hell', 'lucifer', 'victor', 'oliver')],
-      [P('village', 'rose', 'devils_gift'), P('argument', 'aldric', 'rose'), P('devil_contract', 'rose', 'lucifer'), P('ball', 'lucifer', 'rose', 'aldric'), P('hell', 'oliver', 'lucifer')],
+      [P('village', 'aldric', 'grim'), P('funeral', 'eleanor', 'rose', 'aldric'), P('devil_contract', 'rose', 'eleanor', 'lucifer'), P('garden', 'lucifer', 'eleanor'), P('hell', 'lucifer')],
+      [P('village', 'grim', 'aldric'), P('funeral', 'aldric', 'eleanor', 'rose'), P('devil_contract', 'eleanor', 'rose', 'lucifer'), P('ball', 'eleanor', 'lucifer'), P('hell', 'lucifer', 'victor', 'oliver')],
+      [P('argument', 'rose', 'victor'), P('devil_contract', 'rose', 'eleanor', 'lucifer'), P('village', 'aldric', 'grim'), P('funeral', 'eleanor', 'aldric'), P('devil_contract', 'eleanor', 'lucifer'), P('garden', 'eleanor', 'lucifer'), P('hell', 'lucifer')],
     ],
     counterexamples: [
-      [P('village', 'rose', 'devils_gift'), P('garden', 'lucifer', 'rose'), P('hell', 'lucifer')],
-      [P('village', 'rose', 'devils_gift'), P('argument', 'rose', 'victor'), P('devil_contract', 'rose', 'lucifer'), P('garden', 'lucifer', 'rose')],
-      [P('argument', 'rose', 'victor'), P('devil_contract', 'rose', 'lucifer'), P('garden', 'lucifer', 'rose'), P('hell', 'lucifer')],
-      [P('village', 'eleanor', 'devils_gift'), P('argument', 'rose', 'aldric'), P('devil_contract', 'rose', 'lucifer'), P('garden', 'lucifer', 'eleanor'), P('garden', 'lucifer', 'rose'), P('hell', 'lucifer')],
+      [P('village', 'aldric', 'grim'), P('funeral', 'eleanor', 'rose', 'aldric'), P('devil_contract', 'rose', 'eleanor', 'lucifer'), P('garden', 'lucifer', 'eleanor')],
+      [P('village', 'aldric', 'grim'), P('funeral', 'eleanor', 'aldric'), P('devil_contract', 'eleanor', 'lucifer'), P('garden', 'lucifer', 'eleanor'), P('hell', 'lucifer')],
+      [P('village', 'aldric', 'grim'), P('funeral', 'eleanor', 'rose', 'aldric'), P('devil_contract', 'rose', 'eleanor', 'lucifer'), P('garden', 'lucifer', 'rose'), P('hell', 'lucifer')],
     ],
   }),
 ];

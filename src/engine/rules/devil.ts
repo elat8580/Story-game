@@ -333,7 +333,10 @@ export const devil: RuleModule = {
         return;
       }
       if (powerless(ctx, lucifer)) {
-        ctx.emit('devil_powerless', lucifer);
+        // Only meaningful when a desperate mortal actually came for a pact.
+        const supplicant = ctx.awake().find((x) => x !== lucifer && touchable(ctx, x) && DESPERATE.includes(ctx.world.chars[x].emotion) && !ctx.world.chars[x].flags.includes('soul_sold'));
+        if (supplicant) ctx.emit('devil_powerless', lucifer, { target: supplicant });
+        else ctx.emit('empty_contract', ctx.actors[0]);
         return;
       }
       const angel = ctx.awake().find((x) => ctx.has(x, 'holy'));

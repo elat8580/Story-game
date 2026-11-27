@@ -53,21 +53,28 @@ export const CHAPTER_6: LevelDef[] = [
   },
   {
     id: 'S28', mode: 'story', chapter: 6, index: 3, difficulty: 3, panels: 5, slotsPerPanel: 3,
-    cast: ['lucian', 'morgana', 'rose', 'aldric', 'grim'],
-    scenes: ['witch_hut', 'funeral', 'village', 'cemetery', 'garden'],
+    cast: ['lucian', 'morgana', 'rose', 'aldric', 'grim', 'eleanor'],
+    scenes: ['witch_hut', 'funeral', 'village', 'cemetery', 'garden', 'laboratory'],
     items: ['sleeping_draught'],
     initial: { relations: [{ a: 'morgana', b: 'lucian', aff: -3 }] },
-    win: { exists: { vars: ['x'], where: { event: { type: 'funeral_mistake', target: '$x' } } }, hint: 'hint.funeral_needs_sleeper' },
-    parPanels: 2,
+    // The mourners bury someone who is only asleep — and then the "dead" wakes up.
+    win: {
+      exists: {
+        vars: ['x'],
+        where: { before: [{ type: 'funeral_mistake', target: '$x' }, { type: 'curse_broken', target: '$x' }] },
+      },
+      hint: 'hint.funeral_needs_sleeper',
+    },
+    parPanels: 3,
     solutions: [
-      [P('witch_hut', 'morgana', 'lucian'), P('funeral', 'lucian', 'rose')],
-      [P('village', 'rose', 'sleeping_draught'), P('funeral', 'rose', 'aldric')],
-      [P('witch_hut', 'lucian', 'morgana', 'aldric'), P('funeral', 'aldric', 'lucian', 'grim')],
+      [P('witch_hut', 'morgana', 'lucian'), P('funeral', 'lucian', 'rose'), P('laboratory', 'lucian', 'eleanor')],
+      [P('garden', 'rose', 'lucian'), P('village', 'rose', 'sleeping_draught'), P('funeral', 'rose', 'aldric'), P('garden', 'rose', 'lucian')],
+      [P('witch_hut', 'lucian', 'morgana', 'aldric'), P('funeral', 'aldric', 'lucian', 'grim'), P('laboratory', 'morgana', 'lucian')],
     ],
     counterexamples: [
-      [P('funeral', 'lucian', 'rose')],
-      [P('funeral', 'rose', 'sleeping_draught')],
-      [P('village', 'rose', 'sleeping_draught'), P('garden', 'lucian', 'rose')],
+      [P('witch_hut', 'morgana', 'lucian'), P('funeral', 'lucian', 'rose')],
+      [P('witch_hut', 'morgana', 'lucian'), P('laboratory', 'lucian', 'eleanor'), P('funeral', 'lucian', 'rose')],
+      [P('village', 'rose', 'sleeping_draught'), P('funeral', 'rose', 'aldric'), P('garden', 'rose', 'lucian')],
     ],
   },
   {
