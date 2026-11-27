@@ -84,31 +84,32 @@ export const CHAPTER_5: LevelDef[] = [
   {
     id: 'S24', mode: 'story', chapter: 5, index: 4, difficulty: 3, panels: 5, slotsPerPanel: 3,
     cast: ['sebastian', 'aurora', 'lucian', 'isadora', 'roland'],
-    scenes: ['magic_mirror', 'garden', 'village', 'ball', 'balcony'],
-    items: [],
+    scenes: ['magic_mirror', 'garden', 'village', 'ball', 'balcony', 'engagement', 'wedding'],
+    items: ['ring'],
     initial: { relations: [{ a: 'sebastian', b: 'aurora', aff: 3, love: true }] },
+    // The mirror's secret changes two lives: the shy servant and the princess end up married.
     win: {
       exists: {
         vars: ['x', 'y'],
         where: {
           all: [
             { event: { type: 'mirror_revealed', actor: '$x', target: '$y' }, hint: 'hint.mirror_must_reveal' },
-            { romance: { a: '$x', b: '$y', status: LOVE }, hint: 'hint.mirror_must_matter' },
+            { romance: { a: '$x', b: '$y', status: ['married'] }, hint: 'hint.mirror_must_matter' },
           ],
         },
       },
       hint: 'hint.mirror_must_reveal',
     },
-    parPanels: 2,
+    parPanels: 3,
     solutions: [
-      [P('magic_mirror', 'aurora'), P('garden', 'aurora', 'sebastian')],
-      [P('magic_mirror', 'aurora', 'roland'), P('ball', 'aurora', 'sebastian')],
-      [P('village', 'aurora', 'sebastian'), P('magic_mirror', 'aurora'), P('ball', 'sebastian', 'aurora')],
+      [P('magic_mirror', 'aurora', 'sebastian'), P('garden', 'aurora', 'sebastian', 'ring'), P('wedding', 'aurora', 'sebastian')],
+      [P('magic_mirror', 'sebastian', 'aurora'), P('ball', 'aurora', 'sebastian'), P('engagement', 'sebastian', 'aurora'), P('wedding', 'sebastian', 'aurora')],
+      [P('village', 'aurora', 'sebastian'), P('magic_mirror', 'aurora', 'lucian', 'sebastian'), P('ball', 'aurora', 'sebastian', 'ring'), P('wedding', 'aurora', 'sebastian', 'roland')],
     ],
     counterexamples: [
-      [P('garden', 'aurora', 'sebastian'), P('garden', 'aurora', 'sebastian')],
-      [P('magic_mirror', 'sebastian'), P('garden', 'aurora', 'sebastian')],
-      [P('magic_mirror', 'aurora'), P('village', 'aurora', 'sebastian'), P('balcony', 'aurora', 'sebastian')],
+      [P('garden', 'aurora', 'sebastian', 'ring'), P('wedding', 'aurora', 'sebastian')],
+      [P('magic_mirror', 'aurora', 'sebastian'), P('garden', 'aurora', 'sebastian')],
+      [P('magic_mirror', 'aurora', 'sebastian'), P('garden', 'aurora', 'sebastian'), P('wedding', 'aurora', 'sebastian')],
     ],
   },
   {

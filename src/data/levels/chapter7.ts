@@ -37,23 +37,24 @@ export const CHAPTER_7: LevelDef[] = [
     cast: ['rose', 'beast', 'eleanor', 'victor', 'oliver'],
     scenes: ['village', 'forest', 'garden', 'ball', 'library'],
     items: [],
+    // Beauty and the Beast: love that sees past the monster — and is returned.
     win: {
       exists: {
         vars: ['x', 'y'],
-        where: { all: [{ flag: { who: '$y', flag: 'monster' } }, HUMAN('$x'), { loves: { a: '$x', b: '$y' }, hint: 'hint.beauty_needs_trust' }] },
+        where: { all: [{ flag: { who: '$y', flag: 'monster' } }, HUMAN('$x'), { loves: { a: '$x', b: '$y' }, hint: 'hint.beauty_needs_trust' }, { romance: { a: '$x', b: '$y', status: ['together', 'engaged', 'married'] }, hint: 'hint.beast_must_love_back' }] },
       },
       hint: 'hint.beauty_needs_trust',
     },
     parPanels: 2,
     solutions: [
-      [P('forest', 'rose', 'beast'), P('garden', 'rose', 'beast')],
+      [P('village', 'rose', 'beast', 'eleanor'), P('garden', 'beast', 'eleanor')],
       [P('garden', 'eleanor', 'beast'), P('garden', 'beast', 'eleanor')],
-      [P('village', 'eleanor', 'beast'), P('village', 'beast', 'eleanor'), P('ball', 'eleanor', 'beast')],
+      [P('village', 'beast', 'eleanor'), P('village', 'beast', 'eleanor'), P('ball', 'eleanor', 'beast')],
     ],
     counterexamples: [
-      [P('ball', 'rose', 'beast')],
-      [P('village', 'oliver', 'beast'), P('garden', 'oliver', 'beast')],
-      [P('village', 'victor', 'beast'), P('ball', 'victor', 'beast')],
+      [P('garden', 'rose', 'beast'), P('garden', 'rose', 'beast')],
+      [P('ball', 'beast', 'eleanor')],
+      [P('village', 'rose', 'beast', 'eleanor'), P('ball', 'beast', 'victor')],
     ],
   },
   {
@@ -90,20 +91,21 @@ export const CHAPTER_7: LevelDef[] = [
     cast: ['dracula', 'alice', 'rose', 'eleanor', 'roland'],
     scenes: ['vampire_manor', 'ball', 'garden', 'tavern', 'village', 'cemetery'],
     items: [],
+    // The vampire's heart is won — and he wins a human heart in return.
     win: {
-      exists: { vars: ['y'], where: { all: [HUMAN('$y'), { loves: { a: 'dracula', b: '$y' }, hint: 'hint.vampire_needs_trust' }] } },
+      exists: { vars: ['y'], where: { all: [HUMAN('$y'), { loves: { a: 'dracula', b: '$y' }, hint: 'hint.vampire_needs_trust' }, { romance: { a: 'dracula', b: '$y', status: ['together', 'engaged', 'married'] }, hint: 'hint.vampire_love_returned' }] } },
       hint: 'hint.vampire_needs_trust',
     },
     parPanels: 2,
     solutions: [
-      [P('vampire_manor', 'dracula', 'alice'), P('vampire_manor', 'alice', 'dracula')],
+      [P('vampire_manor', 'dracula', 'eleanor'), P('vampire_manor', 'eleanor', 'dracula')],
       [P('tavern', 'dracula', 'eleanor'), P('vampire_manor', 'dracula', 'eleanor')],
-      [P('tavern', 'alice', 'dracula'), P('tavern', 'dracula', 'alice'), P('ball', 'dracula', 'alice')],
+      [P('vampire_manor', 'dracula', 'alice'), P('vampire_manor', 'alice', 'dracula'), P('vampire_manor', 'dracula', 'alice')],
     ],
     counterexamples: [
-      [P('ball', 'dracula', 'rose')],
-      [P('garden', 'dracula', 'alice'), P('garden', 'dracula', 'alice')],
       [P('vampire_manor', 'dracula', 'rose'), P('vampire_manor', 'dracula', 'rose')],
+      [P('garden', 'dracula', 'eleanor'), P('garden', 'dracula', 'eleanor')],
+      [P('vampire_manor', 'dracula', 'alice'), P('vampire_manor', 'alice', 'dracula')],
     ],
   },
   {
@@ -111,23 +113,31 @@ export const CHAPTER_7: LevelDef[] = [
     cast: ['fenrir', 'rose', 'oliver', 'felix', 'roland'],
     scenes: ['village', 'forest', 'tavern', 'marketplace', 'garden'],
     items: [],
+    // The feared werewolf proves good — and the people who feared him become his friends.
     win: {
       exists: {
         vars: ['x'],
-        where: { all: [{ flag: { who: '$x', flag: 'monster' } }, { event: { type: 'revealed_good', actor: '$x' }, hint: 'hint.monster_needs_fear_first' }] },
+        where: {
+          all: [
+            { flag: { who: '$x', flag: 'monster' } },
+            { event: { type: 'revealed_good', actor: '$x' }, hint: 'hint.monster_needs_fear_first' },
+            { countWhere: { vars: ['z'], where: { friends: { a: '$x', b: '$z' } }, min: 2 }, hint: 'hint.monster_needs_friends' },
+          ],
+        },
       },
       hint: 'hint.monster_needs_fear_first',
     },
     parPanels: 2,
     solutions: [
-      [P('village', 'fenrir', 'rose'), P('forest', 'fenrir', 'rose')],
-      [P('tavern', 'felix', 'oliver'), P('forest', 'fenrir', 'oliver')],
-      [P('marketplace', 'oliver', 'fenrir'), P('forest', 'oliver', 'fenrir', 'rose')],
+      [P('village', 'fenrir', 'rose', 'oliver'), P('forest', 'fenrir', 'rose', 'oliver')],
+      [P('village', 'fenrir', 'rose', 'roland'), P('forest', 'fenrir', 'rose', 'roland')],
+      [P('marketplace', 'oliver', 'fenrir', 'felix'), P('forest', 'felix', 'fenrir', 'oliver')],
+      [P('village', 'fenrir', 'rose'), P('forest', 'fenrir', 'rose'), P('tavern', 'fenrir', 'oliver'), P('forest', 'oliver', 'fenrir')],
     ],
     counterexamples: [
-      [P('forest', 'fenrir', 'rose')],
-      [P('village', 'fenrir', 'roland'), P('forest', 'fenrir', 'roland')],
-      [P('village', 'fenrir', 'rose'), P('forest', 'roland', 'rose', 'fenrir')],
+      [P('village', 'fenrir', 'rose'), P('forest', 'fenrir', 'rose')],
+      [P('forest', 'fenrir', 'rose', 'oliver')],
+      [P('village', 'fenrir', 'rose'), P('forest', 'fenrir', 'rose'), P('garden', 'fenrir', 'oliver')],
     ],
   },
 ];

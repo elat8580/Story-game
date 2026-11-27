@@ -1,0 +1,9 @@
+{
+  "appId": "com.twistedtales.rewritedestiny",
+  "appName": "Twisted Tales",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#2a1a12",
+  "ios": { "contentInset": "never", "limitsNavigationsToAppBoundDomains": true },
+  "android": { "allowMixedContent": false, "captureInput": true }
+}

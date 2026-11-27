@@ -1,0 +1,317 @@
+{
+  "note": "Steamworks achievement definitions generated from src/game/rewards.ts (ACHIEVEMENTS). Upload via the Steamworks partner site; icons 256x256 still needed (locked + unlocked).",
+  "achievements": [
+    {
+      "apiName": "ACH_FIRST_STORY",
+      "gameId": "first_story",
+      "name": {
+        "english": "First Page",
+        "czech": "První stránka"
+      },
+      "description": {
+        "english": "Finish any story.",
+        "czech": "Dokončete libovolný příběh."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_STORY_10",
+      "gameId": "story_10",
+      "name": {
+        "english": "Ten Tales",
+        "czech": "Deset příběhů"
+      },
+      "description": {
+        "english": "Finish 10 Story levels.",
+        "czech": "Dokončete 10 příběhových levelů."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_STORY_HALF",
+      "gameId": "story_half",
+      "name": {
+        "english": "Halfway Through the Book",
+        "czech": "V půlce knihy"
+      },
+      "description": {
+        "english": "Finish 25 Story levels.",
+        "czech": "Dokončete 25 příběhových levelů."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_STORY_ALL",
+      "gameId": "story_all",
+      "name": {
+        "english": "The Whole Book",
+        "czech": "Celá kniha"
+      },
+      "description": {
+        "english": "Finish all 50 Story levels.",
+        "czech": "Dokončete všech 50 příběhových levelů."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_DEVIL_OPEN",
+      "gameId": "devil_open",
+      "name": {
+        "english": "The Ledger Opens",
+        "czech": "Kniha se otevírá"
+      },
+      "description": {
+        "english": "Unlock Devil Mode.",
+        "czech": "Odemkněte Ďáblův režim."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_DEVIL_FIRST",
+      "gameId": "devil_first",
+      "name": {
+        "english": "First Signature",
+        "czech": "První podpis"
+      },
+      "description": {
+        "english": "Finish a Devil level.",
+        "czech": "Dokončete Ďáblův level."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_DEVIL_ALL",
+      "gameId": "devil_all",
+      "name": {
+        "english": "The Devil Defeated",
+        "czech": "Ďábel poražen"
+      },
+      "description": {
+        "english": "Finish all 30 Devil levels.",
+        "czech": "Dokončete všech 30 Ďáblových levelů."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_ACH_FIRST",
+      "gameId": "ach_first",
+      "name": {
+        "english": "Challenger",
+        "czech": "Vyzyvatel"
+      },
+      "description": {
+        "english": "Finish an Achievement challenge.",
+        "czech": "Dokončete jednu výzvu."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_ACH_ALL",
+      "gameId": "ach_all",
+      "name": {
+        "english": "Codex Complete",
+        "czech": "Kodex dokončen"
+      },
+      "description": {
+        "english": "Finish all 50 challenges.",
+        "czech": "Dokončete všech 50 výzev."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_SEALS_50",
+      "gameId": "seals_50",
+      "name": {
+        "english": "Sealed with Gold",
+        "czech": "Zpečetěno zlatem"
+      },
+      "description": {
+        "english": "Earn 50 golden seals.",
+        "czech": "Získejte 50 zlatých pečetí."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_SEALS_150",
+      "gameId": "seals_150",
+      "name": {
+        "english": "A Chest of Seals",
+        "czech": "Truhla pečetí"
+      },
+      "description": {
+        "english": "Earn 150 golden seals.",
+        "czech": "Získejte 150 zlatých pečetí."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_SEALS_ALL",
+      "gameId": "seals_all",
+      "name": {
+        "english": "Every Seal",
+        "czech": "Všechny pečetě"
+      },
+      "description": {
+        "english": "Earn every golden seal in the game.",
+        "czech": "Získejte všechny zlaté pečetě ve hře."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_UNAIDED_10",
+      "gameId": "unaided_10",
+      "name": {
+        "english": "No Help Needed",
+        "czech": "Bez pomoci"
+      },
+      "description": {
+        "english": "Finish 10 levels without hints.",
+        "czech": "Dokončete 10 levelů bez nápovědy."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_ECONOMY_20",
+      "gameId": "economy_20",
+      "name": {
+        "english": "Economy of Words",
+        "czech": "Úspornost slov"
+      },
+      "description": {
+        "english": "Finish 20 levels in the fewest panels.",
+        "czech": "Dokončete 20 levelů s nejmenším počtem panelů."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_NO_HINT_CHAPTER",
+      "gameId": "no_hint_chapter",
+      "name": {
+        "english": "Chapter by Heart",
+        "czech": "Kapitola zpaměti"
+      },
+      "description": {
+        "english": "Finish a whole Story chapter without hints.",
+        "czech": "Dokončete celou kapitolu bez nápovědy."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_EGGS_5",
+      "gameId": "eggs_5",
+      "name": {
+        "english": "Curious Reader",
+        "czech": "Zvědavý čtenář"
+      },
+      "description": {
+        "english": "Find 5 secrets.",
+        "czech": "Najděte 5 tajemství."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_EGGS_ALL",
+      "gameId": "eggs_all",
+      "name": {
+        "english": "Keeper of Secrets",
+        "czech": "Strážce tajemství"
+      },
+      "description": {
+        "english": "Find every secret.",
+        "czech": "Najděte všechna tajemství."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_ALL_CHARACTERS",
+      "gameId": "all_characters",
+      "name": {
+        "english": "Full Cast",
+        "czech": "Kompletní obsazení"
+      },
+      "description": {
+        "english": "Use all 30 characters.",
+        "czech": "Použijte všech 30 postav."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_ALL_SCENES",
+      "gameId": "all_scenes",
+      "name": {
+        "english": "World Traveller",
+        "czech": "Cestovatel"
+      },
+      "description": {
+        "english": "Use every scene.",
+        "czech": "Použijte všechny scény."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_HINT_MASTER",
+      "gameId": "hint_master",
+      "name": {
+        "english": "Show Me the Way",
+        "czech": "Ukaž mi cestu"
+      },
+      "description": {
+        "english": "Ask for a tier-3 hint.",
+        "czech": "Požádejte o nápovědu třetího stupně."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_SANDBOX_EPIC",
+      "gameId": "sandbox_epic",
+      "name": {
+        "english": "Epic Saga",
+        "czech": "Velká sága"
+      },
+      "description": {
+        "english": "Tell a Sandbox story with at least 12 events.",
+        "czech": "Vyprávějte volný příběh s alespoň 12 událostmi."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_CINEMA",
+      "gameId": "cinema",
+      "name": {
+        "english": "Night at the Theatre",
+        "czech": "Večer v divadle"
+      },
+      "description": {
+        "english": "Watch 10 finished comics.",
+        "czech": "Přehrajte 10 dokončených komiksů."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_BUSY_HANDS",
+      "gameId": "busy_hands",
+      "name": {
+        "english": "Busy Hands",
+        "czech": "Pilné ruce"
+      },
+      "description": {
+        "english": "Place 300 pieces.",
+        "czech": "Umístěte 300 dílků."
+      },
+      "hidden": false
+    },
+    {
+      "apiName": "ACH_PERFECT_CHAPTER",
+      "gameId": "perfect_chapter",
+      "name": {
+        "english": "Flawless Chapter",
+        "czech": "Bezchybná kapitola"
+      },
+      "description": {
+        "english": "Earn all three seals on every level of a Story chapter.",
+        "czech": "Získejte všechny tři pečetě ve všech levelech jedné kapitoly."
+      },
+      "hidden": false
+    }
+  ]
+}

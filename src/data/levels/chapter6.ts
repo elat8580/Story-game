@@ -110,28 +110,30 @@ export const CHAPTER_6: LevelDef[] = [
     scenes: ['church', 'forest', 'village', 'castle'],
     items: [],
     initial: { flags: [{ who: 'aldric', flag: 'doomed' }] },
+    // The king tries everything — a blessing and a brave rescue — and fate still keeps its appointment.
     win: {
       exists: {
         vars: ['x'],
         where: {
           all: [
-            { event: { type: 'fate_averted', target: '$x' }, hint: 'hint.fate_must_be_averted' },
+            { event: { type: 'fate_averted', target: '$x', data: { how: 'blessing' } }, hint: 'hint.fate_must_be_averted' },
+            { event: { type: 'fate_averted', target: '$x', data: { how: 'rescue' } }, hint: 'hint.fate_try_rescue' },
             { before: [{ type: 'fate_averted', target: '$x' }, { type: 'taken_by_death', target: '$x' }], hint: 'hint.fate_must_win' },
           ],
         },
       },
       hint: 'hint.fate_must_be_averted',
     },
-    parPanels: 2,
+    parPanels: 3,
     solutions: [
-      [P('church', 'aldric', 'gabriel', 'grim'), P('village', 'aldric', 'grim')],
-      [P('forest', 'aldric', 'roland'), P('village', 'grim', 'aldric')],
-      [P('forest', 'aldric', 'roland', 'grim'), P('castle', 'aldric', 'grim', 'sebastian')],
+      [P('church', 'aldric', 'grim', 'gabriel'), P('forest', 'aldric', 'grim', 'roland'), P('village', 'aldric', 'grim')],
+      [P('forest', 'roland', 'aldric', 'grim'), P('church', 'gabriel', 'aldric'), P('castle', 'grim', 'aldric')],
+      [P('church', 'aldric', 'gabriel'), P('forest', 'aldric', 'roland'), P('village', 'sebastian', 'aldric', 'grim')],
     ],
     counterexamples: [
-      [P('village', 'aldric', 'grim')],
-      [P('church', 'aldric', 'gabriel', 'grim'), P('village', 'aldric', 'sebastian')],
-      [P('forest', 'aldric', 'grim'), P('village', 'aldric', 'grim')],
+      [P('church', 'aldric', 'grim', 'gabriel'), P('village', 'aldric', 'grim')],
+      [P('forest', 'aldric', 'grim', 'roland'), P('village', 'aldric', 'grim')],
+      [P('church', 'aldric', 'gabriel'), P('forest', 'aldric', 'roland')],
     ],
   },
 ];
