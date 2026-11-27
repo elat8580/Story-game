@@ -1,6 +1,6 @@
 # Project status: honest phase audit
 
-Current totals: `npm test` → 346 tests passing; `npm run e2e` → 2 browser scenarios, 0 console errors.
+Current totals: `npm test` → 872 tests passing; `npm run e2e` → 3 browser scenarios (mobile touch, editor, desktop modes), 0 console errors; `npm run build` clean from `npm ci`.
 
 ## Phase 1: Architecture & story engine ✅ done, audited
 - Data model with all required character state fields (see ENGINE_RULES.md); deterministic pure simulation, full recompute per edit.
@@ -56,12 +56,42 @@ Procedural vector portraits for all 30 characters (distinct silhouettes, 11 emot
 12 hand-authored SVG scene backdrops, 3 item illustrations, line icons, gold ornaments, seals, WebAudio-synthesised SFX, haptics.
 No emoji, no third-party art or audio.
 
-## Not built yet (later phases, not shown in the UI)
-- Phase 6: Devil Mode mechanics (deals, illusions, motive swaps, inverted events) + 30 levels.
-- Phase 7: 50 Achievement levels with per-level constraints (needs a level-rules layer: max characters, banned events, etc.).
-- Phase 8: rewards (frames, covers, skins, titles, collectibles), real achievements, 20+ easter eggs.
-- Phase 9: orchestral soundtrack per mode; full localisation review (Czech captions currently avoid gendered verb forms using neutral constructions; a gender field + declension tables are planned).
-- Phase 10: Capacitor builds, monetisation hooks (one-time unlock, cosmetic DLC, optional rewarded hints, no energy/timers), perf pass.
+## Phase 6 (game plan): Audit of the 50 Story levels ✅ done
+- `scripts/audit.ts` (+ `docs/AUDIT_LEVELS.md`): validator, exhaustive time-boxed 2-panel search for shortcuts below par,
+  duplicate-goal check, sampling of winning stories for illogical interactions. 0 problems after two fixes:
+  a couple that just broke up no longer becomes "friends" in the same panel; a funeral needs a living mourner.
+
+## Devil Mode — 30 levels ✅ done, tested
+- Five acts (Temptation, Chaos, Manipulation, Damnation, The Devil's Defeat), each level with ≥2 verified solutions,
+  ≥3 counterexamples, 4–10 panels, EN + CS texts. Opens after Story chapter 5.
+- New mechanics (all simulated, none scripted per level): pacts with fine print and breach consequences, outwitting,
+  the devil's gift, a masked devil, Lilith's heart inversion, visions and the mirror, stolen identities and usurpers,
+  infernal curses vs. blessings, secrets spilled in public, holy water, the devil in love → powerless → hell freezes → regret.
+  New scene *Hall of Illusions*, new items *Devil's Gift* and *Holy Water*. 19 dedicated mechanic tests.
+
+## Achievement Mode — 50 challenges ✅ done, tested
+- Five categories × 10 with their own rules (cast limits, unique scenes, all panels, forbidden events, first/last scene,
+  slot/panel limits) shown live in the game; categories open after Story chapters 2, 4, 6, 8, 10.
+
+## Complete game experience ✅ done, tested
+- Menu with three modes + Sandbox, mode books, unlocking, saves (IndexedDB, coalesced writes), three-tier hints,
+  rewards (frames, covers, titles, character looks, 20 illustrations, 24 Chronicle pages), 24 achievements,
+  24 secrets with their own banner animations, statistics, character and scene libraries, EN + CS for everything.
+
+## Raster pipeline ✅ done, tested (art itself pending)
+- Importer, raster rig renderer and dev pivot calibration; all 30 characters prepared. See `docs/graphics/RASTER_PIPELINE.md`.
+
+## Testing, optimisation, deployment ✅ done
+- 130 levels verified automatically; desktop + mobile/touch + offline + persistence e2e; two real layout bugs fixed
+  (desktop board feedback loop, unreachable start of long card rows); main bundle 811 → 439 kB; WebP precaching;
+  Vercel configuration and `docs/DEPLOY.md`.
+
+## Not built yet (honest list)
+- **Painted art**: waiting for the raster deliveries; the vector art stays as the fallback (not further polished by decision).
+- **Music**: no orchestral soundtrack yet (only original synthesised sound effects); per-mode music is not implemented.
+- **Devil/Achievement visuals**: own colour themes and the Hall of Illusions backdrop, but no mode-specific illustrations yet.
+- **Czech grammar**: captions use gender-neutral constructions; a gender field + declension tables are still planned.
+- **Capacitor builds and monetisation hooks**: architecture only (see `docs/MONETIZATION.md`), no store builds, no purchase code.
 
 ## Graphics overhaul — status
 - **Approved:** technical direction of the S05 vertical slice (rig, engine-driven staging, game screen layout, asset pipeline, graphics/engine separation).

@@ -64,6 +64,20 @@ arrival → beforeScene → scene → items → afterScene → reactions → fri
 | `monsters` | 7 | fear at first sight, dragon cave (maps, waking, taming, courage for love), vampires & daylight, monsters revealed as good |
 | `crime` | 8 | crime scene clues, detective (right or wrong culprit), court (bribes, testimony, conviction without evidence), prison, innocents freed |
 | `time` | 9 | rewinding the story (memories survive, Chronos forbids, Echo guides), erased timelines never trigger reactions, forewarned prevention, déjà vu, other realities, crossroads |
-| `devil` | 10 | contracts granting the deepest wish for a soul, angels help resist, hell |
+| `devil` | 10, Devil Mode | pacts with fine print (clause per wish: holy ground, secret, no mercy, no love, no mirror) and their breach; outwitting (wise reader / judge, soulless signer, Narrator rewrite, repentance before an angel); the devil's gift (wish + stone heart; a masked devil fools the kind); Lilith turns love/friendship ↔ hatred where feelings are shown; Hall of Illusions (visions of absent partners, face swaps for the desperate, usurper flag); Lucifer spills secrets at ceremonies/public/royal scenes; holy water; infernal curses resist kiss/remedy/ritual and yield to a blessing; a demon can love only the holy or someone who resisted him → powerless → hell freezes, regret frees the souls he loves |
 
 `engine/motivation.ts` decides deterministically whether a character got what they originally wanted.
+
+
+## Board-level rules (Achievement Mode)
+
+`LevelDef.constraints` are checked on top of the win condition (`conditions.ts › constraintHolds`):
+`maxCast`, `minCast`, `uniqueScenes`, `allPanels`, `forbidEvents` (with its own explanation key), `firstScene`,
+`lastScene`, `maxItems`, `soloPanels`, `everyCharacterOnce`. A broken rule is highlighted live and reported by the
+tier-2 hint. New conditions: `every`, `countWhere`, `rel`, `same`, `roleChanged`, `contract`, `swapped`; event
+patterns gained `between` and `count.distinct` (`actor` / `target` / `type`).
+
+## Secrets
+
+`src/game/eggs.ts` runs 24 pure detectors over the finished simulation. They never change the story or the
+win/loss result (tested), they only record a discovery, show its own animated banner and unlock a Chronicle page.
