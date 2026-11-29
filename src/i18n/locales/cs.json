@@ -1858,5 +1858,7 @@
   "feedback.consent_title": "Děkujeme za playtest",
   "feedback.consent_text": "Smí hra jen v tomto zařízení počítat, jak hraješ (konce, karty, nápovědy, čas na pohádku)? Nic se nikam neodesílá; data můžeš exportovat formulářem zpětné vazby v Kronice nebo to vypnout v Nastavení.",
   "feedback.consent_yes": "Ano, počítat lokálně",
-  "feedback.consent_no": "Ne, děkuji"
+  "feedback.consent_no": "Ne, děkuji",
+  "motive.atonement": "odčinit vinu",
+  "grimoire.changed_motive": "(dříve: {was})"
 }

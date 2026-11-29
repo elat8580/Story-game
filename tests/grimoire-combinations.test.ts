@@ -75,3 +75,35 @@ describe('combinations of the Grimoire mechanics (existing rules only)', () => {
     }
   });
 });
+
+describe('long-term dreams and changing motivations (Echo rules)', () => {
+  it('a dream travels into the next tale with the dreamer — still only a dream', () => {
+    const dreamII: Board = [{ ...P('deep_woods', 'hunter', 'wolf'), dream: true }, P('village', 'wolf', 'rose', 'hunter')];
+    const HUNGRY: [string, string, Board] = ['G01', 'hungry_wolf', WOLF_I.endingSolutions!.hungry_wolf[0]];
+    const g2 = simulate(at([HUNGRY])('G02'), dreamII, DB);
+    expect(g2.final.dreams?.some((e) => e.type === 'slew' && e.actor === 'hunter')).toBe(true);
+    const lvl = at([HUNGRY, ['G02', 'banishment', dreamII]])('G03');
+    const init = simulate(lvl, [], DB).initial;
+    const remembered = (init.dreams ?? []).find((e) => e.type === 'slew' && e.actor === 'hunter')!;
+    expect(remembered).toBeDefined();
+    expect(init.notes['dreams:hunter']).toContain(remembered.id);
+    expect(init.events.some((e) => e.type === 'slew' && e.data?.dream)).toBe(false);
+    // Two tales later, the old nightmare still stays his hand — no new ink needed.
+    const sim = simulate(lvl, [P('deep_woods', 'hunter', 'fenrir')], DB);
+    expect(sim.final.events.some((e) => e.type === 'spared' && e.actor === 'hunter')).toBe(true);
+  });
+
+  it('the canon changes what characters want', () => {
+    const stones = at([['G01', 'stones', WOLF_I.endingSolutions!.stones[0]]])('G02');
+    expect(simulate(stones, [], DB).initial.chars.redhood.motivation).toBe('atonement');
+    const guest = at([GUEST])('G02');
+    expect(simulate(guest, [], DB).initial.chars.wolf.motivation).toBe('companionship');
+    expect(simulate(guest, [], DB).initial.chars.redhood.motivation).toBe('family');
+  });
+
+  it('tales without these settings behave exactly as before (backward compatible)', () => {
+    const base = GRIMOIRE_BY_ID.G01;
+    expect(simulate(base, [], DB).initial.dreams).toBeUndefined();
+    expect(simulate(base, [], DB).initial.chars.redhood.motivation).toBe('family');
+  });
+});

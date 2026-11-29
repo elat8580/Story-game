@@ -11,6 +11,9 @@
 import type { InitialSetup, LevelDef, WorldState } from '../types';
 import { isMemorable } from './tokens';
 
+/** Dreamt deeds worth remembering in a later tale (not bookkeeping). */
+const DREAM_WORTHY = (type: string) => !['met', 'chatted', 'danger', 'whisper_told', 'whisper_lost', 'whisper_unheard', 'whisper_doubted', 'rumour_unheard', 'lie_doubted'].includes(type);
+
 /** Flags that only make sense inside one story and never echo. */
 const TRANSIENT_FLAGS = new Set(['asleep', 'remembers', 'dreamt', 'disguised']);
 
@@ -67,6 +70,16 @@ export function worldToInitial(world: WorldState, nextCast: string[], opts: Echo
     idMap[e.id] = `-1.${init.events!.length}`;
     init.events!.push({ type: 'lie', actor: e.actor, ...(e.target && { target: e.target }), data: { ...(e.data ?? {}), echo: true }, knownBy: keep.filter((c) => world.chars[c].knows.includes(e.id)) });
   }
+  // Dreams: what a dreamer remembers of a dream they were part of travels with them (still only a dream).
+  init.dreams = [];
+  for (const e of world.dreams ?? []) {
+    if (e.quiet || !DREAM_WORTHY(e.type) || !has(e.actor) || !has(e.target)) continue;
+    const rememberedBy = keep.filter((c) => world.notes[`dreams:${c}`]?.includes(e.id));
+    if (!rememberedBy.length) continue;
+    const { dream: _d, echo: _e, ...data } = e.data ?? {};
+    init.dreams.push({ type: e.type, actor: e.actor, ...(e.target && { target: e.target }), ...(e.other && has(e.other) && { other: e.other }), data, rememberedBy });
+  }
+  init.motivations = keep.map((id) => ({ who: id, motivation: world.chars[id].motivation }));
   for (const id of keep) {
     const c = world.chars[id];
     if (!c.alive && c.ghost) init.ghosts!.push(id);
@@ -125,6 +138,8 @@ export function mergeInitial(base: InitialSetup | undefined, echo: InitialSetup)
     contracts: cat(b.contracts, echo.contracts),
     family: cat(b.family, echo.family),
     knows: cat(b.knows, echo.knows),
+    dreams: cat(b.dreams, echo.dreams),
+    motivations: cat(b.motivations, echo.motivations),
     identities: cat(b.identities, echo.identities),
     notes: { ...(b.notes ?? {}), ...(echo.notes ?? {}) },
   };

@@ -294,8 +294,13 @@ const refLine = (c: CharacterSpec) =>
   `Use the attached model sheet "${c.id}_model_sheet.png" as the exact character reference (same face, hair, costume, colours). Character: ${c.name} — ${c.design}. Palette: ${c.palette}.`;
 
 export function s05Deliverables(): Deliverable[] {
+  return [...S05_CHARACTERS.flatMap(characterDeliverables), ...S05_SCENES.flatMap(sceneDeliverables), ...S05_ITEMS.map(itemDeliverable)];
+}
+
+/** Model sheet (reference), body parts, faces and (long hair) back hair — the approved character format. */
+export function characterDeliverables(c: CharacterSpec): Deliverable[] {
   const out: Deliverable[] = [];
-  for (const c of S05_CHARACTERS) {
+  {
     const dir = `art-source/characters/${c.id}`;
     out.push({
       file: `${c.id}_model_sheet.png`,
@@ -348,7 +353,13 @@ export function s05Deliverables(): Deliverable[] {
         prompt: `${STYLE_PROMPT}\n\nSINGLE CUT-OUT LAYER, TRANSPARENT background (fallback: flat ${CHROMA_KEY}).\n${refLine(c)}\nOnly the back mass of the long hair as it falls BEHIND the head and shoulders down to the waist, seen from the three-quarter view facing RIGHT; the top of the layer is the crown of the head (top centre), no face, no body. Centred, nothing touching the edges.`,
       });
   }
-  for (const s of S05_SCENES) {
+  return out;
+}
+
+/** Background + foreground framing layer, 1024×1536 portrait — the approved scene format. */
+export function sceneDeliverables(s: SceneSpec): Deliverable[] {
+  const out: Deliverable[] = [];
+  {
     const dir = `art-source/scenes/${s.id}`;
     out.push({
       file: `${s.id}_back.png`,
@@ -373,8 +384,11 @@ export function s05Deliverables(): Deliverable[] {
       prompt: `${STYLE_PROMPT}\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat ${CHROMA_KEY}). Same scene, palette and lighting as "${s.id}_back.png" (attached).\nOnly: ${s.front}. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).`,
     });
   }
-  for (const it of S05_ITEMS)
-    out.push({
+  return out;
+}
+
+export function itemDeliverable(it: { id: string; name: string; brief: string }): Deliverable {
+  return {
       file: `${it.id}.png`,
       dir: 'art-source/items',
       width: 1024,
@@ -384,8 +398,7 @@ export function s05Deliverables(): Deliverable[] {
       kind: 'item',
       subject: it.id,
       prompt: `${STYLE_PROMPT}\n\nSINGLE GAME OBJECT, TRANSPARENT background (fallback: flat ${CHROMA_KEY}). ${it.name}: ${it.brief}. Centred, filling about 70 % of the canvas, consistent upper-left key light, rich material detail, no cast shadow on the background. It must stay readable when shown as small as 24 px.`,
-    });
-  return out;
+  };
 }
 
 /** Production estimate: modular pipeline vs. one image per pose/emotion (old manifest). */
@@ -471,13 +484,13 @@ export const GRIMOIRE_SCENE_SPECS: SceneSpec[] = [
 
 /** Long garments (gowns, robes, cloaks) use the gowned sheet: the skirt part becomes the robe/cloak hem. */
 export const bodyOf = (id: string): 'trousered' | 'gowned' => {
-  const s = S05_CHARACTERS.find((c) => c.id === id) ?? GRIMOIRE_CHARACTER_SPECS.find((c) => c.id === id);
+  const s = S05_CHARACTERS.find((c) => c.id === id) ?? GRIMOIRE_CHARACTER_SPECS.find((c) => c.id === id) ?? campaignSpec(id);
   if (s) return s.body;
   const o = CHARACTERS.find((c) => c.id === id)!.portrait.outfit.style;
   return ['gown', 'dress', 'robe', 'cloak'].includes(o) ? 'gowned' : 'trousered';
 };
 export const layoutOf = (id: string) => (bodyOf(id) === 'trousered' ? BODY_TROUSERED : BODY_GOWNED);
-export const hasBackHair = (id: string) => (S05_CHARACTERS.find((c) => c.id === id) ?? GRIMOIRE_CHARACTER_SPECS.find((c) => c.id === id))?.backHair ?? ['long', 'braid'].includes(CHARACTERS.find((c) => c.id === id)!.portrait.hair.style);
+export const hasBackHair = (id: string) => (S05_CHARACTERS.find((c) => c.id === id) ?? GRIMOIRE_CHARACTER_SPECS.find((c) => c.id === id) ?? campaignSpec(id))?.backHair ?? ['long', 'braid'].includes(CHARACTERS.find((c) => c.id === id)!.portrait.hair.style);
 
 export const ALL_CHARACTER_SPECS: CharacterSpec[] = [...CHARACTERS.map((c) => {
   const s05 = S05_CHARACTERS.find((x) => x.id === c.id);
@@ -518,4 +531,63 @@ export function allCharacterDeliverables(): Deliverable[] {
     }
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// Grimoire of Fate — campaign cast and places still to be produced (GRIMOIRE_CAMPAIGN_DESIGN.md).
+// Same rig, same sheets, same naming as every other character / scene.
+// ---------------------------------------------------------------------------
+export const CAMPAIGN_NEW_CHARACTER_SPECS: CharacterSpec[] = [
+  { id: 'jester', name: 'The Jester (Šašek)', body: 'trousered', backHair: false,
+    design: 'thin court jester (about thirty), sharp clever face, ink-black and tarnished-gold harlequin doublet faded with age, a two-pointed cap whose bells are muffled with thread, a quill tucked behind one ear, thin striped hose, soft pointed shoes; he looks slightly past the viewer, as if at the reader',
+    palette: 'ink black #1E1A2B, tarnished gold #B48A3C, faded red #8E1F2C', silhouette: 'thin, two-pointed cap, long limbs', personality: 'mocking, restless, the first to sense the Quill; gestures are theatrical and pointing' },
+  { id: 'godmother', name: 'The Godmother (Kmotra)', body: 'gowned', backHair: true,
+    design: 'tall ageless fairy godmother, silver hair in a loose braid down the back, pale grey eyes, moth-grey gown embroidered with tiny contract-script in silver thread, a long silver sewing needle as a wand, a thimble ring',
+    palette: 'moth grey #8B8892, silver #C9CDD3, thread white #EDEAE3', silhouette: 'tall, narrow, needle wand, trailing gown', personality: 'kind voice, cold bargain; still, precise gestures' },
+  { id: 'ferryman', name: 'The Ferryman (Převozník)', body: 'gowned', backHair: false,
+    design: 'tall hooded boatman in wet black oilcloth robes reaching the ground, only a lean bearded jaw visible under the hood, a long punting pole, a lantern with a blue flame, a string of old coins at the belt',
+    palette: 'oil black #15171C, lantern blue #6FA8DC, coin bronze #9C7A3C', silhouette: 'tall hood, pole rising above the head, lantern', personality: 'patient, silent, inevitable; slow movements' },
+  { id: 'forgotten', name: 'The Forgotten (Zapomenutá)', body: 'gowned', backHair: true,
+    design: 'young woman whose face is an unwritten page: smooth pale parchment with faint pencil guidelines where features should be (no eyes, no mouth drawn), long ash-blonde hair, gown made of blank paper sheets with torn edges',
+    palette: 'parchment #E9DCC0, pencil grey #8A8A8A, ash blonde #C9B79A', silhouette: 'slender, paper-layered skirt, long hair', personality: 'searching, gentle, uncanny; expressions read through head tilt and hands (face cells show pencil-line expressions)' },
+  { id: 'archivist', name: 'The Archivist (Archivářka)', body: 'gowned', backHair: false,
+    design: 'stern middle-aged archivist, grey hair in a tight bun, magnifying spectacles, dark blue high-collared gown with ink-stained cuffs, a ring of many keys at the waist, a ledger under the arm',
+    palette: 'archive blue #2B3A5C, ink #1E1A2B, brass keys #B48A3C', silhouette: 'upright, bun, ledger and keys', personality: 'exact, guarded, protective of memories; small careful gestures' },
+  { id: 'author', name: 'The Author (Autor)', body: 'trousered', backHair: false,
+    design: 'the Narrator as the other characters see him: gaunt and very tall, hollow cheeks, dark hair streaked with grey, a long coat made of overlapping handwritten pages, ink dripping from the fingertips, a broken quill in one hand',
+    palette: 'page cream #E9DCC0, ink #1E1A2B, gold thread #B48A3C', silhouette: 'very tall, coat of fluttering pages', personality: 'tired, guilty, grand; gestures are slow and heavy' },
+];
+
+/** Characters changed by the canon: full sheets (same format) so they can replace the base character at runtime. */
+export const CAMPAIGN_VARIANT_SPECS: (CharacterSpec & { base: string })[] = [
+  { id: 'hunter_beast', base: 'hunter', name: 'The Hunter turned beast (Lovec-šelma)', body: 'trousered', backHair: false,
+    design: 'the Hunter (same costume, cap and rifle) after hatred changed him: coarse grey wolf fur creeping up his neck, jaw and the backs of his hands, amber wolf eyes, sharper teeth, a slight hunch',
+    palette: 'olive #4F5B34, leather #8A5A32, wolf grey #5D5A57, amber #E8C547', silhouette: 'as the Hunter, hunched, fur ruff at the collar', personality: 'tormented, feral flashes of the man he was' },
+  { id: 'redhood_adult', base: 'redhood', name: 'Little Red, ten years later (Karkulka dospělá)', body: 'gowned', backHair: true,
+    design: 'Little Red as a young woman (about twenty-three): the same crimson hooded cape, now patched and faded, the chestnut braid longer, a calm sad face, a traveller\'s satchel instead of the basket',
+    palette: 'faded crimson #8E2A30, linen #E9DCC0, chestnut #7A3B1C', silhouette: 'taller, cape and hood, braid, satchel', personality: 'calm, guarded, kind; gestures are measured' },
+  { id: 'wolf_ghost', base: 'wolf', name: 'The Wolf as a ghost (Vlk-duch)', body: 'trousered', backHair: false,
+    design: 'the Wolf exactly as designed (coat, waistcoat, tail) but translucent pale blue with a soft inner glow, fur dissolving into mist at the edges (the same ghost treatment as Phantom)',
+    palette: 'ghost blue #A9C8EA, mist white #EEF4FB', silhouette: 'as the Wolf, edges fading', personality: 'lonely, quiet, without hunger' },
+  { id: 'forgotten_face', base: 'forgotten', name: 'The Forgotten, remembered (Zapomenutá s tváří)', body: 'gowned', backHair: true,
+    design: 'the Forgotten with her face finally drawn: the Narrator\'s lost past self — a young woman with dark eyes and a faint ink smudge on the cheek, the paper gown now written over with lines of handwriting',
+    palette: 'parchment #E9DCC0, ink #1E1A2B, ash blonde #C9B79A', silhouette: 'as the Forgotten, written-over gown', personality: 'alive, sorrowful, resolute' },
+];
+
+export const CAMPAIGN_SCENE_SPECS: SceneSpec[] = [
+  { id: 'royal_crypt', name: 'Royal Crypt', brief: 'vaulted crypt under the throne room, stone effigies of kings with crowns on stone pillows, iron candelabra, worn steps leading up', front: 'the corner of a carved sarcophagus in the bottom-left and a hanging chain in the top-right', light: 'cold torchlight from the left, deep shadows' },
+  { id: 'thorn_maze', name: 'Thorn Maze', brief: 'tall hedge maze of black roses and long thorns at night, a moonlit gravel path leading to a small dry fountain', front: 'thorny rose branches reaching into the top corners and bottom-right', light: 'silver moonlight from the upper left' },
+  { id: 'spindle_tower', name: 'Spindle Tower', brief: 'round tower room, a dusty spinning wheel with a sharp spindle, cobwebs, a canopy bed with a sleeping silhouette shape left empty, a narrow window', front: 'a cobwebbed beam across the top and a fallen spool in the bottom-left', light: 'a dusty shaft of light from the window on the left' },
+  { id: 'river_lethe', name: 'River of Forgetting', brief: 'black still river in mist, a wooden ferry jetty, floating paper lanterns, the far shore lost in fog', front: 'tall reeds at both bottom corners', light: 'blue lantern glow, faint moon behind fog' },
+  { id: 'archive', name: 'The Archive', brief: 'endless shelves of identical leather-bound tales receding into darkness, rolling ladders, a reading desk with an open ledger and a lamp', front: 'a stack of books in the bottom-right and a ladder edge on the left', light: 'warm lamp light in the centre fading to dark depth' },
+  { id: 'blank_page', name: 'The Blank Page', brief: 'a landscape (village, trees, a road) drawn only in faint pencil on cream paper, parts half-erased, eraser crumbs on the ground', front: 'pencil-line grass in the bottom corners', light: 'flat, almost shadowless paper light' },
+  { id: 'page_margin', name: 'The Margin', brief: 'the margin of a giant open book seen from inside: handwritten notes as hills, crossed-out lines as fences, a drop of ink as a black lake, the spine as a distant cliff', front: 'a curling page edge across the top and a giant quill tip in the bottom-left', light: 'one candle from the upper left' },
+  { id: 'scriptorium', name: 'Scriptorium', brief: 'the Narrator\'s writing room inside the book: a heavy desk with quills and inkwells, scattered pages, the Grimoire itself open on a lectern, shelves of sealed tales', front: 'a candle stand on the left and a hanging page on the right', light: 'a single candle, warm and close' },
+  { id: 'trial_hall', name: 'The Trial of Characters', brief: 'a court made of book pages: tiered benches of folded paper, a judge\'s seat that is an open book, gilded balustrades, empty places for a jury of characters', front: 'a gilded balustrade across the bottom', light: 'golden light from above' },
+];
+
+/** Campaign characters and canon variants (looked up lazily: defined after the classic specs). */
+function campaignSpec(id: string): CharacterSpec | undefined {
+  if (CHARACTERS.some((c) => c.id === id)) return undefined; // classic characters are resolved before these lists exist
+  return CAMPAIGN_NEW_CHARACTER_SPECS.find((c) => c.id === id) ?? CAMPAIGN_VARIANT_SPECS.find((c) => c.id === id);
 }

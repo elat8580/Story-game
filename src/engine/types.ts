@@ -427,6 +427,10 @@ export interface InitialSetup {
   romances?: RomanceBond[];
   friendships?: FriendBond[];
   family?: { a: string; b: string; rel: FamilyRelation }[];
+  /** Grimoire: dreams remembered from an earlier tale (kept apart from real events, like any dream). */
+  dreams?: { type: string; actor: string; target?: string; other?: string; data?: Record<string, string | number | boolean>; rememberedBy: string[] }[];
+  /** Grimoire: motivations that changed in an earlier tale. */
+  motivations?: { who: string; motivation: string }[];
   /** Pacts signed before the story begins (the soul is already sold). */
   contracts?: { signer: string; devil: string; wish: string; beneficiary?: string; clause: ContractClause | null }[];
 }
@@ -458,6 +462,8 @@ export interface EchoSpec {
   chars?: string[];
   /** World notes that carry over (e.g. `grandma`). */
   notes?: string[];
+  /** What the canon did to a character's heart: the motivation changes when the condition held at the end of the previous tale. */
+  motivations?: { who: string; motivation: string; when: Condition }[];
 }
 
 export interface LevelDef {

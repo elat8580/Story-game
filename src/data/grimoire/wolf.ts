@@ -104,7 +104,16 @@ export const WOLF_II = tale({
     { type: 'devoured', actor: 'wolf' },
     { type: 'shared_bread', actor: 'redhood', target: 'wolf' },
   ],
-  echo: { from: 'G01', notes: ['grandma'] },
+  echo: {
+    from: 'G01',
+    notes: ['grandma'],
+    motivations: [
+      // She told the Wolf the way and Grandmother was swallowed: now she wants to make it right.
+      { who: 'redhood', motivation: 'atonement', when: { all: [ev('asked_the_way', { target: 'redhood' }), ev('devoured_grandma')] } },
+      // A wolf who was given bread wants company more than meat.
+      { who: 'wolf', motivation: 'companionship', when: ev('shared_bread', { actor: 'wolf' }) },
+    ],
+  },
   initial: {
     notes: TALE_NOTES,
     family: [{ a: 'rose', b: 'redhood', rel: 'parent' }],
@@ -155,7 +164,13 @@ export const WOLF_III = tale({
     { type: 'devoured', actor: 'fenrir' },
     { type: 'devoured', actor: 'wolf' },
   ],
-  echo: { from: 'G02', chars: ['redhood', 'wolf', 'hunter', 'rose'], notes: ['grandma'] },
+  echo: {
+    from: 'G02',
+    chars: ['redhood', 'wolf', 'hunter', 'rose'],
+    notes: ['grandma'],
+    // A hunter who became the beast wants to be human again.
+    motivations: [{ who: 'hunter', motivation: 'redemption', when: { flag: { who: 'hunter', flag: 'monster' } } }],
+  },
   initial: {
     notes: TALE_NOTES,
     family: [{ a: 'rose', b: 'redhood', rel: 'parent' }],

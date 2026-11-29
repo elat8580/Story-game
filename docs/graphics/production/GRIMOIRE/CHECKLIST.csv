@@ -1,0 +1,286 @@
+priority,group,subject,file,dir,width,height,transparent,status
+P1,character,adrian,adrian_model_sheet.png,art-source/characters/adrian,1536,1024,false,delivered
+P1,character,adrian,adrian_body_parts.png,art-source/characters/adrian,1024,1536,true,delivered
+P1,character,adrian,adrian_faces.png,art-source/characters/adrian,1536,1024,true,delivered
+P1,character,eleanor,eleanor_model_sheet.png,art-source/characters/eleanor,1536,1024,false,delivered
+P1,character,eleanor,eleanor_body_parts.png,art-source/characters/eleanor,1024,1536,true,delivered
+P1,character,eleanor,eleanor_faces.png,art-source/characters/eleanor,1536,1024,true,delivered
+P1,character,victor,victor_model_sheet.png,art-source/characters/victor,1536,1024,false,delivered
+P1,character,victor,victor_body_parts.png,art-source/characters/victor,1024,1536,true,delivered
+P1,character,victor,victor_faces.png,art-source/characters/victor,1536,1024,true,delivered
+P0,character,rose,rose_model_sheet.png,art-source/characters/rose,1536,1024,false,delivered
+P0,character,rose,rose_body_parts.png,art-source/characters/rose,1024,1536,true,delivered
+P0,character,rose,rose_faces.png,art-source/characters/rose,1536,1024,true,delivered
+P0,character,rose,rose_hair_back.png,art-source/characters/rose,1024,1024,true,delivered
+P1,character,aldric,aldric_model_sheet.png,art-source/characters/aldric,1536,1024,false,to do
+P1,character,aldric,aldric_body_parts.png,art-source/characters/aldric,1024,1536,true,to do
+P1,character,aldric,aldric_faces.png,art-source/characters/aldric,1536,1024,true,to do
+P1,character,isadora,isadora_model_sheet.png,art-source/characters/isadora,1536,1024,false,to do
+P1,character,isadora,isadora_body_parts.png,art-source/characters/isadora,1024,1536,true,to do
+P1,character,isadora,isadora_faces.png,art-source/characters/isadora,1536,1024,true,to do
+P1,character,isadora,isadora_hair_back.png,art-source/characters/isadora,1024,1024,true,to do
+P1,character,lucian,lucian_model_sheet.png,art-source/characters/lucian,1536,1024,false,to do
+P1,character,lucian,lucian_body_parts.png,art-source/characters/lucian,1024,1536,true,to do
+P1,character,lucian,lucian_faces.png,art-source/characters/lucian,1536,1024,true,to do
+P1,character,aurora,aurora_model_sheet.png,art-source/characters/aurora,1536,1024,false,to do
+P1,character,aurora,aurora_body_parts.png,art-source/characters/aurora,1024,1536,true,to do
+P1,character,aurora,aurora_faces.png,art-source/characters/aurora,1536,1024,true,to do
+P1,character,aurora,aurora_hair_back.png,art-source/characters/aurora,1024,1024,true,to do
+P1,character,roland,roland_model_sheet.png,art-source/characters/roland,1536,1024,false,to do
+P1,character,roland,roland_body_parts.png,art-source/characters/roland,1024,1536,true,to do
+P1,character,roland,roland_faces.png,art-source/characters/roland,1536,1024,true,to do
+P1,character,cedric,cedric_model_sheet.png,art-source/characters/cedric,1536,1024,false,to do
+P1,character,cedric,cedric_body_parts.png,art-source/characters/cedric,1024,1536,true,to do
+P1,character,cedric,cedric_faces.png,art-source/characters/cedric,1536,1024,true,to do
+P1,character,morgana,morgana_model_sheet.png,art-source/characters/morgana,1536,1024,false,to do
+P1,character,morgana,morgana_body_parts.png,art-source/characters/morgana,1024,1536,true,to do
+P1,character,morgana,morgana_faces.png,art-source/characters/morgana,1536,1024,true,to do
+P1,character,morgana,morgana_hair_back.png,art-source/characters/morgana,1024,1024,true,to do
+P1,character,elara,elara_model_sheet.png,art-source/characters/elara,1536,1024,false,to do
+P1,character,elara,elara_body_parts.png,art-source/characters/elara,1024,1536,true,to do
+P1,character,elara,elara_faces.png,art-source/characters/elara,1536,1024,true,to do
+P1,character,grim,grim_model_sheet.png,art-source/characters/grim,1536,1024,false,to do
+P1,character,grim,grim_body_parts.png,art-source/characters/grim,1024,1536,true,to do
+P1,character,grim,grim_faces.png,art-source/characters/grim,1536,1024,true,to do
+P1,character,lucifer,lucifer_model_sheet.png,art-source/characters/lucifer,1536,1024,false,to do
+P1,character,lucifer,lucifer_body_parts.png,art-source/characters/lucifer,1024,1536,true,to do
+P1,character,lucifer,lucifer_faces.png,art-source/characters/lucifer,1536,1024,true,to do
+P1,character,lilith,lilith_model_sheet.png,art-source/characters/lilith,1536,1024,false,to do
+P1,character,lilith,lilith_body_parts.png,art-source/characters/lilith,1024,1536,true,to do
+P1,character,lilith,lilith_faces.png,art-source/characters/lilith,1536,1024,true,to do
+P1,character,lilith,lilith_hair_back.png,art-source/characters/lilith,1024,1024,true,to do
+P1,character,dracula,dracula_model_sheet.png,art-source/characters/dracula,1536,1024,false,to do
+P1,character,dracula,dracula_body_parts.png,art-source/characters/dracula,1024,1536,true,to do
+P1,character,dracula,dracula_faces.png,art-source/characters/dracula,1536,1024,true,to do
+P0,character,fenrir,fenrir_model_sheet.png,art-source/characters/fenrir,1536,1024,false,to do
+P0,character,fenrir,fenrir_body_parts.png,art-source/characters/fenrir,1024,1536,true,to do
+P0,character,fenrir,fenrir_faces.png,art-source/characters/fenrir,1536,1024,true,to do
+P1,character,ember,ember_model_sheet.png,art-source/characters/ember,1536,1024,false,to do
+P1,character,ember,ember_body_parts.png,art-source/characters/ember,1024,1536,true,to do
+P1,character,ember,ember_faces.png,art-source/characters/ember,1536,1024,true,to do
+P1,character,blake,blake_model_sheet.png,art-source/characters/blake,1536,1024,false,to do
+P1,character,blake,blake_body_parts.png,art-source/characters/blake,1024,1536,true,to do
+P1,character,blake,blake_faces.png,art-source/characters/blake,1536,1024,true,to do
+P1,character,sebastian,sebastian_model_sheet.png,art-source/characters/sebastian,1536,1024,false,to do
+P1,character,sebastian,sebastian_body_parts.png,art-source/characters/sebastian,1024,1536,true,to do
+P1,character,sebastian,sebastian_faces.png,art-source/characters/sebastian,1536,1024,true,to do
+P1,character,felix,felix_model_sheet.png,art-source/characters/felix,1536,1024,false,to do
+P1,character,felix,felix_body_parts.png,art-source/characters/felix,1024,1536,true,to do
+P1,character,felix,felix_faces.png,art-source/characters/felix,1536,1024,true,to do
+P1,character,arthur,arthur_model_sheet.png,art-source/characters/arthur,1536,1024,false,to do
+P1,character,arthur,arthur_body_parts.png,art-source/characters/arthur,1024,1536,true,to do
+P1,character,arthur,arthur_faces.png,art-source/characters/arthur,1536,1024,true,to do
+P0,character,oliver,oliver_model_sheet.png,art-source/characters/oliver,1536,1024,false,to do
+P0,character,oliver,oliver_body_parts.png,art-source/characters/oliver,1024,1536,true,to do
+P0,character,oliver,oliver_faces.png,art-source/characters/oliver,1536,1024,true,to do
+P1,character,alice,alice_model_sheet.png,art-source/characters/alice,1536,1024,false,to do
+P1,character,alice,alice_body_parts.png,art-source/characters/alice,1024,1536,true,to do
+P1,character,alice,alice_faces.png,art-source/characters/alice,1536,1024,true,to do
+P1,character,alice,alice_hair_back.png,art-source/characters/alice,1024,1024,true,to do
+P1,character,chronos,chronos_model_sheet.png,art-source/characters/chronos,1536,1024,false,to do
+P1,character,chronos,chronos_body_parts.png,art-source/characters/chronos,1024,1536,true,to do
+P1,character,chronos,chronos_faces.png,art-source/characters/chronos,1536,1024,true,to do
+P1,character,chronos,chronos_hair_back.png,art-source/characters/chronos,1024,1024,true,to do
+P1,character,echo,echo_model_sheet.png,art-source/characters/echo,1536,1024,false,to do
+P1,character,echo,echo_body_parts.png,art-source/characters/echo,1024,1536,true,to do
+P1,character,echo,echo_faces.png,art-source/characters/echo,1536,1024,true,to do
+P1,character,phantom,phantom_model_sheet.png,art-source/characters/phantom,1536,1024,false,to do
+P1,character,phantom,phantom_body_parts.png,art-source/characters/phantom,1024,1536,true,to do
+P1,character,phantom,phantom_faces.png,art-source/characters/phantom,1536,1024,true,to do
+P1,character,phantom,phantom_hair_back.png,art-source/characters/phantom,1024,1024,true,to do
+P1,character,gabriel,gabriel_model_sheet.png,art-source/characters/gabriel,1536,1024,false,to do
+P1,character,gabriel,gabriel_body_parts.png,art-source/characters/gabriel,1024,1536,true,to do
+P1,character,gabriel,gabriel_faces.png,art-source/characters/gabriel,1536,1024,true,to do
+P1,character,beast,beast_model_sheet.png,art-source/characters/beast,1536,1024,false,to do
+P1,character,beast,beast_body_parts.png,art-source/characters/beast,1024,1536,true,to do
+P1,character,beast,beast_faces.png,art-source/characters/beast,1536,1024,true,to do
+P1,character,narrator,narrator_model_sheet.png,art-source/characters/narrator,1536,1024,false,to do
+P1,character,narrator,narrator_body_parts.png,art-source/characters/narrator,1024,1536,true,to do
+P1,character,narrator,narrator_faces.png,art-source/characters/narrator,1536,1024,true,to do
+P0,character,redhood,redhood_model_sheet.png,art-source/characters/redhood,1536,1024,false,to do
+P0,character,redhood,redhood_body_parts.png,art-source/characters/redhood,1024,1536,true,to do
+P0,character,redhood,redhood_faces.png,art-source/characters/redhood,1536,1024,true,to do
+P0,character,redhood,redhood_hair_back.png,art-source/characters/redhood,1024,1024,true,to do
+P0,character,wolf,wolf_model_sheet.png,art-source/characters/wolf,1536,1024,false,to do
+P0,character,wolf,wolf_body_parts.png,art-source/characters/wolf,1024,1536,true,to do
+P0,character,wolf,wolf_faces.png,art-source/characters/wolf,1536,1024,true,to do
+P0,character,hunter,hunter_model_sheet.png,art-source/characters/hunter,1536,1024,false,to do
+P0,character,hunter,hunter_body_parts.png,art-source/characters/hunter,1024,1536,true,to do
+P0,character,hunter,hunter_faces.png,art-source/characters/hunter,1536,1024,true,to do
+P1,new character,jester,jester_model_sheet.png,art-source/characters/jester,1536,1024,false,to do
+P1,new character,jester,jester_body_parts.png,art-source/characters/jester,1024,1536,true,to do
+P1,new character,jester,jester_faces.png,art-source/characters/jester,1536,1024,true,to do
+P1,new character,godmother,godmother_model_sheet.png,art-source/characters/godmother,1536,1024,false,to do
+P1,new character,godmother,godmother_body_parts.png,art-source/characters/godmother,1024,1536,true,to do
+P1,new character,godmother,godmother_faces.png,art-source/characters/godmother,1536,1024,true,to do
+P1,new character,godmother,godmother_hair_back.png,art-source/characters/godmother,1024,1024,true,to do
+P1,new character,ferryman,ferryman_model_sheet.png,art-source/characters/ferryman,1536,1024,false,to do
+P1,new character,ferryman,ferryman_body_parts.png,art-source/characters/ferryman,1024,1536,true,to do
+P1,new character,ferryman,ferryman_faces.png,art-source/characters/ferryman,1536,1024,true,to do
+P1,new character,forgotten,forgotten_model_sheet.png,art-source/characters/forgotten,1536,1024,false,to do
+P1,new character,forgotten,forgotten_body_parts.png,art-source/characters/forgotten,1024,1536,true,to do
+P1,new character,forgotten,forgotten_faces.png,art-source/characters/forgotten,1536,1024,true,to do
+P1,new character,forgotten,forgotten_hair_back.png,art-source/characters/forgotten,1024,1024,true,to do
+P1,new character,archivist,archivist_model_sheet.png,art-source/characters/archivist,1536,1024,false,to do
+P1,new character,archivist,archivist_body_parts.png,art-source/characters/archivist,1024,1536,true,to do
+P1,new character,archivist,archivist_faces.png,art-source/characters/archivist,1536,1024,true,to do
+P1,new character,author,author_model_sheet.png,art-source/characters/author,1536,1024,false,to do
+P1,new character,author,author_body_parts.png,art-source/characters/author,1024,1536,true,to do
+P1,new character,author,author_faces.png,art-source/characters/author,1536,1024,true,to do
+P0,variant of hunter,hunter_beast,hunter_beast_model_sheet.png,art-source/characters/hunter_beast,1536,1024,false,to do
+P0,variant of hunter,hunter_beast,hunter_beast_body_parts.png,art-source/characters/hunter_beast,1024,1536,true,to do
+P0,variant of hunter,hunter_beast,hunter_beast_faces.png,art-source/characters/hunter_beast,1536,1024,true,to do
+P1,variant of redhood,redhood_adult,redhood_adult_model_sheet.png,art-source/characters/redhood_adult,1536,1024,false,to do
+P1,variant of redhood,redhood_adult,redhood_adult_body_parts.png,art-source/characters/redhood_adult,1024,1536,true,to do
+P1,variant of redhood,redhood_adult,redhood_adult_faces.png,art-source/characters/redhood_adult,1536,1024,true,to do
+P1,variant of redhood,redhood_adult,redhood_adult_hair_back.png,art-source/characters/redhood_adult,1024,1024,true,to do
+P1,variant of wolf,wolf_ghost,wolf_ghost_model_sheet.png,art-source/characters/wolf_ghost,1536,1024,false,to do
+P1,variant of wolf,wolf_ghost,wolf_ghost_body_parts.png,art-source/characters/wolf_ghost,1024,1536,true,to do
+P1,variant of wolf,wolf_ghost,wolf_ghost_faces.png,art-source/characters/wolf_ghost,1536,1024,true,to do
+P1,variant of forgotten,forgotten_face,forgotten_face_model_sheet.png,art-source/characters/forgotten_face,1536,1024,false,to do
+P1,variant of forgotten,forgotten_face,forgotten_face_body_parts.png,art-source/characters/forgotten_face,1024,1536,true,to do
+P1,variant of forgotten,forgotten_face,forgotten_face_faces.png,art-source/characters/forgotten_face,1536,1024,true,to do
+P1,variant of forgotten,forgotten_face,forgotten_face_hair_back.png,art-source/characters/forgotten_face,1024,1024,true,to do
+P0,new scene,deep_woods,deep_woods_back.png,art-source/scenes/deep_woods,1024,1536,false,to do
+P0,new scene,deep_woods,deep_woods_front.png,art-source/scenes/deep_woods,1024,1536,true,to do
+P0,new scene,cottage,cottage_back.png,art-source/scenes/cottage,1024,1536,false,to do
+P0,new scene,cottage,cottage_front.png,art-source/scenes/cottage,1024,1536,true,to do
+P0,scene,village,village_back.png,art-source/scenes/village,1024,1536,false,to do
+P0,scene,village,village_front.png,art-source/scenes/village,1024,1536,true,to do
+P0,scene,tavern,tavern_back.png,art-source/scenes/tavern,1024,1536,false,to do
+P0,scene,tavern,tavern_front.png,art-source/scenes/tavern,1024,1536,true,to do
+P1,new scene,royal_crypt,royal_crypt_back.png,art-source/scenes/royal_crypt,1024,1536,false,to do
+P1,new scene,royal_crypt,royal_crypt_front.png,art-source/scenes/royal_crypt,1024,1536,true,to do
+P1,new scene,thorn_maze,thorn_maze_back.png,art-source/scenes/thorn_maze,1024,1536,false,to do
+P1,new scene,thorn_maze,thorn_maze_front.png,art-source/scenes/thorn_maze,1024,1536,true,to do
+P1,new scene,spindle_tower,spindle_tower_back.png,art-source/scenes/spindle_tower,1024,1536,false,to do
+P1,new scene,spindle_tower,spindle_tower_front.png,art-source/scenes/spindle_tower,1024,1536,true,to do
+P1,new scene,river_lethe,river_lethe_back.png,art-source/scenes/river_lethe,1024,1536,false,to do
+P1,new scene,river_lethe,river_lethe_front.png,art-source/scenes/river_lethe,1024,1536,true,to do
+P1,new scene,archive,archive_back.png,art-source/scenes/archive,1024,1536,false,to do
+P1,new scene,archive,archive_front.png,art-source/scenes/archive,1024,1536,true,to do
+P1,new scene,blank_page,blank_page_back.png,art-source/scenes/blank_page,1024,1536,false,to do
+P1,new scene,blank_page,blank_page_front.png,art-source/scenes/blank_page,1024,1536,true,to do
+P1,new scene,page_margin,page_margin_back.png,art-source/scenes/page_margin,1024,1536,false,to do
+P1,new scene,page_margin,page_margin_front.png,art-source/scenes/page_margin,1024,1536,true,to do
+P1,new scene,scriptorium,scriptorium_back.png,art-source/scenes/scriptorium,1024,1536,false,to do
+P1,new scene,scriptorium,scriptorium_front.png,art-source/scenes/scriptorium,1024,1536,true,to do
+P1,new scene,trial_hall,trial_hall_back.png,art-source/scenes/trial_hall,1024,1536,false,to do
+P1,new scene,trial_hall,trial_hall_front.png,art-source/scenes/trial_hall,1024,1536,true,to do
+P1,scene,throne_room,throne_room_back.png,art-source/scenes/throne_room,1024,1536,false,to do
+P1,scene,throne_room,throne_room_front.png,art-source/scenes/throne_room,1024,1536,true,to do
+P1,scene,royal_hall,royal_hall_back.png,art-source/scenes/royal_hall,1024,1536,false,to do
+P1,scene,royal_hall,royal_hall_front.png,art-source/scenes/royal_hall,1024,1536,true,to do
+P1,scene,castle,castle_back.png,art-source/scenes/castle,1024,1536,false,to do
+P1,scene,castle,castle_front.png,art-source/scenes/castle,1024,1536,true,to do
+P1,scene,secret_chamber,secret_chamber_back.png,art-source/scenes/secret_chamber,1024,1536,false,to do
+P1,scene,secret_chamber,secret_chamber_front.png,art-source/scenes/secret_chamber,1024,1536,true,to do
+P1,scene,library,library_back.png,art-source/scenes/library,1024,1536,false,to do
+P1,scene,library,library_front.png,art-source/scenes/library,1024,1536,true,to do
+P1,scene,magic_mirror,magic_mirror_back.png,art-source/scenes/magic_mirror,1024,1536,false,to do
+P1,scene,magic_mirror,magic_mirror_front.png,art-source/scenes/magic_mirror,1024,1536,true,to do
+P1,scene,hall_of_illusions,hall_of_illusions_back.png,art-source/scenes/hall_of_illusions,1024,1536,false,to do
+P1,scene,hall_of_illusions,hall_of_illusions_front.png,art-source/scenes/hall_of_illusions,1024,1536,true,to do
+P1,scene,garden,garden_back.png,art-source/scenes/garden,1024,1536,false,to do
+P1,scene,garden,garden_front.png,art-source/scenes/garden,1024,1536,true,to do
+P1,scene,ball,ball_back.png,art-source/scenes/ball,1024,1536,false,to do
+P1,scene,ball,ball_front.png,art-source/scenes/ball,1024,1536,true,to do
+P1,scene,balcony,balcony_back.png,art-source/scenes/balcony,1024,1536,false,to do
+P1,scene,balcony,balcony_front.png,art-source/scenes/balcony,1024,1536,true,to do
+P1,scene,witch_hut,witch_hut_back.png,art-source/scenes/witch_hut,1024,1536,false,to do
+P1,scene,witch_hut,witch_hut_front.png,art-source/scenes/witch_hut,1024,1536,true,to do
+P1,scene,magic_circle,magic_circle_back.png,art-source/scenes/magic_circle,1024,1536,false,to do
+P1,scene,magic_circle,magic_circle_front.png,art-source/scenes/magic_circle,1024,1536,true,to do
+P1,scene,cemetery,cemetery_back.png,art-source/scenes/cemetery,1024,1536,false,to do
+P1,scene,cemetery,cemetery_front.png,art-source/scenes/cemetery,1024,1536,true,to do
+P1,scene,funeral,funeral_back.png,art-source/scenes/funeral,1024,1536,false,to do
+P1,scene,funeral,funeral_front.png,art-source/scenes/funeral,1024,1536,true,to do
+P1,scene,church,church_back.png,art-source/scenes/church,1024,1536,false,to do
+P1,scene,church,church_front.png,art-source/scenes/church,1024,1536,true,to do
+P1,scene,afterlife_gate,afterlife_gate_back.png,art-source/scenes/afterlife_gate,1024,1536,false,to do
+P1,scene,afterlife_gate,afterlife_gate_front.png,art-source/scenes/afterlife_gate,1024,1536,true,to do
+P1,scene,heaven,heaven_back.png,art-source/scenes/heaven,1024,1536,false,to do
+P1,scene,heaven,heaven_front.png,art-source/scenes/heaven,1024,1536,true,to do
+P1,scene,abandoned_house,abandoned_house_back.png,art-source/scenes/abandoned_house,1024,1536,false,to do
+P1,scene,abandoned_house,abandoned_house_front.png,art-source/scenes/abandoned_house,1024,1536,true,to do
+P1,scene,hell,hell_back.png,art-source/scenes/hell,1024,1536,false,to do
+P1,scene,hell,hell_front.png,art-source/scenes/hell,1024,1536,true,to do
+P1,scene,devil_contract,devil_contract_back.png,art-source/scenes/devil_contract,1024,1536,false,to do
+P1,scene,devil_contract,devil_contract_front.png,art-source/scenes/devil_contract,1024,1536,true,to do
+P1,scene,time_portal,time_portal_back.png,art-source/scenes/time_portal,1024,1536,false,to do
+P1,scene,time_portal,time_portal_front.png,art-source/scenes/time_portal,1024,1536,true,to do
+P1,scene,alt_reality,alt_reality_back.png,art-source/scenes/alt_reality,1024,1536,false,to do
+P1,scene,alt_reality,alt_reality_front.png,art-source/scenes/alt_reality,1024,1536,true,to do
+P1,scene,crossroads,crossroads_back.png,art-source/scenes/crossroads,1024,1536,false,to do
+P1,scene,crossroads,crossroads_front.png,art-source/scenes/crossroads,1024,1536,true,to do
+P1,scene,forest,forest_back.png,art-source/scenes/forest,1024,1536,false,to do
+P1,scene,forest,forest_front.png,art-source/scenes/forest,1024,1536,true,to do
+P1,scene,marketplace,marketplace_back.png,art-source/scenes/marketplace,1024,1536,false,to do
+P1,scene,marketplace,marketplace_front.png,art-source/scenes/marketplace,1024,1536,true,to do
+P1,scene,prison,prison_back.png,art-source/scenes/prison,1024,1536,false,to do
+P1,scene,prison,prison_front.png,art-source/scenes/prison,1024,1536,true,to do
+P1,scene,court,court_back.png,art-source/scenes/court,1024,1536,false,to do
+P1,scene,court,court_front.png,art-source/scenes/court,1024,1536,true,to do
+P2,scene,bridge,bridge_back.png,art-source/scenes/bridge,1024,1536,false,to do
+P2,scene,bridge,bridge_front.png,art-source/scenes/bridge,1024,1536,true,to do
+P2,scene,engagement,engagement_back.png,art-source/scenes/engagement,1024,1536,false,to do
+P2,scene,engagement,engagement_front.png,art-source/scenes/engagement,1024,1536,true,to do
+P2,scene,wedding,wedding_back.png,art-source/scenes/wedding,1024,1536,false,to do
+P2,scene,wedding,wedding_front.png,art-source/scenes/wedding,1024,1536,true,to do
+P2,scene,argument,argument_back.png,art-source/scenes/argument,1024,1536,false,to do
+P2,scene,argument,argument_front.png,art-source/scenes/argument,1024,1536,true,to do
+P2,scene,reconciliation,reconciliation_back.png,art-source/scenes/reconciliation,1024,1536,false,to do
+P2,scene,reconciliation,reconciliation_front.png,art-source/scenes/reconciliation,1024,1536,true,to do
+P2,scene,breakup,breakup_back.png,art-source/scenes/breakup,1024,1536,false,to do
+P2,scene,breakup,breakup_front.png,art-source/scenes/breakup,1024,1536,true,to do
+P2,scene,bedroom,bedroom_back.png,art-source/scenes/bedroom,1024,1536,false,to do
+P2,scene,bedroom,bedroom_front.png,art-source/scenes/bedroom,1024,1536,true,to do
+P2,scene,laboratory,laboratory_back.png,art-source/scenes/laboratory,1024,1536,false,to do
+P2,scene,laboratory,laboratory_front.png,art-source/scenes/laboratory,1024,1536,true,to do
+P2,scene,detective_office,detective_office_back.png,art-source/scenes/detective_office,1024,1536,false,to do
+P2,scene,detective_office,detective_office_front.png,art-source/scenes/detective_office,1024,1536,true,to do
+P2,scene,crime_scene,crime_scene_back.png,art-source/scenes/crime_scene,1024,1536,false,to do
+P2,scene,crime_scene,crime_scene_front.png,art-source/scenes/crime_scene,1024,1536,true,to do
+P2,scene,dragon_cave,dragon_cave_back.png,art-source/scenes/dragon_cave,1024,1536,false,to do
+P2,scene,dragon_cave,dragon_cave_front.png,art-source/scenes/dragon_cave,1024,1536,true,to do
+P2,scene,vampire_manor,vampire_manor_back.png,art-source/scenes/vampire_manor,1024,1536,false,to do
+P2,scene,vampire_manor,vampire_manor_front.png,art-source/scenes/vampire_manor,1024,1536,true,to do
+P1,item,ring,ring.png,art-source/items,1024,1024,true,to do
+P2,item,love_letter,love_letter.png,art-source/items,1024,1024,true,to do
+P2,item,bouquet,bouquet.png,art-source/items,1024,1024,true,to do
+P1,item,letter,letter.png,art-source/items,1024,1024,true,to do
+P1,item,mask,mask.png,art-source/items,1024,1024,true,to do
+P1,item,love_potion,love_potion.png,art-source/items,1024,1024,true,to do
+P1,item,sleeping_draught,sleeping_draught.png,art-source/items,1024,1024,true,to do
+P1,item,devils_gift,devils_gift.png,art-source/items,1024,1024,true,to do
+P1,item,holy_water,holy_water.png,art-source/items,1024,1024,true,to do
+P0,vfx,fx_whisper_ink,fx_whisper_ink.png,art-source/ui/vfx,3072,256,true,to do
+P0,vfx,fx_rumour_smoke,fx_rumour_smoke.png,art-source/ui/vfx,3072,256,true,to do
+P0,vfx,fx_doubt,fx_doubt.png,art-source/ui/vfx,1024,128,true,to do
+P0,vfx,fx_thread_gold,fx_thread_gold.png,art-source/ui/vfx,512,32,true,to do
+P0,vfx,fx_echo_scar,fx_echo_scar.png,art-source/ui/vfx,1024,128,true,to do
+P0,vfx,fx_swallowed,fx_swallowed.png,art-source/ui/vfx,2560,256,true,to do
+P0,vfx,fx_cut_free,fx_cut_free.png,art-source/ui/vfx,2560,256,true,to do
+P0,vfx,fx_beast_turn,fx_beast_turn.png,art-source/ui/vfx,3072,256,true,to do
+P1,vfx,fx_banished,fx_banished.png,art-source/ui/vfx,2048,256,true,to do
+P0,cards,card_whisper_frame,card_whisper_frame.png,art-source/ui/cards,440,176,true,to do
+P0,cards,card_rumour_frame,card_rumour_frame.png,art-source/ui/cards,440,176,true,to do
+P0,cards,card_type_icons,card_type_icons.png,art-source/ui/cards,384,64,true,to do
+P0,cards,ink_drop_full,ink_drop_full.png,art-source/ui/cards,64,64,true,to do
+P0,cards,ink_drop_spent,ink_drop_spent.png,art-source/ui/cards,64,64,true,to do
+P0,dreams,dream_overlay,dream_overlay.png,art-source/ui/dreams,1024,1024,true,to do
+P0,dreams,dream_enter,dream_enter.png,art-source/ui/dreams,6144,512,true,to do
+P0,dreams,dream_wake,dream_wake.png,art-source/ui/dreams,6144,512,true,to do
+P0,dreams,dream_badge,dream_badge.png,art-source/ui/dreams,192,96,true,to do
+P1,dreams,nightmare_overlay,nightmare_overlay.png,art-source/ui/dreams,1024,1024,true,to do
+P0,branches,canon_map_bg,canon_map_bg.png,art-source/ui/branches,1024,1536,true,to do
+P0,branches,branch_node_seals,branch_node_seals.png,art-source/ui/branches,288,96,true,to do
+P0,branches,branch_fork,branch_fork.png,art-source/ui/branches,256,128,true,to do
+P0,branches,branch_locked,branch_locked.png,art-source/ui/branches,96,96,true,to do
+P1,branches,seal_crack,seal_crack.png,art-source/ui/branches,2560,256,true,to do
+P0,grimoire animations,book_open,book_open.png,art-source/ui/grimoire_animations,16384,768,true,to do
+P0,grimoire animations,page_turn,page_turn.png,art-source/ui/grimoire_animations,12288,768,true,to do
+P0,grimoire animations,seal_press,seal_press.png,art-source/ui/grimoire_animations,4608,384,true,to do
+P0,grimoire animations,ink_drop_fall,ink_drop_fall.png,art-source/ui/grimoire_animations,1024,256,true,to do
+P1,grimoire animations,book_close,book_close.png,art-source/ui/grimoire_animations,16384,768,true,to do
+P2,grimoire animations,quill_write_loop,quill_write_loop.png,art-source/ui/grimoire_animations,4096,256,true,to do

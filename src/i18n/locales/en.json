@@ -1858,5 +1858,7 @@
   "feedback.consent_title": "Thank you for playtesting",
   "feedback.consent_text": "May the game count, on this device only, how you play (endings, cards, hints, time per tale)? Nothing is sent anywhere; you can export it with the feedback form in the Chronicle, or switch it off in Settings.",
   "feedback.consent_yes": "Yes, count locally",
-  "feedback.consent_no": "No, thanks"
+  "feedback.consent_no": "No, thanks",
+  "motive.atonement": "to make amends",
+  "grimoire.changed_motive": "(once: {was})"
 }

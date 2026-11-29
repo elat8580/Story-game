@@ -18,6 +18,18 @@ All new mechanics are a separate module; the existing engine only gained additiv
 | Echoes | `fate/echo.ts` | `worldToInitial(final, nextCast, {canon})` folds the final world into an `InitialSetup`: life, ghosts, curses, flags (not transient ones), emotions, feelings, romances, friendships, pacts, objects, memorable facts (known by exactly who knew them), believed lies (believers keep believing). `notes.canon` lists the canon so far for the `echo` condition. |
 | New conditions | `conditions.ts` | `echo {tale, ending[]}` · `belief {who, event, is[]}` · `dreamt {who, event}` |
 
+## Echo rules added in the stabilisation phase
+- **Dream memories travel with the dreamer.** `worldToInitial` carries every remembered dream of the kept cast
+  (`InitialSetup.dreams`): it lands in `world.dreams` of the next tale (ids `-1.d<n>`, notes `dreams:<id>`), never in
+  `world.events` — still only a dream. Example (tested): a nightmare of killing dreamt in Tale II stays the Hunter's hand in
+  Tale III without spending new ink.
+- **The canon changes motivations.** Motivations always echo; `EchoSpec.motivations` adds rules evaluated on the end
+  of the previous tale (`{ who, motivation, when }`). Wolf cycle: Little Red → *to make amends* when she told the Wolf
+  the way and Grandmother was swallowed; the Wolf → *companionship* after sharing the bread; the Hunter → *redemption*
+  after becoming the beast. `motivationMet` knows the new motives; the Page of Minds shows the change ("once: …").
+- Both are optional fields; tales without them behave exactly as before. The rule "every ending needs ≥ 2 mechanics" is a
+  design recommendation for advanced puzzles, not a hard constraint.
+
 ## Story state (phase 1) — `src/game/grimoire/`
 - `state.ts`: `GrimoireState` (schema `v: 1`) stored in `SaveData.grimoire` (optional — older saves load unchanged).
   Branches of fate: each branch is a canon `{tale → {ending, board}}`. Re-telling a tale that is already canon on

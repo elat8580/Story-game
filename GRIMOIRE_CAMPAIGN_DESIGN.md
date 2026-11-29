@@ -209,7 +209,7 @@ cyklů přenáší jen vybrané minimum (2–4 klíčové stavy na cyklus).
 ## 7. Odhad potřebných assetů (celá kampaň)
 
 Formát se nemění (viz `docs/graphics/RASTER_PIPELINE.md`): postava = model sheet + body parts (rig 1024×1536)
-+ obličejový list 4×3 (12 emocí) + případně zadní vlasy; scéna = 2048×1152 ve 3 vrstvách WebP; chroma #FF00FF.
++ obličejový list 4×3 (12 emocí) + případně zadní vlasy; scéna = 1024×1536 na výšku ve 2 vrstvách (pozadí + popředí), import do WebP; chroma #FF00FF. Jednotný produkční balík: `docs/graphics/production/TwistedTales_Grimoire_ArtProductionPackage.zip`.
 Podrobný seznam je v `docs/graphics/PRODUCTION_MANIFEST.md`.
 
 | Kategorie | Počet | Poznámka |

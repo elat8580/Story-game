@@ -2,6 +2,7 @@
  * Resolving a tale of a cycle on a branch: the tale is played after the Echo of the
  * previous tale's canon. Deterministic and memoised by canon path.
  */
+import { evaluate } from '../../engine/conditions';
 import { reachedEnding } from '../../engine/fate/endings';
 import { withEcho, worldToInitial } from '../../engine/fate/echo';
 import { simulate } from '../../engine/simulate';
@@ -33,9 +34,12 @@ export function resolveTale(taleId: string, cycle: CycleDef, branch: Pick<Branch
   if (!record) return base;
   const prev = resolveTale(prevId, cycle, branch, tales, db);
   const board = canonBoard(prev, record.ending, record.board, db);
-  const final = simulate(prev, board, db).final;
+  const sim = simulate(prev, board, db);
   const canon = [...canonPath(branch as Branch, cycle.tales, prevId), `${prevId}:${record.ending}`];
-  const resolved = withEcho(base, worldToInitial(final, base.cast, { chars: base.echo.chars, notes: base.echo.notes, canon }));
+  const echo = worldToInitial(sim.final, base.cast, { chars: base.echo.chars, notes: base.echo.notes, canon });
+  // What the previous tale did to a character's heart changes what they want now.
+  for (const m of base.echo.motivations ?? []) if (base.cast.includes(m.who) && evaluate(m.when, { sim, level: prev })) echo.motivations!.push({ who: m.who, motivation: m.motivation });
+  const resolved = withEcho(base, echo);
   cache.set(key, resolved);
   return resolved;
 }

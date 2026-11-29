@@ -3,6 +3,7 @@
  * Usage: npx vite-node scripts/validate-delivery.ts [--strict]
  * Exit code 1 on any error (missing required files only fail with --strict).
  */
+import { packageEntries } from '../src/art/package';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
@@ -110,7 +111,8 @@ function validateInner(d: Deliverable, path: string) {
 
 // S05 scenes/items + all 30 characters; only S05 files are required with --strict.
 const S05 = new Set(s05Deliverables().map((d) => d.file));
-const D = [...s05Deliverables().filter((d) => !['model_sheet', 'body_parts', 'faces', 'hair_back'].includes(d.kind)), ...allCharacterDeliverables()];
+// Every file of the unified package (39 characters + 4 variants, all scenes, items, Grimoire UI) is known.
+const D = [...new Map([...s05Deliverables(), ...allCharacterDeliverables(), ...packageEntries()].map((d) => [join(d.dir, d.file), d])).values()];
 for (const d of D) {
   const path = join(d.dir, d.file);
   if (!existsSync(path)) {

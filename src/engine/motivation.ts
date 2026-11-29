@@ -42,6 +42,13 @@ export function motivationMet(world: WorldState, who: string): boolean {
       return Object.values(world.chars).some((x) => x.flags.includes('soul_sold'));
     case 'chaos':
       return world.events.filter((e) => ['broke_up', 'brawl', 'argued', 'jealous_rage'].includes(e.type)).length >= 3;
+    // Grimoire (Wolf cycle)
+    case 'atonement':
+      return c.alive && !c.flags.includes('exiled') && !Object.values(world.chars).some((o) => o.id !== who && (o.rel[who]?.aff ?? 0) <= -3);
+    case 'protect':
+      return c.alive && !Object.values(world.chars).some((o) => o.flags.includes('swallowed'));
+    case 'hunger':
+      return Object.entries(world.notes).some(([k, v]) => k === `belly:${who}` && v.length > 0) || c.flags.includes('tamed');
     default:
       return false;
   }

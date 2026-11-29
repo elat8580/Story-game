@@ -41,7 +41,7 @@ export function MindsPage({ world, cast, all }: { world: WorldState; cast: strin
           {!mind.alive && <span className="mind-tag"> · {t(mind.ghost ? 'grimoire.ghost' : 'grimoire.dead')}</span>}
         </p>
         <p className="mind-line">
-          <span className="mind-label">{t('grimoire.wants')}</span> {t(`motive.${def.motivation}`)}
+          <span className="mind-label">{t('grimoire.wants')}</span> {t(`motive.${mind.motivation}`)}{mind.motivation !== def.motivation && <small className="mind-changed"> {t('grimoire.changed_motive', { was: t(`motive.${def.motivation}`) })}</small>}
         </p>
         {mind.fears.length > 0 && (
           <p className="mind-line">
