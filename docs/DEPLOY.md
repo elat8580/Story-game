@@ -53,3 +53,15 @@ automatically. The engine and the levels do not change.
 
 `dist/` is a plain static site with relative paths (`base: './'`), so it also runs from any static host,
 a sub-folder, or inside Capacitor (`npx cap add ios|android` → `webDir: dist`).
+
+## Playtest build (Grimoire of Fate)
+- Build and deploy exactly as above (`npm ci && npm run build`, Vercel serves `dist/`). The build id (git commit) is
+  embedded and written into every exported feedback file.
+- Links for testers:
+  - `https://<deployment>/?playtest` — opens the Grimoire directly and asks once for consent to **local** statistics.
+  - `https://<deployment>/?grimoire` — opens the Grimoire directly, no question.
+  - `https://<deployment>/?tale=G02` — opens one tale directly (G00 Prologue, G01–G03 Wolf cycle; later tales stay
+    locked in the hub until the previous one is canon, but a direct link plays the tale on the current branch).
+- Feedback: Chronicle → *Playtest feedback*. Answers and the opt-in statistics stay on the device; *Export* downloads
+  `twisted-tales-feedback.json`, which the tester sends back by hand. Nothing is ever uploaded.
+- Verified by `tests/e2e/playtest.cjs` on a Pixel 7 (touch) and a 1280×800 desktop.

@@ -10,7 +10,7 @@ const SP = process.argv[2] || 'e2e-shots'; require('fs').mkdirSync(SP + '/shots'
   for (let i = 0; i < 30; i++) { try { await page.goto(URL); break; } catch { await new Promise(r => setTimeout(r, 300)); } }
   await page.waitForSelector('.title');
   await page.screenshot({ path: `${SP}/shots/1-menu.png` });
-  await page.getByRole('button', { name: 'Story Mode' }).click();
+  await page.locator('.mode-classic').click(); await page.getByRole('button', { name: 'Story Mode' }).click();
   await page.waitForSelector('.level-card');
   await page.screenshot({ path: `${SP}/shots/2-book.png` });
   await page.locator('.level-card').first().click();
@@ -50,7 +50,7 @@ const SP = process.argv[2] || 'e2e-shots'; require('fs').mkdirSync(SP + '/shots'
   await page.screenshot({ path: `${SP}/shots/5-complete.png` });
   // reload: progress persisted in IndexedDB?
   await page.reload();
-  await page.getByRole('button', { name: 'Story Mode' }).click();
+  await page.locator('.mode-classic').click(); await page.getByRole('button', { name: 'Story Mode' }).click();
   console.log('level 2 enabled after reload:', await page.locator('.level-card').nth(1).isEnabled());
   console.log('seals on:', await page.locator('.level-card').first().locator('.seal.on').count());
   // Level 2 in Czech
@@ -73,7 +73,7 @@ const SP = process.argv[2] || 'e2e-shots'; require('fs').mkdirSync(SP + '/shots'
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Čeština' }).click();
   await page.getByRole('button', { name: 'Zpět' }).click();
-  console.log('czech menu:', await page.locator('.mode-story strong').innerText());
+  console.log('czech menu:', await page.locator('.mode-classic strong').innerText());
   await page.screenshot({ path: `${SP}/shots/8-menu-cs.png` });
   // Offline: service worker serves the app shell
   await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 10000 }).catch(() => {});
@@ -84,6 +84,7 @@ const SP = process.argv[2] || 'e2e-shots'; require('fs').mkdirSync(SP + '/shots'
   // Performance on a throttled CPU: time to re-simulate on each edit
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+  await page.locator('.mode-classic').click();
   await page.locator('.mode-story').click();
   await page.locator('.level-card').nth(1).click();
   const t0 = Date.now();

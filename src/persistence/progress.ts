@@ -65,6 +65,8 @@ export interface SaveData {
   seenScenes: string[];
   /** Grimoire of Fate: branches of canon (own schema version, see game/grimoire/state.ts). Absent in older saves. */
   grimoire?: GrimoireState;
+  /** What the player played last (for "Continue"): a Grimoire tale or a Classic level. */
+  last?: { kind: 'tale' | 'level'; id: string };
 }
 
 export const SAVE_KEY = 'save-v1';

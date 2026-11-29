@@ -10,7 +10,7 @@ const SIZES = [[320, 568], [360, 640], [390, 844], [768, 1024], [1024, 768], [12
     const page = await ctx.newPage();
     await page.goto(URL); await page.waitForSelector('.title');
     const menuOverflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
-    await page.locator('.mode-story').click(); await page.locator('.level-card').first().click(); await page.waitForSelector('.panel');
+    await page.locator('.mode-classic').click(); await page.locator('.mode-story').click(); await page.locator('.level-card').first().click(); await page.waitForSelector('.panel');
     await page.waitForTimeout(400);
     const m = await page.evaluate(() => {
       const r = (s) => document.querySelector(s)?.getBoundingClientRect();

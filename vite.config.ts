@@ -3,8 +3,20 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+import { execSync } from 'node:child_process';
+
+/** Build id shown in exported playtest feedback (git commit, or "dev"). */
+const BUILD = (() => {
+  try {
+    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return 'dev';
+  }
+})();
+
 export default defineConfig({
   base: './',
+  define: { 'import.meta.env.VITE_BUILD': JSON.stringify(BUILD) },
   plugins: [
     react(),
     VitePWA({

@@ -1,3 +1,5 @@
+import { Classic, Chronicle } from './screens/Hubs';
+import { Feedback, PlaytestConsent } from './screens/Feedback';
 import { Grimoire } from './screens/Grimoire';
 import { Tale } from './screens/Tale';
 import { lazy, Suspense, useEffect } from 'react';
@@ -29,7 +31,13 @@ export function App() {
   const init = useApp((s) => s.init);
 
   useEffect(() => {
-    void init();
+    void init().then(() => {
+      // Playtest links: ?grimoire opens the campaign directly, ?tale=G01 a tale, ?playtest asks for consent to local statistics.
+      const q = new URLSearchParams(window.location.search);
+      const tale = q.get('tale');
+      if (tale && LEVELS_BY_ID[tale]?.mode === 'grimoire') useApp.getState().go({ name: 'tale', levelId: tale });
+      else if (q.has('grimoire') || q.has('playtest')) useApp.getState().go({ name: 'grimoire' });
+    });
     installUnlock();
     const onVis = () => {
       const hidden = document.visibilityState === 'hidden';
@@ -75,6 +83,9 @@ export function App() {
       {screen.name === 'scenes' && <Scenes />}
       {screen.name === 'settings' && <Settings />}
       {screen.name === 'grimoire' && <Grimoire />}
+      {screen.name === 'classic' && <Classic />}
+      {screen.name === 'chronicle' && <Chronicle />}
+      {screen.name === 'feedback' && <Feedback />}
       {screen.name === 'tale' && <Tale levelId={screen.levelId} />}
       {DEV && (
         <Suspense fallback={<div className="loading" aria-busy="true" />}>
@@ -84,6 +95,7 @@ export function App() {
         </Suspense>
       )}
       <NoticeBanner />
+      <PlaytestConsent />
     </div>
   );
 }

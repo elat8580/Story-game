@@ -25,7 +25,7 @@ export function Book({ mode = 'story' }: { mode?: LevelMode }) {
     return (
       <div className="screen book">
         <header className="screen-head">
-          <button className="icon-btn" onClick={() => go({ name: 'menu' })} aria-label={t('common.back')}>
+          <button className="icon-btn" onClick={() => go({ name: 'classic' })} aria-label={t('common.back')}>
             <Icon name="back" />
           </button>
           <h2>{t(`book.title.${mode}`)}</h2>
@@ -36,7 +36,7 @@ export function Book({ mode = 'story' }: { mode?: LevelMode }) {
   return (
     <div className={`screen book book-${mode} cover-${save.cosmetics.cover}`}>
       <header className="screen-head">
-        <button className="icon-btn" onClick={() => go({ name: 'menu' })} aria-label={t('common.back')}>
+        <button className="icon-btn" onClick={() => go({ name: 'classic' })} aria-label={t('common.back')}>
           <Icon name="back" />
         </button>
         <h2>{t(`book.title.${mode}`)}</h2>

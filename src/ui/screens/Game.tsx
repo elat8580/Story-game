@@ -49,6 +49,7 @@ export function Game({ levelId }: { levelId: string }) {
 
   // Load the level (restoring the saved draft).
   useEffect(() => {
+    if (level && !level.sandbox && !level.custom) useApp.getState().setLast({ kind: 'level', id: levelId });
     if (g.levelId !== levelId) g.load(levelId, useApp.getState().save.levels[levelId]?.draft);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [levelId]);

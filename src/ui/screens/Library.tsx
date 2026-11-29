@@ -13,7 +13,7 @@ export function Characters() {
   return (
     <div className="screen library">
       <header className="screen-head">
-        <button className="icon-btn" onClick={() => go({ name: 'menu' })} aria-label={t('common.back')}>
+        <button className="icon-btn" onClick={() => go({ name: 'chronicle' })} aria-label={t('common.back')}>
           <Icon name="back" />
         </button>
         <h2>{t('characters.title')}</h2>
@@ -63,7 +63,7 @@ export function Scenes() {
   return (
     <div className="screen library">
       <header className="screen-head">
-        <button className="icon-btn" onClick={() => go({ name: 'menu' })} aria-label={t('common.back')}>
+        <button className="icon-btn" onClick={() => go({ name: 'chronicle' })} aria-label={t('common.back')}>
           <Icon name="back" />
         </button>
         <h2>{t('scenes.title')}</h2>

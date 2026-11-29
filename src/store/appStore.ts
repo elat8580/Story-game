@@ -26,6 +26,9 @@ export type Screen =
   | { name: 'artsheet' }
   | { name: 'pivots' }
   | { name: 'grimoire' }
+  | { name: 'classic' }
+  | { name: 'chronicle' }
+  | { name: 'feedback' }
   | { name: 'tale'; levelId: string };
 
 /** Something worth a banner: a new achievement, reward or secret. */
@@ -68,6 +71,8 @@ interface AppState {
   sealTale(taleId: string, ending: string, board: Board): void;
   saveTaleDraft(taleId: string, board: Board): void;
   switchBranch(id: string): void;
+  /** Remember what was played last (for "Continue"). */
+  setLast(last: NonNullable<SaveData['last']>): void;
 }
 
 /** Saves are coalesced (one IndexedDB write per burst of edits) and flushed when the page is hidden. */
@@ -253,6 +258,13 @@ export const useApp = create<AppState>((set, get) => ({
   saveTaleDraft(taleId, board) {
     const s = get().save;
     const save = { ...s, grimoire: saveDraftG(s.grimoire ?? defaultGrimoire(), taleId, board) };
+    set({ save });
+    persist(save, true);
+  },
+  setLast(last) {
+    const s = get().save;
+    if (s.last?.kind === last.kind && s.last.id === last.id) return;
+    const save = { ...s, last };
     set({ save });
     persist(save, true);
   },

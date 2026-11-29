@@ -1,7 +1,9 @@
-import { ACHIEVEMENT_LEVELS, DEVIL_LEVELS, LEVELS, STORY_LEVELS } from '../../data/levels';
+import { LEVELS } from '../../data/levels';
+import { GRIMOIRE_BY_ID } from '../../data/grimoire/wolf';
+import { nextTale } from '../../game/grimoire/next';
+import { activeBranch, defaultGrimoire } from '../../game/grimoire/state';
 import { DB } from '../../data/world';
-import type { LevelMode } from '../../engine/types';
-import { achievementUnlockChapter, completedCount, continueLevel, DEVIL_UNLOCK_CHAPTER, modeUnlocked } from '../../game/progression';
+import { completedCount, continueLevel } from '../../game/progression';
 import { useApp } from '../../store/appStore';
 import { Portrait } from '../art/Portrait';
 import { Icon } from '../components/Icon';
@@ -17,17 +19,22 @@ export function MainMenu() {
   const go = useApp((s) => s.go);
   const save = useApp((s) => s.save);
   const done = completedCount(save);
+  const isCanon = (id: string) => !!activeBranch(save.grimoire ?? defaultGrimoire()).canon[id];
   const nav = (s: Parameters<typeof go>[0]) => () => {
     play('page');
     go(s);
   };
-  const modes: { mode: LevelMode; levels: number; lockKey: string }[] = [
-    { mode: 'story', levels: STORY_LEVELS.length, lockKey: '' },
-    { mode: 'devil', levels: DEVIL_LEVELS.length, lockKey: t('menu.unlock_after', { n: DEVIL_UNLOCK_CHAPTER }) },
-    { mode: 'achievement', levels: ACHIEVEMENT_LEVELS.length, lockKey: t('menu.unlock_after', { n: achievementUnlockChapter(1) }) },
-  ];
+  const last = save.last;
+  const grimoireNext = nextTale(save.grimoire);
+  const classicNext = continueLevel(save);
+  // Continue: what was played last; otherwise the Grimoire (main campaign).
+  const cont: { screen: Parameters<typeof go>[0]; title: string } | null =
+    last?.kind === 'level' && LEVELS.some((l) => l.id === last.id)
+      ? { screen: { name: 'game', levelId: (classicNext ?? { id: last.id }).id }, title: t(`level.${(classicNext ?? { id: last.id }).id}.title`) }
+      : grimoireNext
+        ? { screen: { name: 'tale', levelId: last?.kind === 'tale' && GRIMOIRE_BY_ID[last.id] && !isCanon(last.id) ? last.id : grimoireNext }, title: t(`level.${last?.kind === 'tale' && GRIMOIRE_BY_ID[last.id] && !isCanon(last.id) ? last.id : grimoireNext}.title`) }
+        : null;
   const title = save.cosmetics.title;
-  const next = continueLevel(save);
   return (
     <div className="screen menu">
       <div className="curtain left" aria-hidden />
@@ -46,9 +53,9 @@ export function MainMenu() {
           </div>
         ))}
       </div>
-      {next && (
-        <button className="btn big continue-btn" onClick={nav({ name: 'game', levelId: next.id })}>
-          <Icon name="play" /> {t(done === 0 ? 'menu.begin' : 'menu.continue', { title: t(`level.${next.id}.title`) })}
+      {cont && (
+        <button className="btn big continue-btn" onClick={nav(cont.screen)}>
+          <Icon name="play" /> {t(last || done ? 'menu.continue' : 'menu.begin', { title: cont.title })}
         </button>
       )}
       <button className="grimoire-entry" onClick={nav({ name: 'grimoire' })}>
@@ -57,21 +64,15 @@ export function MainMenu() {
         <small>{t('grimoire.subtitle')}</small>
       </button>
       <nav className="mode-cards" aria-label={t('menu.modes')}>
-        {modes.map(({ mode, levels, lockKey }) => {
-          const open = modeUnlocked(save, mode);
-          const n = completedCount(save, mode === 'story' ? STORY_LEVELS : mode === 'devil' ? DEVIL_LEVELS : ACHIEVEMENT_LEVELS);
-          return (
-            <button key={mode} className={`mode-card mode-${mode}`} disabled={!open} onClick={nav({ name: 'book', mode })}>
-              <span className="mode-emblem" aria-hidden>
-                <Icon name={open ? (mode === 'story' ? 'book' : mode === 'devil' ? 'flame' : 'star') : 'lock'} size={28} />
-              </span>
-              <span className="mode-text">
-                <strong>{t(`mode.${mode}`)}</strong>
-                <small>{open ? t('menu.mode_progress', { done: n, total: levels }) : lockKey}</small>
-              </span>
-            </button>
-          );
-        })}
+        <button className="mode-card mode-classic" onClick={nav({ name: 'classic' })}>
+          <span className="mode-emblem" aria-hidden>
+            <Icon name="book" size={28} />
+          </span>
+          <span className="mode-text">
+            <strong>{t('classic.title')}</strong>
+            <small>{t('menu.progress', { done, total: LEVELS.length })}</small>
+          </span>
+        </button>
         <button className="mode-card mode-sandbox" onClick={nav({ name: 'game', levelId: 'SANDBOX' })}>
           <span className="mode-emblem" aria-hidden>
             <Icon name="quill" size={28} />
@@ -83,20 +84,8 @@ export function MainMenu() {
         </button>
       </nav>
       <nav className="menu-row menu-extras" aria-label={t('menu.more')}>
-        <button className="btn secondary" onClick={nav({ name: 'characters' })}>
-          <Icon name="people" /> {t('menu.characters')}
-        </button>
-        <button className="btn secondary" onClick={nav({ name: 'scenes' })}>
-          <Icon name="map" /> {t('menu.scenes')}
-        </button>
-        <button className="btn secondary" onClick={nav({ name: 'collection' })}>
-          <Icon name="gem" /> {t('menu.collection')}
-        </button>
-        <button className="btn secondary" onClick={nav({ name: 'achievements' })}>
-          <Icon name="trophy" /> {t('menu.achievements')}
-        </button>
-        <button className="btn secondary" onClick={nav({ name: 'stats' })}>
-          <Icon name="chart" /> {t('menu.stats')}
+        <button className="btn secondary" onClick={nav({ name: 'chronicle' })}>
+          <Icon name="book" /> {t('menu.chronicle')}
         </button>
         <button className="btn secondary" onClick={nav({ name: 'settings' })}>
           <Icon name="gear" /> {t('menu.settings')}

@@ -19,7 +19,7 @@ function Head({ title, extra }: { title: string; extra?: string }) {
   const go = useApp((s) => s.go);
   return (
     <header className="screen-head">
-      <button className="icon-btn" onClick={() => go({ name: 'menu' })} aria-label={t('common.back')}>
+      <button className="icon-btn" onClick={() => go({ name: 'chronicle' })} aria-label={t('common.back')}>
         <Icon name="back" />
       </button>
       <h2>{title}</h2>

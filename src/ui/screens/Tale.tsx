@@ -66,6 +66,7 @@ export function Tale({ levelId }: { levelId: string }) {
 
   useEffect(() => {
     if (g.levelId !== levelId) g.load(levelId, activeBranch(grimoire).drafts[levelId] ?? activeBranch(grimoire).canon[levelId]?.board);
+    useApp.getState().setLast({ kind: 'tale', id: levelId });
     session.current = { start: performance.now(), won: false, cards: countCards(useGame.getState().board) };
     rec({ type: 'open', level: levelId });
     return () => rec({ type: 'leave', level: levelId, activeMs: performance.now() - session.current.start, won: session.current.won });
