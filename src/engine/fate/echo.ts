@@ -19,6 +19,8 @@ export interface EchoOptions {
   chars?: string[];
   /** Canon so far, e.g. ['wolf1:bright']; stored in notes `canon`. */
   canon?: string[];
+  /** World notes to carry over verbatim. */
+  notes?: string[];
 }
 
 /** Turn the final world of one tale into the starting setup of the next. */
@@ -92,6 +94,7 @@ export function worldToInitial(world: WorldState, nextCast: string[], opts: Echo
     if (keep.includes(k.signer) && (k.status === 'active' || k.status === 'broken'))
       init.contracts!.push({ signer: k.signer, devil: k.devil, wish: k.wish, ...(k.beneficiary && { beneficiary: k.beneficiary }), clause: k.clause });
   for (const [k, v] of Object.entries(world.notes)) if (k.startsWith('business:') && keep.includes(k.slice(9))) init.notes![k] = [...v];
+  for (const k of opts.notes ?? []) if (world.notes[k]) init.notes![k] = [...world.notes[k]];
   init.notes!.canon = [...(opts.canon ?? [])];
   return init;
 }

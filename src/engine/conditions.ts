@@ -30,6 +30,7 @@ function matchEvent(e: StoryEvent, p: EventPattern, b: Bindings, env: EvalEnv): 
     if (!((e.actor === x && e.target === y) || (e.actor === y && e.target === x))) return false;
   }
   if (p.inLastPanel && e.panel !== env.sim.lastPanel) return false;
+  if (p.inThisTale && e.panel < 0) return false;
   if (p.data) for (const [k, v] of Object.entries(p.data)) if (e.data?.[k] !== v) return false;
   return true;
 }

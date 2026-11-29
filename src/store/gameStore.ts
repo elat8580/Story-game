@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Board } from '../engine/types';
 import { LEVELS_BY_ID } from '../data/levels';
-import { addPiece, clearPanel, emptyBoard, fitBoard, movePiece, removePiece, setScene, swapPanels, type AddResult } from './boardOps';
+import { addPiece, clearPanel, emptyBoard, fitBoard, movePiece, removePiece, setScene, swapPanels, toggleDream, type AddResult } from './boardOps';
 import type { HintTier } from '../engine/hints';
 
 const HISTORY_LIMIT = 100;
@@ -23,6 +23,8 @@ export interface GameState {
   movePiece(from: number, to: number, id: string): AddResult['status'];
   swapPanels(i: number, j: number): void;
   clearPanel(panel: number): void;
+  /** Grimoire: dream / wake a panel. */
+  toggleDream(panel: number): void;
   undo(): void;
   redo(): void;
   reset(): void;
@@ -74,6 +76,9 @@ export const useGame = create<GameState>((set, get) => {
     },
     clearPanel(panel) {
       commit(clearPanel(get().board, panel));
+    },
+    toggleDream(panel) {
+      commit(toggleDream(get().board, panel));
     },
     undo() {
       const { past, board, future } = get();

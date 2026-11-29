@@ -124,16 +124,20 @@ export class PanelContext {
     for (const p of [ev.actor, ev.target, ev.other]) {
       if (p && this.world.chars[p]) addUnique(this.world.chars[p].history, ev.id);
     }
-    for (const w of ev.witnesses) this.learn(w, ev.id);
+    for (const w of ev.witnesses) this.learn(w, ev.id, 'saw');
     return ev;
   }
 
-  /** A character learns a fact (no-op if already known). */
-  learn(who: string, factId: string) {
+  /**
+   * A character learns a fact (no-op if already known). Anything not seen with their own
+   * eyes was told to them (gossip, letters, news, whispers): recorded in notes `told:<who>`.
+   */
+  learn(who: string, factId: string, how: 'saw' | 'told' = 'told') {
     const c = this.world.chars[who];
     if (!c || c.knows.includes(factId)) return;
     c.knows.push(factId);
     (this.learned[who] ??= []).push(factId);
+    if (how === 'told') addUnique((this.world.notes[`told:${who}`] ??= []), factId);
   }
 
   present(id: string) {

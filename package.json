@@ -10,7 +10,7 @@
     "test": "vitest run",
     "validate": "vitest run tests/levels.test.ts",
     "typecheck": "tsc -b --noEmit",
-    "e2e": "node tests/e2e/smoke.cjs && node tests/e2e/editor.cjs && node tests/e2e/modes.cjs && node tests/e2e/resolutions.cjs",
+    "e2e": "node tests/e2e/smoke.cjs && node tests/e2e/editor.cjs && node tests/e2e/modes.cjs && node tests/e2e/resolutions.cjs && node tests/e2e/grimoire.cjs",
     "art:package": "vite-node scripts/production-package.ts && node scripts/production-templates.cjs",
     "art:validate": "vite-node scripts/validate-delivery.ts",
     "art:import": "vite-node scripts/import-art.ts",

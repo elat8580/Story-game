@@ -65,6 +65,7 @@ const URL = (process.env.URL || 'http://localhost:4173/') + '?dev';
   await page.goto(URL); await page.waitForSelector('.title');
   await page.getByRole('button', { name: 'Collection' }).click();
   await page.locator('.reward-card', { hasText: 'Gilded Frame' }).getByRole('button', { name: 'Use' }).click();
+  await page.locator('.reward-card', { hasText: 'Gilded Frame' }).getByText('In use').waitFor(); await page.waitForTimeout(300); // let the async save land before reloading
   await page.goto(URL); await page.waitForSelector('.title');
   await page.locator('.mode-story').click(); await page.locator('.level-card').first().click(); await page.waitForSelector('.panel');
   console.log('gilded frame applied:', await page.locator('.game.frame-gilded').count() === 1);

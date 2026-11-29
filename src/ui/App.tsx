@@ -1,3 +1,5 @@
+import { Grimoire } from './screens/Grimoire';
+import { Tale } from './screens/Tale';
 import { lazy, Suspense, useEffect } from 'react';
 import { configureFeedback } from '../audio/sfx';
 import { installUnlock, setBackground, setVolumes } from '../audio/bus';
@@ -50,7 +52,7 @@ export function App() {
     if (!ready) return;
     const lid = 'levelId' in screen ? screen.levelId : undefined;
     const m = screen.name === 'book' ? (screen.mode ?? 'story') : ((lid ? LEVELS_BY_ID[lid]?.mode : undefined) ?? 'story');
-    const play = ['book', 'game', 'playback', 'complete'].includes(screen.name);
+    const play = ['book', 'game', 'playback', 'complete', 'tale', 'grimoire'].includes(screen.name);
     music().setTrack(lid === 'SANDBOX' ? 'sandbox' : play ? (m === 'grimoire' ? 'story' : m) : 'menu');
   }, [screen, ready]);
 
@@ -72,6 +74,8 @@ export function App() {
       {screen.name === 'characters' && <Characters />}
       {screen.name === 'scenes' && <Scenes />}
       {screen.name === 'settings' && <Settings />}
+      {screen.name === 'grimoire' && <Grimoire />}
+      {screen.name === 'tale' && <Tale levelId={screen.levelId} />}
       {DEV && (
         <Suspense fallback={<div className="loading" aria-busy="true" />}>
           {screen.name === 'editor' && <Editor />}

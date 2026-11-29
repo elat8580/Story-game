@@ -24,6 +24,7 @@ export const LEVELS: LevelDef[] = [...STORY_LEVELS, ...DEVIL_LEVELS, ...ACHIEVEM
 export const ALL_LEVELS = LEVELS;
 
 /** All playable levels by id, including editor-made levels registered at runtime. */
+import { GRIMOIRE_TALES } from '../grimoire/wolf';
 export const LEVELS_BY_ID: Record<string, LevelDef> = Object.fromEntries(LEVELS.map((l) => [l.id, l]));
 
 /** Sandbox: every character, scene and item, ten panels, no goal. */
@@ -36,6 +37,8 @@ export const SANDBOX: LevelDef = {
   parPanels: 1, solutions: [], counterexamples: [], sandbox: true,
 };
 LEVELS_BY_ID.SANDBOX = SANDBOX;
+/** Grimoire of Fate tales are playable by id (the hub resolves their Echoes); they are not part of the 130 classic levels. */
+for (const l of GRIMOIRE_TALES) LEVELS_BY_ID[l.id] = l;
 
 /** Register (or replace) an editor level so the game screen can play-test it. */
 export function registerCustomLevel(level: LevelDef) {

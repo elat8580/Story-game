@@ -25,6 +25,12 @@ export interface LevelPlaytest {
   completed: boolean;
   /** Failed complete stories by signature, most frequent first when exported. */
   failed: Record<string, number>;
+  /** Grimoire: endings sealed (by id), cards and dreams placed, branches forked. */
+  endings?: Record<string, number>;
+  whispers?: number;
+  rumours?: number;
+  dreams?: number;
+  forks?: number;
 }
 export interface PlaytestData {
   version: 1;
@@ -54,7 +60,9 @@ export type PlaytestEvent =
   | { type: 'hint'; level: string; tier: 1 | 2 | 3 }
   | { type: 'attempt'; level: string; board: Board }
   | { type: 'win'; level: string; activeMs: number }
-  | { type: 'leave'; level: string; activeMs: number; won: boolean };
+  | { type: 'leave'; level: string; activeMs: number; won: boolean }
+  | { type: 'ending'; level: string; ending: string; fork: boolean }
+  | { type: 'card'; level: string; kind: 'whisper' | 'rumour' | 'dream' };
 
 export function reduce(d: PlaytestData, e: PlaytestEvent): PlaytestData {
   const l = { ...(d.levels[e.level] ?? emptyLevel()) };
@@ -90,6 +98,16 @@ export function reduce(d: PlaytestData, e: PlaytestEvent): PlaytestData {
       l.activeMs += e.activeMs;
       if (!e.won && !l.completed) l.quits++;
       break;
+    case 'ending':
+      l.completed = true;
+      l.endings = { ...(l.endings ?? {}), [e.ending]: (l.endings?.[e.ending] ?? 0) + 1 };
+      if (e.fork) l.forks = (l.forks ?? 0) + 1;
+      break;
+    case 'card': {
+      const k = e.kind === 'whisper' ? 'whispers' : e.kind === 'rumour' ? 'rumours' : 'dreams';
+      l[k] = (l[k] ?? 0) + 1;
+      break;
+    }
   }
   return { ...d, levels: { ...d.levels, [e.level]: l } };
 }

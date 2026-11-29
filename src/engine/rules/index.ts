@@ -16,6 +16,7 @@ import { crime } from './crime';
 import { time } from './time';
 import { devil } from './devil';
 import { whispers } from '../fate/whispers';
+import { tales } from './tales';
 
 export const MODULES: RuleModule[] = [
   romance,
@@ -28,6 +29,7 @@ export const MODULES: RuleModule[] = [
   crime,
   time,
   devil,
+  tales,
   whispers,
 ];
 

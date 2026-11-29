@@ -38,3 +38,17 @@ describe('local playtest statistics', () => {
     for (const api of ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'WebSocket']) expect(src.includes(api), api).toBe(false);
   });
 });
+
+import { reduce as reduceG, emptyPlaytest as emptyG } from '../src/game/playtest';
+describe('Grimoire playtest metrics (local, opt-in)', () => {
+  it('counts endings, forks, Whispers, Rumours and Dreams per tale', () => {
+    let d = emptyG(new Date('2026-11-29'));
+    d = reduceG(d, { type: 'card', level: 'G02', kind: 'whisper' });
+    d = reduceG(d, { type: 'card', level: 'G02', kind: 'rumour' });
+    d = reduceG(d, { type: 'card', level: 'G03', kind: 'dream' });
+    d = reduceG(d, { type: 'ending', level: 'G02', ending: 'forgiveness', fork: false });
+    d = reduceG(d, { type: 'ending', level: 'G02', ending: 'witch_hunt', fork: true });
+    expect(d.levels.G02).toMatchObject({ whispers: 1, rumours: 1, forks: 1, completed: true, endings: { forgiveness: 1, witch_hunt: 1 } });
+    expect(d.levels.G03.dreams).toBe(1);
+  });
+});

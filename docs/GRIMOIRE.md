@@ -26,6 +26,69 @@ All new mechanics are a separate module; the existing engine only gained additiv
 - `resolve.ts`: `resolveTale(tale, cycle, branch)` plays the tale after the Echo of the previous canon (memoised).
   A stored board that no longer reaches its ending (content changed) falls back to the tale's reference story.
 
+## Tale rules (Wolf cycle) — `src/engine/rules/tales.ts`
+Only active in Grimoire tales (`notes.tales`); Classic levels never run them in shared scenes.
+- **Deep woods** (new scene): a hunter (brave, not beastly) faces every wild beast. Without one, the charming Wolf
+  sweet-talks the naive (trust +3, learns the way); everyone else flees. Without beasts: a walk that builds trust.
+- **Grandmother's cottage** (new scene): a beast invited in by someone who trusts it (≥ 2) shares the bread and is
+  tamed; a human turned beast, invited in, becomes human again. A hunter faces beasts here too. Otherwise the beast
+  swallows a visitor — or, alone and knowing the way, Grandmother (notes `grandma`).
+- **Facing a beast:** cut free whoever is in its belly and slay it · in a Dream every hunt ends in blood · after
+  dreaming of killing (or of dying) the hunter spares it (`spared`, flag `peaceful`) · hatred (≤ −3) or the belief it
+  devoured someone (fact or believed Rumour) → slay · otherwise drive it off (`wary`). Slaying a guiltless beast makes a
+  vengeful hunter `became_the_beast`. Driven off in the village = banished.
+- **Village:** after everyone has reacted, whom two or more people present hate (≤ −4 after neighbourliness) is banished.
+- **Reactions:** devouring → hatred and fear of the beast · telling the beast the way (once Grandmother was swallowed)
+  → blame · sheltering a beast at your table → neighbours turn on the host, a parent is afraid · kind hearts grieve
+  a guiltless beast slain.
+
+## Content (phases 6–7) — `src/data/grimoire/wolf.ts`
+| Tale | Mechanics | Bright | Bitter | Twisted |
+|---|---|---|---|---|
+| G00 Prologue: The Quill Awakens | placing, endings | A Quiet Visit | Cut Free | She Arrived (in the Wolf) |
+| G01 I. The Invitation | woods, trust, invitation | The Wolf Leaves Hungry (alive, hates the Hunter) | Stones in the Belly (Wolf dead, Grandmother freed) | A Guest at Grandmother's (Wolf tamed, secret friendship) |
+| G02 II. Distrust | Echoes + Whispers + Rumours (1 ink) | The Village Forgives | The Outcast (banished by the truth) | The Hunt for the Innocent (a believed Rumour strikes) |
+| G03 III. The Hunter | Echoes + Dreams (2 ink) + Rumours | He Lays Down the Rifle | A Hollow Victory | He Becomes the Wolf |
+
+New characters: `redhood`, `wolf`, `hunter` (`src/data/grimoireCharacters.ts`, kept apart from the 30 classic
+characters); Rose (mother), Oliver and Fenrir (the Wolf's packmate) come from the existing roster.
+
+**Every ending has its own consequence.** Tale I decides whether the Wolf is alive and hated, dead, or a tamed friend
+(with a secret Little Red keeps); Tale II whether the village knows the truth, believes a lie, and whom it drove out;
+all of it is the starting state of the next tale (tested: each ending produces a different next tale).
+
+## Audit — `scripts/grimoire-audit.ts` → `docs/GRIMOIRE_AUDIT.md`, `src/data/grimoire/roads.json`
+For every tale under **every canon reachable** from the previous tale (two different boards per earlier ending, so
+Echoes are checked for robustness, not just one reference story) it searches 3 000 seeded random stories plus designer
+seeds. Result: **all 3 endings are reachable under every one of the 30 canon states** (4 + 1 + 6 + 19 rows), 105 reference
+roads. `tests/grimoire-content.test.ts` replays every road and checks that each satisfies exactly one ending.
+
+## User interface (phase 8) — `src/ui/screens/Grimoire.tsx`, `Tale.tsx`, `src/ui/grimoire/`
+- Main menu: *Grimoire of Fate* is the first entry (main campaign). Classic modes stay unchanged until the new campaign
+  is approved; then they move under "Classic Tales" (nothing is removed).
+- Hub: Prologue, the Wolf cycle (locked until the previous tale is canon), discovered endings, **map of canons**
+  (every branch with its path of endings, where it forked; follow any branch).
+- Tale screen: tale bar with the three ending seals (the reached one lights up, the canon one is marked); board with
+  Dream toggle (☾) per panel, dream panels shown desaturated and blurred, Whisper/Rumour cards in panels (unpaid ones
+  struck through), golden thread marks "↶ n" for panels whose facts caused something here; **Page of Minds** (wants,
+  fears, feelings, knows with grade icons 👁 ✉ ? ✗ ↺ and "because of …", hides, dreamt) — a drawer on small screens;
+  tray with ink drops, Whisper cards from the player's own story (deeds first) and the tale's Rumours.
+- Sealing an ending shows its consequence text; if the tale is already canon, the dialog says a new branch will open.
+- Onboarding: an introduction on first entry and one contextual tip per tale (minds, whispers, dreams).
+- Raster art is not yet delivered: new characters use the vector fallback portraits; new scenes reuse existing backdrops.
+
+## Saving branches (phase 9)
+`SaveData.grimoire` (schema `v: 1`), written through the existing checksummed save with backup. Drafts per branch
+and tale. Tested in unit tests (fork keeps the original byte-for-byte, migration of damaged data) and in the browser
+(fork, switch back, reload).
+
+## Playtest (phase 10)
+Opt-in local statistics (`src/game/playtest.ts`, unchanged privacy model) now also count per tale: endings sealed,
+forks, Whispers, Rumours and Dreams placed — the inputs for the playtest criteria of the proposal (unprompted use of
+Whispers/Dreams, share of non-first endings, replays for another ending, quits per tale).
+
 ## Tests
 `tests/fate.test.ts` (mechanics and their combinations: whisper of a dream, rumour inside a dream, whispered Echo,
-echoed lie, undo/redo/reload determinism) and `tests/grimoire-state.test.ts` (branches, migration, Echo resolution).
+echoed lie, undo/redo/reload determinism), `tests/grimoire-state.test.ts` (branches, migration, Echo resolution),
+`tests/grimoire-content.test.ts` (every road, exclusivity, no dead ends, distinct consequences) and the browser test
+`tests/e2e/grimoire.cjs` (whole cycle with Whispers, Rumours and a Dream, fork, switch, reload).

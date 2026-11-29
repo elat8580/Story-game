@@ -26,7 +26,7 @@ export const whisperOf = (e: Pick<StoryEvent, 'type' | 'actor' | 'target'>) => f
 export const rumourOf = (r: RumourDef) => formatToken({ kind: 'rumour', type: r.type, actor: r.actor, target: r.target });
 
 /** Event types that are bookkeeping, not memories worth whispering. */
-const NOT_MEMORABLE = new Set(['met', 'whispered', 'whisper_lost', 'whisper_unheard', 'whisper_doubted', 'rumour_unheard', 'gossip_spread', 'news_spread', 'lie', 'lie_doubted', 'woke_from_dream', 'danger']);
+const NOT_MEMORABLE = new Set(['met', 'whisper_told', 'whispered', 'whisper_lost', 'whisper_unheard', 'whisper_doubted', 'rumour_unheard', 'gossip_spread', 'news_spread', 'lie', 'lie_doubted', 'woke_from_dream', 'danger']);
 
 /** Can this event become a Whisper card? */
 export const isMemorable = (e: StoryEvent) => !e.quiet && !e.data?.erased && !e.data?.dream && !NOT_MEMORABLE.has(e.type);

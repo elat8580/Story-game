@@ -9,7 +9,6 @@ import { P } from './chapter1';
  * reflecting a curse for a knowing honest asker), the laboratory, forgiveness in
  * the magic circle.
  */
-const LOVE: ['together', 'engaged', 'married'] = ['together', 'engaged', 'married'];
 
 export const CHAPTER_5: LevelDef[] = [
   {

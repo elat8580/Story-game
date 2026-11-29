@@ -1,5 +1,6 @@
 import type { ContentDB, ItemDef, SceneDef } from '../engine/types';
 import { CHARACTERS } from './characters';
+import { GRIMOIRE_CHARACTERS } from './grimoireCharacters';
 
 /**
  * Scenes implemented with full rules so far. The remaining scenes of the
@@ -58,6 +59,9 @@ export const SCENES: SceneDef[] = [
   // Devil Mode
   { id: 'hall_of_illusions', rule: 'hall_of_illusions', tags: ['infernal', 'private'], palette: { sky: '#1a0a14', ground: '#2a1018', accent: '#d94c7a' } },
   { id: 'abandoned_house', rule: 'abandoned_house', tags: ['death', 'private'], palette: { sky: '#3a3f47', ground: '#3b322a', accent: '#a9c8ea' } },
+  // Grimoire of Fate — Wolf cycle
+  { id: 'deep_woods', rule: 'deep_woods', tags: ['danger', 'monster'], palette: { sky: '#17241c', ground: '#24331f', accent: '#c9a54a' } },
+  { id: 'cottage', rule: 'cottage', tags: ['private', 'calm'], palette: { sky: '#3b2a22', ground: '#5a4030', accent: '#e9a94a' } },
 ];
 
 export const ITEMS: ItemDef[] = [
@@ -75,7 +79,7 @@ export const ITEMS: ItemDef[] = [
 const byId = <T extends { id: string }>(xs: T[]) => Object.fromEntries(xs.map((x) => [x.id, x])) as Record<string, T>;
 
 export const DB: ContentDB = {
-  characters: byId(CHARACTERS),
+  characters: byId([...CHARACTERS, ...GRIMOIRE_CHARACTERS]),
   scenes: byId(SCENES),
   items: byId(ITEMS),
 };

@@ -6,6 +6,9 @@
 import type { Emotion, StoryEvent, WorldState } from '../types';
 import { isMemorable } from './tokens';
 
+/** What happens *to* a character's heart is not a secret they keep. */
+const FEELINGS = new Set(['frightened', 'fled', 'alone', 'heartache', 'jealous', 'suspicious', 'too_shy', 'found_grandma_gone', 'visited_grandma']);
+
 export type KnowledgeGrade = 'witnessed' | 'told' | 'doubted' | 'believed_lie' | 'echo';
 
 export interface KnownFact {
@@ -51,7 +54,12 @@ export function mindOf(world: WorldState, who: string): Mind {
     if (grade) knows.push({ event: e, grade });
   }
   const hides = world.events.filter(
-    (e) => e.actor === who && e.data?.secret && !e.quiet && Object.values(world.chars).some((o) => o.id !== who && !o.knows.includes(e.id)),
+    (e) =>
+      e.actor === who &&
+      e.data?.secret &&
+      isMemorable(e) &&
+      !FEELINGS.has(e.type) &&
+      Object.values(world.chars).some((o) => o.id !== who && !o.knows.includes(e.id)),
   );
   const dreamIds = new Set(world.notes[`dreams:${who}`] ?? []);
   const feelings = Object.entries(c.rel)

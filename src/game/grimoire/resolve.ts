@@ -35,7 +35,7 @@ export function resolveTale(taleId: string, cycle: CycleDef, branch: Pick<Branch
   const board = canonBoard(prev, record.ending, record.board, db);
   const final = simulate(prev, board, db).final;
   const canon = [...canonPath(branch as Branch, cycle.tales, prevId), `${prevId}:${record.ending}`];
-  const resolved = withEcho(base, worldToInitial(final, base.cast, { chars: base.echo.chars, canon }));
+  const resolved = withEcho(base, worldToInitial(final, base.cast, { chars: base.echo.chars, notes: base.echo.notes, canon }));
   cache.set(key, resolved);
   return resolved;
 }

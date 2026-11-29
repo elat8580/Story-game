@@ -29,6 +29,26 @@ export type Badge = 'couple' | 'engaged' | 'married' | 'friends' | 'enemies' | '
 type Rule = { actor?: Effect; target?: Effect; other?: Effect; mood?: SceneMood };
 
 export const EVENT_VISUALS: Record<string, Rule> = {
+  // Grimoire of Fate
+  asked_the_way: { actor: 'aura', target: 'sparkle' },
+  walked_together: { actor: 'sparkle', target: 'sparkle', mood: 'peace' },
+  shared_bread: { actor: 'shine', target: 'sparkle', mood: 'peace' },
+  devoured: { actor: 'storm', target: 'swirl', mood: 'danger' },
+  devoured_grandma: { actor: 'storm', mood: 'danger' },
+  found_grandma_gone: { actor: 'sweat', mood: 'ruined' },
+  visited_grandma: { actor: 'sparkle', mood: 'peace' },
+  freed_grandma: { actor: 'shine', mood: 'celebration' },
+  cut_free: { actor: 'shine', target: 'sparkle', mood: 'celebration' },
+  slew: { actor: 'snap', target: 'dust', mood: 'danger' },
+  became_the_beast: { actor: 'crack', mood: 'storm' },
+  spared: { actor: 'shine', target: 'sparkle', mood: 'peace' },
+  drove_off: { actor: 'storm', target: 'sweat' },
+  banished: { actor: 'storm', target: 'crack', mood: 'ruined' },
+  whisper_told: { actor: 'aura' },
+  whisper_lost: { actor: 'dust' },
+  whisper_unheard: { actor: 'dust' },
+  whisper_doubted: { actor: 'sweat' },
+  rumour_unheard: { actor: 'dust' },
   soul_redeemed: { actor: 'shine', target: 'sparkle', mood: 'peace' },
   contract_rewritten: { actor: 'shine', target: 'sparkle' },
   potion_no_effect: { actor: 'sweat' },

@@ -65,7 +65,7 @@ describe('Whispers', () => {
   it('a witness retells a fact; listeners are "told" and react', () => {
     const l = lvl(LOVE);
     const sim = run(l, [COUPLE, P('village', 'rose', 'cedric', COUPLE_FACT)]);
-    const w = ev(sim, 'whispered')[0];
+    const w = ev(sim, 'whisper_told')[0];
     expect(w.actor).toBe('rose');
     const fact = ev(sim, 'became_couple')[0];
     expect(gradeOf(sim.final, 'cedric', fact)).toBe('told');
@@ -102,7 +102,7 @@ describe('Whispers', () => {
     const end = run(first, [COUPLE]).final;
     const next = withEcho(lvl(LOVE), worldToInitial(end, first.cast));
     const sim = run(next, [P('village', 'adrian', 'cedric', COUPLE_FACT)]);
-    expect(ev(sim, 'whispered')[0].data?.fact).toBe('-1.0'.replace('0', String(sim.initial.events.findIndex((e) => e.type === 'became_couple'))));
+    expect(ev(sim, 'whisper_told')[0].data?.fact).toBe('-1.0'.replace('0', String(sim.initial.events.findIndex((e) => e.type === 'became_couple'))));
     expect(ev(sim, 'heartache')).toHaveLength(1);
   });
 });

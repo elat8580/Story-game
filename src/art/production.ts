@@ -398,6 +398,72 @@ export function productionEstimate(characters = 30, scenes = 40, items = 7, long
 }
 
 // ---------------------------------------------------------------------------
+// Grimoire of Fate — Wolf cycle (same rig, same style, same deliverables as S05)
+// ---------------------------------------------------------------------------
+export const GRIMOIRE_CHARACTER_SPECS: CharacterSpec[] = [
+  {
+    id: 'redhood',
+    name: 'Little Red (Karkulka)',
+    body: 'gowned',
+    backHair: true,
+    design:
+      'trusting peasant girl (about thirteen, never childish or cute-cartoon), small and slight, round open face, large hazel eyes, light freckles, ' +
+      'long chestnut hair in a single thick braid over the shoulder, deep crimson hooded wool cape fastened with a pewter clasp, the hood resting on her head and framing the face, ' +
+      'cream linen blouse, moss-brown laced bodice, ankle-length undyed wool skirt with a darned hem, worn leather shoes, a small wicker basket with a cloth over bread',
+    palette: 'crimson #A3202C, cream linen #F1E4C8, moss brown #5B4A2E, chestnut #7A3B1C, pewter #9AA0A6',
+    silhouette: 'small, triangular cape silhouette, hood point, braid falling forward, basket on the arm',
+    personality: 'curious, warm, trusting to a fault; gestures are open, quick and eager, leaning towards whoever speaks',
+  },
+  {
+    id: 'wolf',
+    name: 'The Wolf (Vlk)',
+    body: 'trousered',
+    backHair: false,
+    design:
+      'tall lean grey wolf standing upright like a man, believable semi-realistic wolf head and fur (no cartoon muzzle), long elegant snout, amber-gold eyes, ' +
+      'ragged silver-grey fur with darker ash streaks along the back, a once-fine charcoal traveller’s coat now tattered at the hem, a faded brass-buttoned waistcoat, ' +
+      'torn breeches, bare clawed feet, a long bushy tail visible below the coat',
+    palette: 'ash grey #5D5A57, charcoal #3A3836, faded brass #C9B27A, amber eyes #E8C547',
+    silhouette: 'tall and thin, long snout, pointed ears, tail, coat tails',
+    personality: 'hungry, lonely, courteous and silver-tongued; moves slowly and smoothly, bows and smiles too long',
+  },
+  {
+    id: 'hunter',
+    name: 'The Hunter (Lovec)',
+    body: 'trousered',
+    backHair: false,
+    design:
+      'weathered woodsman (about forty), broad and solid, square jaw with a short dark beard flecked with grey, deep-set grey eyes, a scar across one eyebrow, ' +
+      'olive-green felt cap with a grouse feather, olive hunting coat of waxed wool with leather elbow patches, wide leather belt with a hunting knife and a powder horn, ' +
+      'tan breeches, tall scuffed boots, a long hunting rifle carried on a strap over the shoulder (not aimed)',
+    palette: 'olive #4F5B34, leather brown #8A5A32, tan #B89A6A, dark beard #4B3A2A',
+    silhouette: 'broad shoulders, cap with feather, rifle barrel rising behind one shoulder',
+    personality: 'brave, loyal, slow to speak and slow to forgive; stands planted, gestures are short and heavy',
+  },
+];
+
+export const GRIMOIRE_SCENE_SPECS: SceneSpec[] = [
+  {
+    id: 'deep_woods',
+    name: 'Deep Woods',
+    brief:
+      'ancient dark forest at dusk: huge moss-covered oaks and black firs, a narrow path of fallen leaves winding into fog, roots like grasping hands, ' +
+      'a few pale mushrooms, faint golden light between the trunks far behind',
+    front: 'black fir branches hanging into the top corners and a thick gnarled root with ferns across the bottom-left corner',
+    light: 'cold blue-green dusk with one warm golden shaft from the upper left (candlelight motif of the Grimoire)',
+  },
+  {
+    id: 'cottage',
+    name: "Grandmother's Cottage",
+    brief:
+      'interior of a small timber cottage at night: a curtained box bed with a patchwork quilt, a stone hearth with embers, a wooden table with bread and a jug, ' +
+      'drying herbs from the beams, a small window with moonlight, a half-open door to the dark woods',
+    front: 'a hanging bunch of dried herbs in the top-left corner and the edge of a wooden chair back in the bottom-right corner',
+    light: 'warm amber firelight from the left, cold moonlight from the window on the right',
+  },
+];
+
+// ---------------------------------------------------------------------------
 // All 30 characters (Phase 6): every character is ready for raster delivery.
 // The S05 specs above are the detailed briefs; the others derive from the
 // design notes in manifest.ts and the character data, and use the same rig.
@@ -405,15 +471,15 @@ export function productionEstimate(characters = 30, scenes = 40, items = 7, long
 
 /** Long garments (gowns, robes, cloaks) use the gowned sheet: the skirt part becomes the robe/cloak hem. */
 export const bodyOf = (id: string): 'trousered' | 'gowned' => {
-  const s = S05_CHARACTERS.find((c) => c.id === id);
+  const s = S05_CHARACTERS.find((c) => c.id === id) ?? GRIMOIRE_CHARACTER_SPECS.find((c) => c.id === id);
   if (s) return s.body;
   const o = CHARACTERS.find((c) => c.id === id)!.portrait.outfit.style;
   return ['gown', 'dress', 'robe', 'cloak'].includes(o) ? 'gowned' : 'trousered';
 };
 export const layoutOf = (id: string) => (bodyOf(id) === 'trousered' ? BODY_TROUSERED : BODY_GOWNED);
-export const hasBackHair = (id: string) => S05_CHARACTERS.find((c) => c.id === id)?.backHair ?? ['long', 'braid'].includes(CHARACTERS.find((c) => c.id === id)!.portrait.hair.style);
+export const hasBackHair = (id: string) => (S05_CHARACTERS.find((c) => c.id === id) ?? GRIMOIRE_CHARACTER_SPECS.find((c) => c.id === id))?.backHair ?? ['long', 'braid'].includes(CHARACTERS.find((c) => c.id === id)!.portrait.hair.style);
 
-export const ALL_CHARACTER_SPECS: CharacterSpec[] = CHARACTERS.map((c) => {
+export const ALL_CHARACTER_SPECS: CharacterSpec[] = [...CHARACTERS.map((c) => {
   const s05 = S05_CHARACTERS.find((x) => x.id === c.id);
   if (s05) return s05;
   const p = c.portrait;
@@ -427,7 +493,7 @@ export const ALL_CHARACTER_SPECS: CharacterSpec[] = CHARACTERS.map((c) => {
     silhouette: `${p.build} build, ${p.headwear !== 'none' ? p.headwear + ', ' : ''}${p.accessory !== 'none' ? p.accessory : 'no accessory'}`,
     personality: c.traits.join(', '),
   };
-});
+}), ...GRIMOIRE_CHARACTER_SPECS];
 
 /** Deliverables for every character (model sheet, parts, faces, back hair). Scenes/items of S05 come from s05Deliverables. */
 export function allCharacterDeliverables(): Deliverable[] {

@@ -340,6 +340,8 @@ export interface EventPattern {
   between?: [Ref, Ref];
   /** Restrict to the last non-empty panel of the story. */
   inLastPanel?: boolean;
+  /** Grimoire: only events of this tale (not Echoes or pre-story events). */
+  inThisTale?: boolean;
 }
 
 interface CondBase {
@@ -454,6 +456,8 @@ export interface EchoSpec {
   from: string;
   /** Characters whose state carries over (default: everyone in both casts). */
   chars?: string[];
+  /** World notes that carry over (e.g. `grandma`). */
+  notes?: string[];
 }
 
 export interface LevelDef {

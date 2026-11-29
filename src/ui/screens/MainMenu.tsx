@@ -51,6 +51,11 @@ export function MainMenu() {
           <Icon name="play" /> {t(done === 0 ? 'menu.begin' : 'menu.continue', { title: t(`level.${next.id}.title`) })}
         </button>
       )}
+      <button className="grimoire-entry" onClick={nav({ name: 'grimoire' })}>
+        <span className="grimoire-entry-kicker">{t('grimoire.main_campaign')}</span>
+        <strong>{t('grimoire.title')}</strong>
+        <small>{t('grimoire.subtitle')}</small>
+      </button>
       <nav className="mode-cards" aria-label={t('menu.modes')}>
         {modes.map(({ mode, levels, lockKey }) => {
           const open = modeUnlocked(save, mode);

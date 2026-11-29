@@ -36,7 +36,7 @@ function whisper(ctx: PanelContext, token: string) {
   }
   const prev = ctx.cause;
   ctx.cause = fact.id;
-  ctx.emit('whispered', teller, { target: fact.actor, ...(fact.target && { other: fact.target }), data: { about: fact.type, fact: fact.id } });
+  ctx.emit('whisper_told', teller, { target: fact.actor, ...(fact.target && { other: fact.target }), data: { about: fact.type, fact: fact.id } });
   for (const listener of ctx.awake()) {
     if (listener === teller || ctx.world.chars[listener].knows.includes(fact.id)) continue;
     if (ctx.rel(listener, teller).trust <= DISTRUST) {

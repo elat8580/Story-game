@@ -55,5 +55,12 @@ export function swapPanels(b: Board, i: number, j: number): Board {
 export function fitBoard(b: Board | undefined, n: number): Board {
   const base = emptyBoard(n);
   if (!b) return base;
-  return base.map((p, i) => (b[i] ? { scene: b[i].scene, slots: [...b[i].slots] } : p));
+  return base.map((p, i) => (b[i] ? { scene: b[i].scene, slots: [...b[i].slots], ...(b[i].dream && { dream: true }) } : p));
+}
+
+/** Grimoire: turn a panel into a Dream (or wake it). */
+export function toggleDream(b: Board, i: number): Board {
+  if (!b[i]) return b;
+  const { dream, ...rest } = b[i];
+  return replacePanel(b, i, dream ? rest : { ...rest, dream: true });
 }

@@ -11,6 +11,8 @@ import { BondBadge, EffectLayer } from '../art/Effects';
 import { useDragSource } from '../hooks/useDrag';
 import { useName, useT } from '../hooks/useT';
 import { useApp } from '../../store/appStore';
+import { isFateToken, parseToken } from '../../engine/fate/tokens';
+import { tokenLabel } from '../grimoire/labels';
 
 interface ActorProps {
   panel: number;
@@ -53,6 +55,26 @@ function PropToken({ panel, id, interactive, onTap }: { panel: number; id: strin
   );
 }
 
+/** Grimoire: a Whisper or Rumour card placed in a panel. */
+function FateChip({ panel, id, interactive, onTap, unpaid, events }: { panel: number; id: string; interactive: boolean; onTap: (p: number, id: string) => void; unpaid: boolean; events: StoryEvent[] }) {
+  const name = useName();
+  const t = useT();
+  const drag = useDragSource({ kind: 'piece', id, from: panel }, () => onTap(panel, id));
+  const kind = parseToken(id)?.kind ?? 'whisper';
+  const label = tokenLabel(id, t, name, events);
+  return (
+    <span
+      data-token={id}
+      className={`fate-chip ${kind} ${unpaid ? 'unpaid' : ''}`}
+      title={unpaid ? `${label} — ${t('grimoire.no_ink')}` : label}
+      {...(interactive ? { role: 'button', tabIndex: 0, 'aria-label': t('a11y.remove', { name: label }), ...drag, onClick: (e: React.MouseEvent) => e.stopPropagation() } : {})}
+    >
+      <span className="fate-chip-kind">{t(`grimoire.card.${kind}`)}</span>
+      <span className="fate-chip-text">{label}</span>
+    </span>
+  );
+}
+
 interface Props {
   index: number;
   panel: Panel;
@@ -66,6 +88,13 @@ interface Props {
   onTapPanel?: (i: number) => void;
   onTapPiece?: (i: number, id: string) => void;
   maxCaptions?: number;
+  /** Grimoire: this panel is (paid as) a Dream. */
+  dream?: boolean;
+  onToggleDream?: (i: number) => void;
+  /** Grimoire: panels whose facts caused something here (threads of fate). */
+  threads?: number[];
+  /** Grimoire: cards in this panel that could not be paid for. */
+  unpaid?: string[];
 }
 
 export const PanelView = memo(function PanelView({
@@ -80,6 +109,10 @@ export const PanelView = memo(function PanelView({
   onTapPanel,
   onTapPiece,
   maxCaptions = 2,
+  dream,
+  onToggleDream,
+  threads,
+  unpaid,
 }: Props) {
   const t = useT();
   const name = useName();
@@ -88,6 +121,7 @@ export const PanelView = memo(function PanelView({
   const pieces = panel.slots.filter((s): s is string => !!s);
   const chars = pieces.filter((p) => DB.characters[p]);
   const items = pieces.filter((p) => DB.items[p]);
+  const cards = pieces.filter((p) => isFateToken(p));
   const visuals = panelVisuals(events);
   const staged = stagePanel(chars, items, allEvents ?? events, state, scene?.rule ?? null);
   const captions = events.slice(0, maxCaptions).map((e) => {
@@ -116,7 +150,7 @@ export const PanelView = memo(function PanelView({
 
   return (
     <div
-      className={`panel ${over ? 'over' : ''} ${scene ? '' : 'no-scene'}`}
+      className={`panel ${over ? 'over' : ''} ${scene ? '' : 'no-scene'} ${dream ? 'is-dream' : ''} ${panel.dream && !dream ? 'dream-unpaid' : ''}`}
       data-drop-panel={index}
       role={interactive ? 'button' : undefined}
       tabIndex={interactive ? 0 : undefined}
@@ -146,6 +180,37 @@ export const PanelView = memo(function PanelView({
         <div className="prop-tray">
           {items.map((id) => (
             <PropToken key={id} panel={index} id={id} interactive={interactive} onTap={tap} />
+          ))}
+        </div>
+      )}
+      {cards.length > 0 && (
+        <div className="fate-tray-panel">
+          {cards.map((id) => (
+            <FateChip key={id} panel={index} id={id} interactive={interactive} onTap={tap} unpaid={!!unpaid?.includes(id)} events={state?.events ?? []} />
+          ))}
+        </div>
+      )}
+      {onToggleDream && (
+        <button
+          className={`dream-toggle ${panel.dream ? 'on' : ''}`}
+          aria-pressed={!!panel.dream}
+          title={t(panel.dream ? 'grimoire.wake' : 'grimoire.dream')}
+          aria-label={t(panel.dream ? 'grimoire.wake' : 'grimoire.dream')}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleDream(index);
+          }}
+        >
+          ☾
+        </button>
+      )}
+      {dream && <div className="dream-label">{t('grimoire.dreaming')}</div>}
+      {!!threads?.length && (
+        <div className="thread-marks" title={t('grimoire.thread_from', { panels: threads.map((p) => p + 1).join(', ') })}>
+          {threads.map((p) => (
+            <span key={p} className="thread-mark">
+              ↶ {p + 1}
+            </span>
           ))}
         </div>
       )}

@@ -7,6 +7,8 @@ import { detectLang, translate } from '../i18n';
 import { defaultSave, loadSave, writeSave, type Cosmetics, type LevelProgress, type SaveData, type Settings } from '../persistence/progress';
 import { levelUnlocked } from '../game/progression';
 import { earnedAchievements, REWARDS, unlockedRewards } from '../game/rewards';
+import { completeTale, defaultGrimoire, saveTaleDraft as saveDraftG, switchBranch as switchBranchG } from '../game/grimoire/state';
+import { PROLOGUE, WOLF_CYCLE } from '../data/grimoire/wolf';
 
 export type Screen =
   | { name: 'menu' }
@@ -22,7 +24,9 @@ export type Screen =
   | { name: 'collection' }
   | { name: 'editor' }
   | { name: 'artsheet' }
-  | { name: 'pivots' };
+  | { name: 'pivots' }
+  | { name: 'grimoire' }
+  | { name: 'tale'; levelId: string };
 
 /** Something worth a banner: a new achievement, reward or secret. */
 export interface Notice {
@@ -60,6 +64,10 @@ interface AppState {
   /** Dev tool (?dev only): mark every campaign level as completed. */
   devCompleteAll(): void;
   isUnlocked(levelId: string): boolean;
+  /** Grimoire: seal the ending reached (forks a new branch when re-telling canon). */
+  sealTale(taleId: string, ending: string, board: Board): void;
+  saveTaleDraft(taleId: string, board: Board): void;
+  switchBranch(id: string): void;
 }
 
 /** Saves are coalesced (one IndexedDB write per burst of edits) and flushed when the page is hidden. */
@@ -233,5 +241,23 @@ export const useApp = create<AppState>((set, get) => ({
   },
   isUnlocked(levelId) {
     return levelUnlocked(get().save, levelId);
+  },
+  sealTale(taleId, ending, board) {
+    const s = get().save;
+    const g = s.grimoire ?? defaultGrimoire();
+    const tales = taleId === PROLOGUE.id ? [PROLOGUE.id] : WOLF_CYCLE.tales;
+    const next = completeTale(g, tales, taleId, ending, board);
+    const seen = [...new Set([...s.seen, `ending:${taleId}:${ending}`])];
+    commit(get, set, { ...s, grimoire: next, seen, stats: { ...s.stats, storiesFinished: s.stats.storiesFinished + 1 } });
+  },
+  saveTaleDraft(taleId, board) {
+    const s = get().save;
+    const save = { ...s, grimoire: saveDraftG(s.grimoire ?? defaultGrimoire(), taleId, board) };
+    set({ save });
+    persist(save, true);
+  },
+  switchBranch(id) {
+    const s = get().save;
+    commit(get, set, { ...s, grimoire: switchBranchG(s.grimoire ?? defaultGrimoire(), id) });
   },
 }));
