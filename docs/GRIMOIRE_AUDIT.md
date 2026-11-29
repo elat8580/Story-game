@@ -7,33 +7,33 @@ Each row is one canon state. Per ending: shortest story found (panels) and the s
 |---|---|---|---|
 | G00 | (start) | visit (1p, 56.60 %) · rescued (2p, 1.37 %) · in_the_belly (1p, 18.10 %) | all three |
 | G01 | (start) | hungry_wolf (2p, 2.37 %) · stones (3p, 0.00 %) · guest (2p, 0.70 %) | all three |
-| G02 | G01:hungry_wolf | forgiveness (1p, 8.10 %) · banishment (1p, 19.87 %) · witch_hunt (1p, 1.53 %) | all three |
+| G02 | G01:hungry_wolf | forgiveness (1p, 5.70 %) · banishment (1p, 19.87 %) · witch_hunt (1p, 1.53 %) | all three |
 | G03 | G01:hungry_wolf → G02:banishment | laid_down (2p, 2.23 %) · hollow_victory (2p, 3.07 %) · the_beast (2p, 0.23 %) | all three |
 | G03 | G01:hungry_wolf → G02:banishment | laid_down (2p, 2.27 %) · hollow_victory (2p, 2.93 %) · the_beast (2p, 0.27 %) | all three |
 | G03 | G01:hungry_wolf → G02:witch_hunt | laid_down (2p, 2.23 %) · hollow_victory (2p, 3.07 %) · the_beast (2p, 0.23 %) | all three |
 | G03 | G01:hungry_wolf → G02:witch_hunt | laid_down (2p, 2.27 %) · hollow_victory (2p, 2.90 %) · the_beast (2p, 0.27 %) | all three |
 | G03 | G01:hungry_wolf → G02:forgiveness | laid_down (2p, 2.67 %) · hollow_victory (2p, 3.83 %) · the_beast (2p, 0.47 %) | all three |
 | G03 | G01:hungry_wolf → G02:forgiveness | laid_down (2p, 2.83 %) · hollow_victory (2p, 3.63 %) · the_beast (2p, 0.53 %) | all three |
-| G02 | G01:hungry_wolf | forgiveness (1p, 8.00 %) · banishment (1p, 19.80 %) · witch_hunt (1p, 1.43 %) | all three |
+| G02 | G01:hungry_wolf | forgiveness (1p, 5.70 %) · banishment (1p, 19.80 %) · witch_hunt (1p, 1.43 %) | all three |
 | G03 | G01:hungry_wolf → G02:banishment | laid_down (2p, 2.33 %) · hollow_victory (2p, 2.90 %) · the_beast (2p, 0.23 %) | all three |
 | G03 | G01:hungry_wolf → G02:banishment | laid_down (2p, 2.17 %) · hollow_victory (2p, 3.10 %) · the_beast (2p, 0.27 %) | all three |
 | G03 | G01:hungry_wolf → G02:forgiveness | laid_down (2p, 2.83 %) · hollow_victory (2p, 3.63 %) · the_beast (2p, 0.50 %) | all three |
 | G03 | G01:hungry_wolf → G02:forgiveness | laid_down (2p, 2.67 %) · hollow_victory (2p, 3.83 %) · the_beast (2p, 0.50 %) | all three |
 | G03 | G01:hungry_wolf → G02:witch_hunt | laid_down (2p, 2.33 %) · hollow_victory (2p, 2.93 %) · the_beast (2p, 0.23 %) | all three |
 | G03 | G01:hungry_wolf → G02:witch_hunt | laid_down (2p, 2.17 %) · hollow_victory (2p, 3.03 %) · the_beast (2p, 0.27 %) | all three |
-| G02 | G01:stones | forgiveness (1p, 4.20 %) · banishment (1p, 0.00 %) · witch_hunt (2p, 0.00 %) | all three |
+| G02 | G01:stones | forgiveness (1p, 3.93 %) · banishment (1p, 0.00 %) · witch_hunt (2p, 0.00 %) | all three |
 | G03 | G01:stones → G02:banishment | laid_down (2p, 1.23 %) · hollow_victory (2p, 1.23 %) · the_beast (2p, 0.00 %) | all three |
 | G03 | G01:stones → G02:forgiveness | laid_down (2p, 1.20 %) · hollow_victory (2p, 1.27 %) · the_beast (2p, 0.00 %) | all three |
 | G03 | G01:stones → G02:forgiveness | laid_down (2p, 1.30 %) · hollow_victory (2p, 1.23 %) · the_beast (2p, 0.00 %) | all three |
 | G03 | G01:stones → G02:witch_hunt | laid_down (2p, 1.20 %) · hollow_victory (2p, 1.27 %) · the_beast (2p, 0.00 %) | all three |
-| G02 | G01:guest | forgiveness (1p, 7.57 %) · banishment (1p, 3.47 %) · witch_hunt (2p, 0.27 %) | all three |
+| G02 | G01:guest | forgiveness (1p, 6.10 %) · banishment (1p, 3.47 %) · witch_hunt (2p, 0.27 %) | all three |
 | G03 | G01:guest → G02:forgiveness | laid_down (2p, 1.20 %) · hollow_victory (2p, 1.50 %) · the_beast (2p, 0.00 %) | all three |
 | G03 | G01:guest → G02:forgiveness | laid_down (2p, 1.30 %) · hollow_victory (2p, 1.50 %) · the_beast (2p, 0.00 %) | all three |
 | G03 | G01:guest → G02:witch_hunt | laid_down (2p, 1.20 %) · hollow_victory (2p, 1.50 %) · the_beast (2p, 0.00 %) | all three |
 | G03 | G01:guest → G02:witch_hunt | laid_down (2p, 1.27 %) · hollow_victory (2p, 1.50 %) · the_beast (2p, 0.00 %) | all three |
 | G03 | G01:guest → G02:banishment | laid_down (2p, 1.23 %) · hollow_victory (2p, 1.47 %) · the_beast (2p, 0.00 %) | all three |
 | G03 | G01:guest → G02:banishment | laid_down (2p, 1.23 %) · hollow_victory (2p, 1.53 %) · the_beast (2p, 0.00 %) | all three |
-| G02 | G01:guest | forgiveness (1p, 8.40 %) · banishment (1p, 3.80 %) · witch_hunt (2p, 0.23 %) | all three |
+| G02 | G01:guest | forgiveness (1p, 4.63 %) · banishment (1p, 3.80 %) · witch_hunt (2p, 0.23 %) | all three |
 | G03 | G01:guest → G02:banishment | laid_down (2p, 1.23 %) · hollow_victory (2p, 1.53 %) · the_beast (2p, 0.00 %) | all three |
 | G03 | G01:guest → G02:banishment | laid_down (2p, 1.27 %) · hollow_victory (2p, 1.47 %) · the_beast (2p, 0.00 %) | all three |
 | G03 | G01:guest → G02:forgiveness | laid_down (2p, 1.23 %) · hollow_victory (2p, 1.53 %) · the_beast (2p, 0.00 %) | all three |

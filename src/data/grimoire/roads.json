@@ -2985,12 +2985,12 @@
     "ending": "forgiveness",
     "board": [
      {
-      "scene": "deep_woods",
+      "scene": "tavern",
       "slots": [
-       "hunter",
-       "whisper:visited_grandma:hunter:",
+       "oliver",
        "rose",
-       "oliver"
+       "redhood",
+       "whisper:asked_the_way:wolf:redhood"
       ]
      }
     ]
@@ -3049,12 +3049,12 @@
     "ending": "forgiveness",
     "board": [
      {
-      "scene": "deep_woods",
+      "scene": "tavern",
       "slots": [
-       "hunter",
-       "whisper:visited_grandma:hunter:",
+       "oliver",
        "rose",
-       "oliver"
+       "redhood",
+       "whisper:asked_the_way:wolf:redhood"
       ]
      }
     ]
@@ -3112,12 +3112,12 @@
     "ending": "forgiveness",
     "board": [
      {
-      "scene": "deep_woods",
+      "scene": "tavern",
       "slots": [
-       "hunter",
-       "whisper:visited_grandma:hunter:",
+       "oliver",
        "rose",
-       "oliver"
+       "redhood",
+       "whisper:asked_the_way:wolf:redhood"
       ]
      }
     ]
@@ -5267,9 +5267,9 @@
      {
       "scene": "cottage",
       "slots": [
-       "redhood",
+       "whisper:asked_the_way:wolf:redhood",
+       "wolf",
        "oliver",
-       "whisper:visited_grandma:redhood:",
        "rose"
       ]
      }
@@ -5326,9 +5326,9 @@
      {
       "scene": "cottage",
       "slots": [
-       "redhood",
+       "whisper:asked_the_way:wolf:redhood",
+       "wolf",
        "oliver",
-       "whisper:visited_grandma:redhood:",
        "rose"
       ]
      }
@@ -5384,9 +5384,9 @@
      {
       "scene": "cottage",
       "slots": [
-       "redhood",
+       "whisper:asked_the_way:wolf:redhood",
+       "wolf",
        "oliver",
-       "whisper:visited_grandma:redhood:",
        "rose"
       ]
      }

@@ -16,8 +16,8 @@ const ev = (type: string, more: Omit<EventPattern, 'type'> = {}): Condition => (
 const not = (c: Condition): Condition => ({ not: c });
 const TALE_NOTES = { tales: ['wolf'] };
 
-/** Facts of the Wolf cycle worth carrying to the village. */
-const CYCLE_FACTS = ['drove_off', 'slew', 'freed_grandma', 'cut_free', 'asked_the_way', 'shared_bread', 'visited_grandma', 'devoured', 'devoured_grandma', 'spared', 'banished'];
+/** What really happened between the Wolf and the others in the woods — the truth the village has to learn to forgive. */
+const CYCLE_FACTS = ['drove_off', 'slew', 'freed_grandma', 'cut_free', 'asked_the_way', 'shared_bread', 'devoured', 'devoured_grandma', 'spared'];
 const knowsEchoTruth = (who: string): Condition => ({ belief: { who, event: { type: CYCLE_FACTS, data: { echo: true } }, is: ['witnessed', 'told'] } });
 const believesLie = (who: string): Condition => ({ belief: { who, event: { type: 'lie' }, is: ['believed_lie'] } });
 
