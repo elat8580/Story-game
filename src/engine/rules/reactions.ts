@@ -89,6 +89,9 @@ export const romanceReactions: Reaction[] = [
   },
 ];
 
+/** Grimoire: a fact someone was told but does not believe does not move them. */
+const isDoubted = (ctx: PanelContext, who: string, fid: string) => !!ctx.world.notes[`doubts:${who}`]?.includes(fid);
+
 export interface ReactionCursor {
   events: number;
   facts: Set<string>;
@@ -104,7 +107,10 @@ export function runReactions(ctx: PanelContext, cur: ReactionCursor, reactions: 
         if (!p.broken && violations.some((v) => v(e, p.from, p.to))) {
           p.broken = true;
           ctx.feel(p.from, 'guilt');
+          const prev = ctx.cause;
+          ctx.cause = e.id;
           ctx.emit('promise_broken', p.from, { target: p.to, witnesses: ctx.witnessesFor(p.from) });
+          ctx.cause = prev;
         }
       }
     }
@@ -116,7 +122,12 @@ export function runReactions(ctx: PanelContext, cur: ReactionCursor, reactions: 
         cur.facts.add(key);
         progressed = true;
         const f = ctx.fact(fid);
-        if (f && !f.data?.erased) for (const r of reactions) r(ctx, who, f);
+        if (f && !f.data?.erased && !isDoubted(ctx, who, fid)) {
+          const prev = ctx.cause;
+          ctx.cause = fid;
+          for (const r of reactions) r(ctx, who, f);
+          ctx.cause = prev;
+        }
       }
     }
     if (!progressed) return;

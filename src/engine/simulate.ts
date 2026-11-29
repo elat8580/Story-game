@@ -2,6 +2,8 @@ import { PanelContext } from './context';
 import { runPanel } from './rules/index';
 import type { Board, ContentDB, LevelDef, SimulationResult, StoryEvent } from './types';
 import { cloneWorld, createInitialWorld } from './world';
+import { isFateToken, parseToken } from './fate/tokens';
+import { wakeFromDream } from './fate/dreams';
 
 /**
  * Re-simulates the whole story from scratch. Called on every board change:
@@ -15,6 +17,11 @@ export function simulate(level: LevelDef, board: Board, db: ContentDB): Simulati
   const panelEvents: StoryEvent[][] = [];
   const skipped: SimulationResult['skipped'] = [];
   let lastPanel = -1;
+  const ink = { total: level.ink ?? 0, spent: 0, dreams: [] as number[], unpaid: [] as { panel: number; token: string }[] };
+  const rumourOk = (token: string) => {
+    const t = parseToken(token);
+    return !!t && (level.rumours ?? []).some((r) => r.type === t.type && r.actor === t.actor && (r.target ?? undefined) === (t.target ?? undefined));
+  };
 
   for (let i = 0; i < board.length; i++) {
     const panel = board[i];
@@ -40,7 +47,23 @@ export function simulate(level: LevelDef, board: Board, db: ContentDB): Simulati
       skipped.push({ panel: i, reason: 'no_actors' });
     } else {
       const ctx = new PanelContext(world, db, i, db.scenes[panel.scene], actors, items, [], initial);
+      // Grimoire: a Dream is paid for first, then Rumours; Whispers are free. Ink runs out in board order.
+      const dreaming = !!panel.dream && ink.spent < ink.total;
+      if (dreaming) {
+        ink.spent++;
+        ink.dreams.push(i);
+      } else if (panel.dream) ink.unpaid.push({ panel: i, token: 'dream' });
+      for (const token of placed.filter(isFateToken)) {
+        if (token.startsWith('whisper:') && parseToken(token)) ctx.whispers.push(token);
+        else if (token.startsWith('rumour:') && rumourOk(token) && ink.spent < ink.total) {
+          ink.spent++;
+          ctx.whispers.push(token);
+        } else ink.unpaid.push({ panel: i, token });
+      }
+      const before = dreaming ? cloneWorld(world) : null;
+      ctx.dream = dreaming;
       runPanel(ctx);
+      if (before) wakeFromDream(world, before, [...actors], ctx.events);
       panelEvents.push(ctx.events);
       snapshots.push(cloneWorld(world));
       lastPanel = i;
@@ -50,5 +73,5 @@ export function simulate(level: LevelDef, board: Board, db: ContentDB): Simulati
     snapshots.push(cloneWorld(world));
   }
 
-  return { board, initial, snapshots, final: world, panelEvents, lastPanel, skipped };
+  return { board, initial, snapshots, final: world, panelEvents, lastPanel, skipped, ...((ink.total > 0 || ink.unpaid.length) && { ink }) };
 }

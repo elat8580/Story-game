@@ -51,7 +51,7 @@ export function App() {
     const lid = 'levelId' in screen ? screen.levelId : undefined;
     const m = screen.name === 'book' ? (screen.mode ?? 'story') : ((lid ? LEVELS_BY_ID[lid]?.mode : undefined) ?? 'story');
     const play = ['book', 'game', 'playback', 'complete'].includes(screen.name);
-    music().setTrack(lid === 'SANDBOX' ? 'sandbox' : play ? m : 'menu');
+    music().setTrack(lid === 'SANDBOX' ? 'sandbox' : play ? (m === 'grimoire' ? 'story' : m) : 'menu');
   }, [screen, ready]);
 
   if (!ready) return <div className="loading" aria-busy="true" />;

@@ -1,3 +1,4 @@
+import { migrateGrimoire, type GrimoireState } from '../game/grimoire/state';
 import type { Board } from '../engine/types';
 import type { Lang } from '../i18n';
 import { kvGet, kvSet } from './db';
@@ -62,6 +63,8 @@ export interface SaveData {
   /** Characters and scenes the player has placed at least once. */
   seenCharacters: string[];
   seenScenes: string[];
+  /** Grimoire of Fate: branches of canon (own schema version, see game/grimoire/state.ts). Absent in older saves. */
+  grimoire?: GrimoireState;
 }
 
 export const SAVE_KEY = 'save-v1';
@@ -129,6 +132,7 @@ function migrate(s: SaveData, lang: Lang): SaveData {
     stats: { ...d.stats, ...s.stats },
     cosmetics: { ...d.cosmetics, ...s.cosmetics, skins: { ...(s.cosmetics?.skins ?? {}) } },
     seen: s.seen ?? [],
+    ...(s.grimoire !== undefined && { grimoire: migrateGrimoire(s.grimoire) }),
   };
 }
 

@@ -16,6 +16,12 @@ export class PanelContext {
   /** Relations as they were when the panel began (before any rule ran). */
   readonly startRel: Record<string, Record<string, { aff: number; trust: number }>>;
   private seq = 0;
+  /** The fact currently being reacted to: events emitted meanwhile are threaded to it. */
+  cause?: string;
+  /** Grimoire: this panel is a Dream — everything emitted is dreamt, not real. */
+  dream = false;
+  /** Grimoire: whisper and rumour tokens placed in this panel (already paid for). */
+  whispers: string[] = [];
 
   constructor(
     readonly world: WorldState,
@@ -110,7 +116,9 @@ export class PanelContext {
         },
       }),
       ...(opts.quiet && { quiet: true }),
+      ...(this.cause !== undefined && { cause: this.cause }),
     };
+    if (this.dream) ev.data = { ...(ev.data ?? {}), dream: true };
     this.events.push(ev);
     this.world.events.push(ev);
     for (const p of [ev.actor, ev.target, ev.other]) {

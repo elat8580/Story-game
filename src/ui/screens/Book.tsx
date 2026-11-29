@@ -41,7 +41,7 @@ export function Book({ mode = 'story' }: { mode?: LevelMode }) {
         </button>
         <h2>{t(`book.title.${mode}`)}</h2>
       </header>
-      {mode !== 'story' && <ModeIntro mode={mode} />}
+      {(mode === 'devil' || mode === 'achievement') && <ModeIntro mode={mode} />}
       {mode !== 'story' && <p className="book-subtitle">{t(mode === 'devil' ? 'devil.subtitle' : 'ach.subtitle')}</p>}
       {groups.map((ch) => {
         const h = head(ch);

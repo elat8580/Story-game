@@ -15,7 +15,7 @@ export interface ProgressView {
   levels: Record<string, { completed: boolean; seals: { written: boolean; unaided: boolean; economy: boolean } } | undefined>;
 }
 
-export const MODE_LEVELS: Record<LevelMode, LevelDef[]> = { story: STORY_LEVELS, devil: DEVIL_LEVELS, achievement: ACHIEVEMENT_LEVELS };
+export const MODE_LEVELS: Record<LevelMode, LevelDef[]> = { story: STORY_LEVELS, devil: DEVIL_LEVELS, achievement: ACHIEVEMENT_LEVELS, grimoire: [] };
 
 const done = (p: ProgressView, id: string) => !!p.levels[id]?.completed;
 export const chapterDone = (p: ProgressView, chapter: number) => STORY_LEVELS.filter((l) => l.chapter === chapter).every((l) => done(p, l.id));

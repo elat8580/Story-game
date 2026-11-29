@@ -196,8 +196,10 @@ export interface ItemDef {
 
 export interface Panel {
   scene: string | null;
-  /** Characters and items placed into the panel, in slot order. */
+  /** Characters and items placed into the panel, in slot order. Grimoire tokens: `whisper:…`, `rumour:…`. */
   slots: (string | null)[];
+  /** Grimoire of Fate: the panel is a Dream (costs one drop of ink). The world wakes unchanged; dreamers remember. */
+  dream?: boolean;
 }
 
 export type Board = Panel[];
@@ -278,6 +280,8 @@ export interface StoryEvent {
   witnesses: string[];
   /** Hidden events are simulated but not shown as captions. */
   quiet?: boolean;
+  /** Id of the fact that caused this event (the thread of fate), when known. */
+  cause?: string;
 }
 
 /**
@@ -315,6 +319,8 @@ export interface WorldState {
   objects: Record<string, string | null>;
   /** Free-form engine memory (letter contents, lie believers, loop counters…). */
   notes: Record<string, string[]>;
+  /** Grimoire: dreamt events — kept apart from what really happened (dreamers remember them in notes `dreams:<id>`). */
+  dreams?: StoryEvent[];
 }
 
 // ---------------------------------------------------------------------------
@@ -376,6 +382,12 @@ export type Condition = CondBase &
     /** Current feelings of a towards b. */
     | { rel: { a: Ref; b: Ref; minAff?: number; maxAff?: number; minTrust?: number; maxTrust?: number } }
     | { same: { a: Ref; b: Ref } }
+    /** Grimoire: the canon ending an earlier tale of the cycle ended with (an Echo). */
+    | { echo: { tale: string; ending: string[] } }
+    /** Grimoire: what a character believes about a fact (saw it, was told and believes it, doubts it, believes a lie). */
+    | { belief: { who: Ref; event: EventPattern; is: ('witnessed' | 'told' | 'doubted' | 'believed_lie')[] } }
+    /** Grimoire: the character remembers a dream matching the pattern. */
+    | { dreamt: { who: Ref; event: EventPattern } }
   );
 
 /**
@@ -417,7 +429,32 @@ export interface InitialSetup {
   contracts?: { signer: string; devil: string; wish: string; beneficiary?: string; clause: ContractClause | null }[];
 }
 
-export type LevelMode = 'story' | 'devil' | 'achievement';
+export type LevelMode = 'story' | 'devil' | 'achievement' | 'grimoire';
+
+/** Grimoire of Fate: three kinds of ending, none of them "the right one". */
+export type EndingTier = 'bright' | 'bitter' | 'twisted';
+
+export interface EndingDef {
+  /** Stable id (saved in the canon). Localised under level.<levelId>.ending.<id>. */
+  id: string;
+  tier: EndingTier;
+  win: Condition;
+}
+
+/** A rumour the player may invent (costs ink): `actor` is accused of `type` against `target`. */
+export interface RumourDef {
+  type: string;
+  actor: string;
+  target?: string;
+}
+
+/** Which parts of the final world of the previous tale flow into this one. */
+export interface EchoSpec {
+  /** Tale whose canon ending feeds this one. */
+  from: string;
+  /** Characters whose state carries over (default: everyone in both casts). */
+  chars?: string[];
+}
 
 export interface LevelDef {
   id: string;
@@ -448,6 +485,16 @@ export interface LevelDef {
   /** The free-play Sandbox: no goal, never "won", not part of any campaign. */
   sandbox?: boolean;
   texts?: Record<string, LevelTexts>;
+  /** Grimoire: drops of ink for Dreams and Rumours (default 0 = none). */
+  ink?: number;
+  /** Grimoire: alternative endings; `win` must equal "any ending reached". */
+  endings?: EndingDef[];
+  /** Grimoire: reference stories per ending id, per canon path of earlier tales ("" = no earlier tale). */
+  endingSolutions?: Record<string, Board[]>;
+  /** Grimoire: rumours the player may invent. */
+  rumours?: RumourDef[];
+  /** Grimoire: memories and relations flowing in from the previous tale. */
+  echo?: EchoSpec;
 }
 
 export interface LevelTexts {
@@ -476,4 +523,6 @@ export interface SimulationResult {
   lastPanel: number;
   /** Panels that were skipped and why (e.g. no scene). */
   skipped: { panel: number; reason: 'empty' | 'no_scene' | 'no_actors' }[];
+  /** Grimoire: ink available / spent, dreaming panels and tokens that could not be paid for. */
+  ink?: { total: number; spent: number; dreams: number[]; unpaid: { panel: number; token: string }[] };
 }

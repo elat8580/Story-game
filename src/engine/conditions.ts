@@ -1,6 +1,7 @@
 import type { Condition, Constraint, EventPattern, LevelDef, Ref, SimulationResult, StoryEvent } from './types';
 import { pairKey, peekRel } from './world';
 import { motivationMet } from './motivation';
+import { gradeOf } from './fate/minds';
 
 type Bindings = Record<string, string>;
 
@@ -141,6 +142,23 @@ export function evaluate(c: Condition, env: EvalEnv, b: Bindings = {}): boolean 
   }
   if ('same' in c) return resolve(c.same.a, b) === resolve(c.same.b, b);
   if ('swapped' in c) return w.chars[resolve(c.swapped.who, b)].flags.includes('swapped') === c.swapped.is;
+  if ('echo' in c) {
+    const canon = env.sim.initial.notes.canon ?? [];
+    return c.echo.ending.some((e) => canon.includes(`${c.echo.tale}:${e}`));
+  }
+  if ('belief' in c) {
+    const who = resolve(c.belief.who, b);
+    return w.events.some((e) => {
+      if (!matchEvent(e, c.belief.event, b, env)) return false;
+      const g = gradeOf(w, who, e);
+      return !!g && c.belief.is.includes(g === 'echo' ? 'witnessed' : g);
+    });
+  }
+  if ('dreamt' in c) {
+    const who = resolve(c.dreamt.who, b);
+    const mem = w.notes[`dreams:${who}`] ?? [];
+    return (w.dreams ?? []).some((e) => mem.includes(e.id) && matchEvent(e, c.dreamt.event, b, env));
+  }
   throw new Error(`Unknown condition ${JSON.stringify(c)}`);
 }
 
