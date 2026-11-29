@@ -59,6 +59,13 @@
      "redhood",
      "wolf"
     ]
+   },
+   {
+    "scene": "deep_woods",
+    "slots": [
+     "redhood",
+     "wolf"
+    ]
    }
   ]
  },
@@ -124,6 +131,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    }
@@ -151,6 +165,13 @@
       "scene": "cottage",
       "slots": [
        "hunter",
+       "redhood",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
        "redhood",
        "wolf"
       ]
@@ -185,6 +206,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    }
@@ -192,12 +220,11 @@
   "ending": "forgiveness",
   "board": [
    {
-    "scene": "cottage",
+    "scene": "tavern",
     "slots": [
-     "hunter",
-     "oliver",
-     "whisper:drove_off:hunter:wolf",
-     "rose"
+     "rose",
+     "redhood",
+     "oliver"
     ]
    }
   ]
@@ -213,6 +240,13 @@
       "scene": "cottage",
       "slots": [
        "hunter",
+       "redhood",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
        "redhood",
        "wolf"
       ]
@@ -267,6 +301,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    },
@@ -314,6 +355,13 @@
       "scene": "cottage",
       "slots": [
        "hunter",
+       "redhood",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
        "redhood",
        "wolf"
       ]
@@ -365,6 +413,13 @@
       "scene": "cottage",
       "slots": [
        "hunter",
+       "redhood",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
        "redhood",
        "wolf"
       ]
@@ -419,6 +474,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    },
@@ -466,6 +528,13 @@
       "scene": "cottage",
       "slots": [
        "hunter",
+       "redhood",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
        "redhood",
        "wolf"
       ]
@@ -517,6 +586,13 @@
       "scene": "cottage",
       "slots": [
        "hunter",
+       "redhood",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
        "redhood",
        "wolf"
       ]
@@ -572,54 +648,10 @@
        "redhood",
        "wolf"
       ]
-     }
-    ]
-   },
-   {
-    "tale": "G02",
-    "ending": "witch_hunt",
-    "board": [
+     },
      {
-      "scene": "tavern",
+      "scene": "deep_woods",
       "slots": [
-       "rumour:shared_bread:redhood:wolf",
-       "hunter",
-       "wolf",
-       "rose"
-      ]
-     }
-    ]
-   }
-  ],
-  "ending": "hollow_victory",
-  "board": [
-   {
-    "scene": "cottage",
-    "slots": [
-     "fenrir",
-     "rose"
-    ]
-   },
-   {
-    "scene": "cottage",
-    "slots": [
-     "hunter",
-     "fenrir"
-    ]
-   }
-  ]
- },
- {
-  "tale": "G03",
-  "canon": [
-   {
-    "tale": "G01",
-    "ending": "hungry_wolf",
-    "board": [
-     {
-      "scene": "cottage",
-      "slots": [
-       "hunter",
        "redhood",
        "wolf"
       ]
@@ -642,6 +674,64 @@
     ]
    }
   ],
+  "ending": "hollow_victory",
+  "board": [
+   {
+    "scene": "cottage",
+    "slots": [
+     "fenrir",
+     "rose"
+    ]
+   },
+   {
+    "scene": "cottage",
+    "slots": [
+     "hunter",
+     "fenrir"
+    ]
+   }
+  ]
+ },
+ {
+  "tale": "G03",
+  "canon": [
+   {
+    "tale": "G01",
+    "ending": "hungry_wolf",
+    "board": [
+     {
+      "scene": "cottage",
+      "slots": [
+       "hunter",
+       "redhood",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
+     }
+    ]
+   },
+   {
+    "tale": "G02",
+    "ending": "witch_hunt",
+    "board": [
+     {
+      "scene": "tavern",
+      "slots": [
+       "rumour:shared_bread:redhood:wolf",
+       "hunter",
+       "wolf",
+       "rose"
+      ]
+     }
+    ]
+   }
+  ],
   "ending": "the_beast",
   "board": [
    {
@@ -672,6 +762,13 @@
       "scene": "cottage",
       "slots": [
        "hunter",
+       "redhood",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
        "redhood",
        "wolf"
       ]
@@ -727,6 +824,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    },
@@ -775,6 +879,13 @@
       "scene": "cottage",
       "slots": [
        "hunter",
+       "redhood",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
        "redhood",
        "wolf"
       ]
@@ -830,6 +941,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    },
@@ -838,12 +956,11 @@
     "ending": "forgiveness",
     "board": [
      {
-      "scene": "cottage",
+      "scene": "tavern",
       "slots": [
-       "hunter",
-       "oliver",
-       "whisper:drove_off:hunter:wolf",
-       "rose"
+       "rose",
+       "redhood",
+       "oliver"
       ]
      }
     ]
@@ -882,6 +999,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    },
@@ -890,12 +1014,11 @@
     "ending": "forgiveness",
     "board": [
      {
-      "scene": "cottage",
+      "scene": "tavern",
       "slots": [
-       "hunter",
-       "oliver",
-       "whisper:drove_off:hunter:wolf",
-       "rose"
+       "rose",
+       "redhood",
+       "oliver"
       ]
      }
     ]
@@ -933,6 +1056,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    },
@@ -941,12 +1071,11 @@
     "ending": "forgiveness",
     "board": [
      {
-      "scene": "cottage",
+      "scene": "tavern",
       "slots": [
-       "hunter",
-       "oliver",
-       "whisper:drove_off:hunter:wolf",
-       "rose"
+       "rose",
+       "redhood",
+       "oliver"
       ]
      }
     ]
@@ -985,6 +1114,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    },
@@ -995,10 +1131,10 @@
      {
       "scene": "cottage",
       "slots": [
+       "hunter",
        "oliver",
-       "rose",
        "whisper:drove_off:hunter:wolf",
-       "redhood"
+       "rose"
       ]
      }
     ]
@@ -1037,6 +1173,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    },
@@ -1047,10 +1190,10 @@
      {
       "scene": "cottage",
       "slots": [
+       "hunter",
        "oliver",
-       "rose",
        "whisper:drove_off:hunter:wolf",
-       "redhood"
+       "rose"
       ]
      }
     ]
@@ -1088,6 +1231,13 @@
        "redhood",
        "wolf"
       ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
      }
     ]
    },
@@ -1098,10 +1248,10 @@
      {
       "scene": "cottage",
       "slots": [
+       "hunter",
        "oliver",
-       "rose",
        "whisper:drove_off:hunter:wolf",
-       "redhood"
+       "rose"
       ]
      }
     ]
@@ -1136,9 +1286,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1166,9 +1323,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1177,12 +1341,11 @@
   "ending": "forgiveness",
   "board": [
    {
-    "scene": "cottage",
+    "scene": "tavern",
     "slots": [
-     "hunter",
-     "oliver",
-     "whisper:drove_off:hunter:wolf",
-     "rose"
+     "rose",
+     "redhood",
+     "oliver"
     ]
    }
   ]
@@ -1197,9 +1360,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1228,9 +1398,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1279,9 +1456,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1329,9 +1513,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1380,9 +1571,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1431,9 +1629,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1481,9 +1686,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1532,9 +1744,189 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
+     }
+    ]
+   },
+   {
+    "tale": "G02",
+    "ending": "forgiveness",
+    "board": [
+     {
+      "scene": "tavern",
+      "slots": [
+       "rose",
+       "redhood",
+       "oliver"
+      ]
+     }
+    ]
+   }
+  ],
+  "ending": "laid_down",
+  "board": [
+   {
+    "scene": "deep_woods",
+    "slots": [
+     "hunter",
+     "fenrir"
+    ],
+    "dream": true
+   },
+   {
+    "scene": "deep_woods",
+    "slots": [
+     "hunter",
+     "fenrir"
+    ]
+   }
+  ]
+ },
+ {
+  "tale": "G03",
+  "canon": [
+   {
+    "tale": "G01",
+    "ending": "hungry_wolf",
+    "board": [
+     {
+      "scene": "cottage",
+      "slots": [
+       "redhood",
+       "hunter",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
+     }
+    ]
+   },
+   {
+    "tale": "G02",
+    "ending": "forgiveness",
+    "board": [
+     {
+      "scene": "tavern",
+      "slots": [
+       "rose",
+       "redhood",
+       "oliver"
+      ]
+     }
+    ]
+   }
+  ],
+  "ending": "hollow_victory",
+  "board": [
+   {
+    "scene": "cottage",
+    "slots": [
+     "fenrir",
+     "rose"
+    ]
+   },
+   {
+    "scene": "cottage",
+    "slots": [
+     "hunter",
+     "fenrir"
+    ]
+   }
+  ]
+ },
+ {
+  "tale": "G03",
+  "canon": [
+   {
+    "tale": "G01",
+    "ending": "hungry_wolf",
+    "board": [
+     {
+      "scene": "cottage",
+      "slots": [
+       "redhood",
+       "hunter",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
+      ]
+     }
+    ]
+   },
+   {
+    "tale": "G02",
+    "ending": "forgiveness",
+    "board": [
+     {
+      "scene": "tavern",
+      "slots": [
+       "rose",
+       "redhood",
+       "oliver"
+      ]
+     }
+    ]
+   }
+  ],
+  "ending": "the_beast",
+  "board": [
+   {
+    "scene": "village",
+    "slots": [
+     "rose",
+     "hunter",
+     "rumour:devoured:fenrir:"
+    ]
+   },
+   {
+    "scene": "deep_woods",
+    "slots": [
+     "hunter",
+     "fenrir"
+    ]
+   }
+  ]
+ },
+ {
+  "tale": "G03",
+  "canon": [
+   {
+    "tale": "G01",
+    "ending": "hungry_wolf",
+    "board": [
+     {
+      "scene": "cottage",
+      "slots": [
+       "redhood",
+       "hunter",
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1584,9 +1976,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1635,9 +2034,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1687,164 +2093,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
       ]
-     }
-    ]
-   },
-   {
-    "tale": "G02",
-    "ending": "forgiveness",
-    "board": [
+     },
      {
-      "scene": "cottage",
+      "scene": "deep_woods",
       "slots": [
-       "oliver",
-       "rose",
-       "whisper:drove_off:hunter:wolf",
-       "redhood"
-      ]
-     }
-    ]
-   }
-  ],
-  "ending": "laid_down",
-  "board": [
-   {
-    "scene": "deep_woods",
-    "slots": [
-     "hunter",
-     "fenrir"
-    ],
-    "dream": true
-   },
-   {
-    "scene": "deep_woods",
-    "slots": [
-     "hunter",
-     "fenrir"
-    ]
-   }
-  ]
- },
- {
-  "tale": "G03",
-  "canon": [
-   {
-    "tale": "G01",
-    "ending": "hungry_wolf",
-    "board": [
-     {
-      "scene": "cottage",
-      "slots": [
-       "hunter",
-       "wolf",
-       "redhood"
-      ]
-     }
-    ]
-   },
-   {
-    "tale": "G02",
-    "ending": "forgiveness",
-    "board": [
-     {
-      "scene": "cottage",
-      "slots": [
-       "oliver",
-       "rose",
-       "whisper:drove_off:hunter:wolf",
-       "redhood"
-      ]
-     }
-    ]
-   }
-  ],
-  "ending": "hollow_victory",
-  "board": [
-   {
-    "scene": "cottage",
-    "slots": [
-     "fenrir",
-     "rose"
-    ]
-   },
-   {
-    "scene": "cottage",
-    "slots": [
-     "hunter",
-     "fenrir"
-    ]
-   }
-  ]
- },
- {
-  "tale": "G03",
-  "canon": [
-   {
-    "tale": "G01",
-    "ending": "hungry_wolf",
-    "board": [
-     {
-      "scene": "cottage",
-      "slots": [
-       "hunter",
-       "wolf",
-       "redhood"
-      ]
-     }
-    ]
-   },
-   {
-    "tale": "G02",
-    "ending": "forgiveness",
-    "board": [
-     {
-      "scene": "cottage",
-      "slots": [
-       "oliver",
-       "rose",
-       "whisper:drove_off:hunter:wolf",
-       "redhood"
-      ]
-     }
-    ]
-   }
-  ],
-  "ending": "the_beast",
-  "board": [
-   {
-    "scene": "village",
-    "slots": [
-     "rose",
-     "hunter",
-     "rumour:devoured:fenrir:"
-    ]
-   },
-   {
-    "scene": "deep_woods",
-    "slots": [
-     "hunter",
-     "fenrir"
-    ]
-   }
-  ]
- },
- {
-  "tale": "G03",
-  "canon": [
-   {
-    "tale": "G01",
-    "ending": "hungry_wolf",
-    "board": [
-     {
-      "scene": "cottage",
-      "slots": [
-       "hunter",
-       "wolf",
-       "redhood"
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1894,9 +2152,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1945,9 +2210,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -1997,9 +2269,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -2049,9 +2328,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]
@@ -2100,9 +2386,16 @@
      {
       "scene": "cottage",
       "slots": [
+       "redhood",
        "hunter",
-       "wolf",
-       "redhood"
+       "wolf"
+      ]
+     },
+     {
+      "scene": "deep_woods",
+      "slots": [
+       "redhood",
+       "wolf"
       ]
      }
     ]

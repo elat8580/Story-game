@@ -117,8 +117,9 @@ function hunt(ctx: PanelContext): boolean {
   for (const b of beasts) {
     if (!ctx.world.chars[b].alive) continue;
     confront(ctx, hunter, b);
-    // Driven off where people live = driven out of the village.
-    if (social && ctx.world.chars[b].alive && hasFlag(ctx, b, 'wary') && !hasFlag(ctx, b, 'exiled') && ctx.events.some((e) => e.type === 'drove_off' && e.target === b)) {
+    // Driven off where people live — and someone there fears or hates the beast = driven out of the village.
+    const demanded = ctx.awake().some((x) => x !== hunter && x !== b && !ctx.has(x, 'beastly') && ctx.rel(x, b).aff <= -2);
+    if (social && demanded && ctx.world.chars[b].alive && hasFlag(ctx, b, 'wary') && !hasFlag(ctx, b, 'exiled') && ctx.events.some((e) => e.type === 'drove_off' && e.target === b)) {
       addUnique(flags(ctx, b), 'exiled');
       ctx.emit('banished', hunter, { target: b });
     }

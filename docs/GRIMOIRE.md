@@ -92,3 +92,14 @@ Whispers/Dreams, share of non-first endings, replays for another ending, quits p
 echoed lie, undo/redo/reload determinism), `tests/grimoire-state.test.ts` (branches, migration, Echo resolution),
 `tests/grimoire-content.test.ts` (every road, exclusivity, no dead ends, distinct consequences) and the browser test
 `tests/e2e/grimoire.cjs` (whole cycle with Whispers, Rumours and a Dream, fork, switch, reload).
+
+## Known items for the playtest (not claims of readiness)
+- Accidental-ending risk (share of random stories that reach an ending, `docs/GRIMOIRE_AUDIT.md`): the Prologue is
+  meant to be easy (Bright 57 %); in Tale II, if the hungry Wolf survived Tale I, bringing him to the village with the
+  Hunter and a villager banishes him at once (≈ 20 %) — a plausible consequence of that branch, to be confirmed or
+  tightened after playtests. All other endings are reached by fewer than 9 % of random stories.
+- Several Tale II endings need only one panel (but four well-chosen pieces, including the right card and teller).
+- Raster art for Little Red, the Wolf, the Hunter, the deep woods and the cottage is specified but not delivered;
+  music for the campaign reuses the story track.
+- The 130 Classic levels have not yet been moved under a "Classic Tales" menu (by decision: only after the new
+  campaign is approved).

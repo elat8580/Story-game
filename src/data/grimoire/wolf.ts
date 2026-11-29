@@ -73,14 +73,15 @@ export const WOLF_I = tale({
     {
       id: 'hungry_wolf',
       tier: 'bright',
-      win: { all: [ev('visited_grandma', { actor: 'redhood' }), { flag: { who: 'wolf', flag: 'wary' } }, { alive: { who: 'wolf', is: true } }, not(ev('devoured')), not(ev('devoured_grandma')), not(ev('shared_bread'))] },
+      // The Wolf really was a threat (he learned the way) — and still Grandmother is visited, nobody swallowed, the Wolf driven off alive.
+      win: { all: [ev('asked_the_way'), ev('visited_grandma', { actor: 'redhood' }), { flag: { who: 'wolf', flag: 'wary' } }, { alive: { who: 'wolf', is: true } }, not(ev('devoured')), not(ev('devoured_grandma')), not(ev('shared_bread'))] },
     },
     { id: 'stones', tier: 'bitter', win: { all: [ev('slew', { target: 'wolf' }), ev('freed_grandma')] } },
     { id: 'guest', tier: 'twisted', win: ev('shared_bread', { actor: 'wolf' }) },
   ],
-  parPanels: 2,
+  parPanels: 3,
   endingSolutions: {
-    hungry_wolf: [B(P('deep_woods', 'wolf', 'hunter'), P('cottage', 'redhood')), B(P('cottage', 'redhood', 'hunter', 'wolf'))],
+    hungry_wolf: [B(P('deep_woods', 'wolf', 'redhood'), P('deep_woods', 'wolf', 'hunter'), P('cottage', 'redhood')), B(P('deep_woods', 'redhood', 'wolf'), P('cottage', 'hunter', 'wolf'), P('cottage', 'redhood'))],
     stones: [B(P('deep_woods', 'wolf', 'redhood'), P('cottage', 'wolf'), P('cottage', 'hunter', 'wolf'))],
     guest: [B(P('deep_woods', 'wolf', 'redhood'), P('cottage', 'redhood', 'wolf'))],
   },
