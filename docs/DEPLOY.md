@@ -65,3 +65,24 @@ a sub-folder, or inside Capacitor (`npx cap add ios|android` → `webDir: dist`)
 - Feedback: Chronicle → *Playtest feedback*. Answers and the opt-in statistics stay on the device; *Export* downloads
   `twisted-tales-feedback.json`, which the tester sends back by hand. Nothing is ever uploaded.
 - Verified by `tests/e2e/playtest.cjs` on a Pixel 7 (touch) and a 1280×800 desktop.
+
+## Nasazení krok za krokem (Vercel, pro playtest)
+1. **Kód na GitHubu:** větev `claude/grimoire-of-fate` je pushnutá. Pro produkční adresu ji slouč do hlavní větve,
+   nebo v Vercelu nastav jako Production Branch přímo ji.
+2. **Vercel → Add New → Project → Import Git Repository** → vyber `Story-game`.
+3. **Nastavení nech prázdné:** Vercel načte `vercel.json` (Vite, `npm ci`, `npm run build`, výstup `dist`).
+   Root Directory = kořen repozitáře. Proměnné prostředí nejsou potřeba.
+4. **Deploy.** První build trvá zhruba 1 minutu. Každý další push se nasadí automaticky; ostatní větve dostanou Preview URL.
+5. **Kontrola po nasazení** (2 minuty):
+   - `https://<adresa>/` — menu: Pokračovat · Grimoár osudu · Klasické pohádky · Sandbox · Kronika · Nastavení.
+   - `https://<adresa>/?playtest` — otevře Grimoár a jednou se zeptá na souhlas se statistikami.
+   - Rozehraj prolog, obnov stránku: rozepsaný panel zůstane.
+   - Ve vývojářských nástrojích prohlížeče (Application → Service Workers) je aktivní `sw.js`; po zapnutí offline
+     se hra znovu načte.
+6. **Odkazy pro testery:** `?playtest` (doporučeno), `?grimoire`, `?tale=G01`. Zpětnou vazbu exportují v Kronice →
+   *Zpětná vazba z playtestu* a soubor `twisted-tales-feedback.json` pošlou ručně. Nic se neodesílá automaticky.
+7. **Aktualizace hry u testerů:** service worker se aktualizuje sám (`registerType: autoUpdate`). `sw.js` a
+   `index.html` se nekešují, otisknuté soubory v `/assets/` ano (rok, immutable).
+
+Místní ověření stejného buildu: `npm ci && npm run build && npx vite preview --port 4173 & npm run e2e`
+(7 sad včetně `qa.cjs`: výkon, paměť, offline, ukládání, přístupnost).

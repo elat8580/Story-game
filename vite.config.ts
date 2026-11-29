@@ -7,6 +7,7 @@ import { execSync } from 'node:child_process';
 
 /** Build id shown in exported playtest feedback (git commit, or "dev"). */
 const BUILD = (() => {
+  if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7);
   try {
     return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
   } catch {

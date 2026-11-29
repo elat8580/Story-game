@@ -419,8 +419,7 @@ export const Portrait = memo(function Portrait({ def, emotion = 'neutral', size 
       width={size}
       height={size * 1.4}
       className={`portrait emo-${emotion} idle-${idleStyle(def)}`}
-      role="img"
-      aria-label={title}
+      {...(title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })}
       style={{ opacity: s.translucent ? 0.82 : 1, overflow: 'visible' }}
     >
       <ellipse cx={50} cy={137} rx={w + 10} ry={3} fill="#000" opacity={0.18} />

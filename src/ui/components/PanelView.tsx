@@ -152,7 +152,7 @@ export const PanelView = memo(function PanelView({
     <div
       className={`panel ${over ? 'over' : ''} ${scene ? '' : 'no-scene'} ${dream ? 'is-dream' : ''} ${panel.dream && !dream ? 'dream-unpaid' : ''}`}
       data-drop-panel={index}
-      role={interactive ? 'button' : undefined}
+      role={interactive ? 'group' : undefined}
       tabIndex={interactive ? 0 : undefined}
       aria-label={t('a11y.panel', { n: index + 1 })}
       onClick={() => onTapPanel?.(index)}

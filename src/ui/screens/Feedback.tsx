@@ -74,8 +74,8 @@ export function Feedback() {
       {choice('confusing', t('feedback.q.confusing'), [...mech])}
       {choice('device', t('feedback.q.device'), ['phone', 'tablet', 'desktop'])}
       <fieldset className="fb-q">
-        <legend>{t('feedback.q.comment')}</legend>
-        <textarea className="fb-comment" maxLength={2000} rows={4} value={f.comment} onChange={(e) => upd('comment', e.target.value)} />
+        <legend id="fb-comment-label">{t('feedback.q.comment')}</legend>
+        <textarea aria-labelledby="fb-comment-label" className="fb-comment" maxLength={2000} rows={4} value={f.comment} onChange={(e) => upd('comment', e.target.value)} />
       </fieldset>
       <label className="fb-stats">
         <input type="checkbox" checked={playtest} onChange={(e) => setSetting('playtest', e.target.checked)} /> {t('feedback.include_stats')}

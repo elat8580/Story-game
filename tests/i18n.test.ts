@@ -64,3 +64,11 @@ describe('every event that actually happens in a reference story is presentable'
     expect(seen.size).toBeGreaterThan(80);
   });
 });
+
+describe('Czech and English say the same things', () => {
+  it('every text uses the same placeholders in both languages', () => {
+    const ph = (s: string) => [...new Set(s.match(/\{\w+\}/g) ?? [])].sort().join(',');
+    const bad = Object.keys(LOCALES.en).filter((k) => ph(LOCALES.en[k]) !== ph(LOCALES.cs[k]));
+    expect(bad).toEqual([]);
+  });
+});
