@@ -36,7 +36,7 @@ a to několika zásadně odlišnými způsoby (kap. 5).
 ## 2. Kombinace mechanik (prověření potenciálu)
 
 Hlavní princip pozdějších hádanek: **jedna mechanika připraví stav, jiná ho využije**. Všechny kombinace níže stojí
-na existujících pravidlech. Ty, které jsou už teď ověřené v testech (`tests/fate.test.ts`), jsou označené ✓.
+na existujících pravidlech. Ty, které jsou už teď ověřené v testech (`tests/fate.test.ts`, `tests/grimoire-combinations.test.ts`, přímo na cyklu Vlk), jsou označené ✓.
 
 | Kombinace | Jak vznikne z existujících pravidel | Typ hádanky, který umožní |
 |---|---|---|
