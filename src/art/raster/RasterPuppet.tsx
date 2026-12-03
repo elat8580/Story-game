@@ -1,3 +1,5 @@
+import { safePose } from '../specialRigs';
+import { DragonPuppet } from './DragonPuppet';
 /**
  * Raster rig renderer: assembles imported painted layers (torso, arms, hands,
  * legs or skirt, face per emotion, back hair, cape) into a posed character.
@@ -42,6 +44,8 @@ export interface RasterPuppetProps {
 }
 
 export const RasterPuppet = memo(function RasterPuppet({ rig, emotion = 'neutral', pose = 'stand', facing = 'right', holding = null, crop = 'full', height, title, showPivots, resolve = (f) => layerUrl(rig.id, f) }: RasterPuppetProps) {
+  if(rig.id==='ember') return <DragonPuppet rig={rig} emotion={emotion} pose={pose} facing={facing} crop={crop} height={height} title={title} resolve={resolve} />;
+  pose = safePose(rig.id, pose);
   const p = POSES[pose];
   const cal = rig.calibration;
   const drop = p.drop * U;
@@ -120,11 +124,13 @@ export const RasterPuppet = memo(function RasterPuppet({ rig, emotion = 'neutral
     const thigh = layer('thigh', 'hip', pt, { dim: far });
     const knee = pivotOf(thigh, 'knee', add(pt, [0, 280]));
     const shin = layer('shin', 'knee', knee, { dim: far });
+    const paw = layer('hind_paw','hock',pivotOf(shin,'hock',add(knee,[0,270])),{dim:far});
     return (
       <g className="pp-joint" style={{ transform: `rotate(${l.t}deg)`, transformOrigin: `${pt[0]}px ${pt[1]}px` }}>
         {thigh?.node}
         <g className="pp-joint" style={{ transform: `rotate(${l.s}deg)`, transformOrigin: `${knee[0]}px ${knee[1]}px` }}>
           {shin?.node}
+          {paw?.node}
         </g>
       </g>
     );
@@ -142,6 +148,14 @@ export const RasterPuppet = memo(function RasterPuppet({ rig, emotion = 'neutral
   const crown: P = face ? [headAt[0], headAt[1] - face.neck[1] * hs + 30] : add(headAt, [0, -280]);
   const hair = layer('hair_back', 'crown', crown);
   const cape = layer('cape_back', 'neck', neck);
+  const tail = layer('tail','root',hip);
+  const wingRoot=add(neck,[-20,110]);
+  const wingFar=layer('wing_far','root',wingRoot,{dim:true});
+  const wingNear=layer('wing_near','root',wingRoot);
+  const wingAngle=['cast','protect','celebrate'].includes(pose)?-28:pose==='flee'?-14:8;
+  const braid=layer('braid_front','crown',add(headAt,[55,-80]));
+  const joint=(node:ReactNode,at:P,angle:number)=><g className="pp-joint" style={{transform:`rotate(${angle}deg)`,transformOrigin:`${at[0]}px ${at[1]}px`}}>{node}</g>;
+
   const torsoLayer = layer('torso', anchorName, hip);
   const accessory = torso?.pivots.anchor ? layer('accessory', 'anchor', rel('anchor', [0, 0])) : layer('accessory', 'anchor', add(neck, [60, 140]));
   const skirtName = rig.body === 'gowned' ? (pose === 'kneel_propose' ? 'skirt_kneel' : pose === 'dance' || pose === 'flee' ? 'skirt_flare' : 'skirt_stand') : null;
@@ -166,7 +180,8 @@ export const RasterPuppet = memo(function RasterPuppet({ rig, emotion = 'neutral
         <g style={{ transform: `scale(${scale})`, transformOrigin: `${RIG_SPACE.ground[0]}px ${RIG_SPACE.ground[1]}px` }}>
           <ellipse cx={RIG_SPACE.ground[0]} cy={RIG_SPACE.ground[1] - 4} rx={rig.body === 'gowned' ? 250 : 170} ry={24} fill="#000" opacity={0.22} />
           <g className="pp-body">
-            {cape?.node}
+            {tail && joint(tail.node,hip,pose==='kneel_propose'?48:pose==='cower'?25:pose==='flee'?-18:pose==='argue'?12:0)}
+            {rig.id!=='redhood' && cape?.node}
             {rig.body === 'trousered' && leg(p.legs[1], HIP_FAR, true)}
             {rig.body === 'trousered' && leg(p.legs[0], HIP_NEAR, false)}
             {skirt?.node}
@@ -174,11 +189,15 @@ export const RasterPuppet = memo(function RasterPuppet({ rig, emotion = 'neutral
               <g className="pp-joint" style={{ transform: `rotate(${tilt}deg)`, transformOrigin: `${headAt[0]}px ${headAt[1]}px` }}>
                 {hair?.node}
               </g>
+              {wingFar && joint(wingFar.node,wingRoot,-wingAngle)}
+              {rig.id==='redhood' && cape?.node}
+              {wingNear && joint(wingNear.node,wingRoot,wingAngle)}
               {arm(farArm, shFar, true, pose === 'wed' ? holding : null)}
               {torsoLayer?.node}
               {accessory?.node}
               <g className="pp-joint pp-head" style={{ transform: `rotate(${tilt}deg)`, transformOrigin: `${headAt[0]}px ${headAt[1]}px` }}>
                 {faceImg(face)}
+                {braid?.node}
                 {blink && emotion !== 'sadness' && faceImg(blink, 'rr-blink')}
               </g>
               {arm(near, shNear, false, pose === 'wed' ? null : holding)}
