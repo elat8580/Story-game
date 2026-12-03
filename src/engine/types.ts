@@ -435,6 +435,30 @@ export interface InitialSetup {
   contracts?: { signer: string; devil: string; wish: string; beneficiary?: string; clause: ContractClause | null }[];
 }
 
+/** What it takes to use a path (checked against the characters present in the panel). */
+export type RouteNeed = { kind: 'knowsWay' } | { kind: 'guide' } | { kind: 'tracker' };
+
+/** Directed path (a → b); add the reverse explicitly if it is different. */
+export interface MapEdge {
+  a: string;
+  b: string;
+  needs?: RouteNeed;
+  /** Where the group ends up instead when nobody meets the need (e.g. lost in the thicket). */
+  otherwise?: string;
+}
+
+/** Grimoire: places and paths of a tale. Present = the scene card is a destination, not the place. */
+export interface StoryMap {
+  /** Where characters without a known position are. */
+  start: string;
+  nodes: string[];
+  /** Edges are directed; `{a,b}` without a different `{b,a}` entry is used both ways. */
+  edges: MapEdge[];
+  flee?: { from: string[]; to: string; needs?: RouteNeed; otherwise?: string }[];
+  /** Starting positions that override the start and carried positions. */
+  positions?: Record<string, string>;
+}
+
 export type LevelMode = 'story' | 'devil' | 'achievement' | 'grimoire';
 
 /** Grimoire of Fate: three kinds of ending, none of them "the right one". */
@@ -505,6 +529,8 @@ export interface LevelDef {
   rumours?: RumourDef[];
   /** Grimoire: memories and relations flowing in from the previous tale. */
   echo?: EchoSpec;
+  /** Grimoire: places and paths — the story decides where each panel happens. */
+  map?: StoryMap;
 }
 
 export interface LevelTexts {
@@ -533,6 +559,8 @@ export interface SimulationResult {
   lastPanel: number;
   /** Panels that were skipped and why (e.g. no scene). */
   skipped: { panel: number; reason: 'empty' | 'no_scene' | 'no_actors' }[];
+  /** Grimoire: where each panel really happened (null = skipped), when the level has a map. */
+  locations?: (string | null)[];
   /** Grimoire: ink available / spent, dreaming panels and tokens that could not be paid for. */
   ink?: { total: number; spent: number; dreams: number[]; unpaid: { panel: number; token: string }[] };
 }
