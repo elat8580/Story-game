@@ -162,5 +162,10 @@
 }
 
 /* Story-driven places: the card was the destination, the story decided the place. */
-.panel-scene-name.rerouted { background: #1e1a2b; color: #f3e6cc; border-color: #b48a3c; }
-.panel-scene-name .route-target { opacity: 0.75; text-decoration: line-through; font-weight: 400; }
+.premium .panel .panel-scene-name.rerouted,
+.panel .panel-scene-name.rerouted {
+  background: #1e1a2b; background-image: none; color: #f3e6cc; box-shadow: 0 0 0 1px #b48a3c;
+  max-width: calc(100% - 92px); white-space: normal; line-height: 1.15;
+}
+/* The card the player chose (the destination) sits above the place the story reached. */
+.panel-scene-name .route-target { display: block; font-size: 0.85em; font-weight: 400; color: #c9b27a; text-decoration: line-through; }

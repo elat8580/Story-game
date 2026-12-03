@@ -181,7 +181,7 @@ export const PanelView = memo(function PanelView({
       <div className="panel-num">{index + 1}</div>
       {scene && (
         <div className={`panel-scene-name ${rerouted ? 'rerouted' : ''}`} title={rerouted ? t('game.location_route', { target: t(`scene.${panel.scene}.name`), place: t(`scene.${scene.id}.name`) }) : undefined}>
-          {rerouted && <span className="route-target">{t(`scene.${panel.scene}.name`)} → </span>}
+          {rerouted && <span className="route-target">{t(`scene.${panel.scene}.name`)}</span>}
           {t(`scene.${scene.id}.name`)}
         </div>
       )}
