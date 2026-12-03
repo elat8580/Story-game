@@ -1984,9 +1984,9 @@ Only: a gilded balustrade across the bottom. Everything else fully transparent; 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Throne room: majestic throne, marble columns, red carpet, royal banners, tall windows.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Throne Room: majestic throne, marble columns, red carpet, banners.
+Lighting: one warm key light from the upper left, violet shadows.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
 ```
 
 ### art-source/scenes/throne_room/throne_room_front.png — 1024×1536, transparent
@@ -1995,7 +1995,7 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "throne_room_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: one framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ### art-source/scenes/royal_hall/royal_hall_back.png — 1024×1536
@@ -2004,9 +2004,9 @@ Only: one dark framing element in a bottom corner and one hanging into a top cor
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Royal hall: royal hall.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Royal Hall: bright hall with tapestries and long tables.
+Lighting: one warm key light from the upper left, violet shadows.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
 ```
 
 ### art-source/scenes/royal_hall/royal_hall_front.png — 1024×1536, transparent
@@ -2015,7 +2015,7 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "royal_hall_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: one framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ### art-source/scenes/castle/castle_back.png — 1024×1536
@@ -2044,9 +2044,9 @@ Only: one dark framing element in a bottom corner and one hanging into a top cor
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Secret chamber: secret chamber.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Secret Chamber: hidden room behind a tapestry, candles, maps.
+Lighting: one warm key light from the upper left, violet shadows.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
 ```
 
 ### art-source/scenes/secret_chamber/secret_chamber_front.png — 1024×1536, transparent
@@ -2055,7 +2055,7 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "secret_chamber_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: one framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ### art-source/scenes/library/library_back.png — 1024×1536
@@ -2084,9 +2084,9 @@ Only: one dark framing element in a bottom corner and one hanging into a top cor
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Magic mirror: magic mirror.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Magic Mirror: tall enchanted mirror in a dark room.
+Lighting: one warm key light from the upper left, violet shadows.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
 ```
 
 ### art-source/scenes/magic_mirror/magic_mirror_front.png — 1024×1536, transparent
@@ -2095,7 +2095,7 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "magic_mirror_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: one framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ### art-source/scenes/hall_of_illusions/hall_of_illusions_back.png — 1024×1536
@@ -2104,9 +2104,9 @@ Only: one dark framing element in a bottom corner and one hanging into a top cor
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Hall of illusions: hall of illusions.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Hall of Illusions: endless mirrored hall.
+Lighting: one warm key light from the upper left, violet shadows.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
 ```
 
 ### art-source/scenes/hall_of_illusions/hall_of_illusions_front.png — 1024×1536, transparent
@@ -2115,7 +2115,7 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "hall_of_illusions_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: one framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ### art-source/scenes/garden/garden_back.png — 1024×1536
@@ -2184,9 +2184,9 @@ Only: one dark framing element in a bottom corner and one hanging into a top cor
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Witch hut: witch's cottage interior, books, candles, hanging herbs, potion bottles, glowing crystals.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Witch's Hut: cluttered hut with potions.
+Lighting: one warm key light from the upper left, violet shadows.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
 ```
 
 ### art-source/scenes/witch_hut/witch_hut_front.png — 1024×1536, transparent
@@ -2195,7 +2195,7 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "witch_hut_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: one framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ### art-source/scenes/magic_circle/magic_circle_back.png — 1024×1536
@@ -2224,9 +2224,9 @@ Only: one dark framing element in a bottom corner and one hanging into a top cor
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Cemetery: ancient graveyard, fog, moonlight, stone headstones, twisted trees.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Cemetery: foggy graveyard.
+Lighting: one warm key light from the upper left, violet shadows.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
 ```
 
 ### art-source/scenes/cemetery/cemetery_front.png — 1024×1536, transparent
@@ -2235,7 +2235,7 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "cemetery_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: one framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ### art-source/scenes/funeral/funeral_back.png — 1024×1536
@@ -2344,9 +2344,9 @@ Only: one dark framing element in a bottom corner and one hanging into a top cor
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Hell: monumental gothic infernal hall, dark architecture, red light, smoke, embers.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Hell: gothic infernal hall.
+Lighting: one warm key light from the upper left, violet shadows.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
 ```
 
 ### art-source/scenes/hell/hell_front.png — 1024×1536, transparent
@@ -2355,7 +2355,7 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "hell_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: one framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ### art-source/scenes/devil_contract/devil_contract_back.png — 1024×1536
@@ -2364,9 +2364,9 @@ Only: one dark framing element in a bottom corner and one hanging into a top cor
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Devil contract: devil contract.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Devil's Contract: dark study with a burning contract.
+Lighting: one warm key light from the upper left, violet shadows.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
 ```
 
 ### art-source/scenes/devil_contract/devil_contract_front.png — 1024×1536, transparent
@@ -2375,7 +2375,7 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "devil_contract_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: one framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ### art-source/scenes/time_portal/time_portal_back.png — 1024×1536
@@ -2384,9 +2384,9 @@ Only: one dark framing element in a bottom corner and one hanging into a top cor
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Time portal: time portal.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Time Portal: swirling portal in a clockwork room.
+Lighting: one warm key light from the upper left, violet shadows.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
 ```
 
 ### art-source/scenes/time_portal/time_portal_front.png — 1024×1536, transparent
@@ -2395,7 +2395,7 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "time_portal_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: one framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ### art-source/scenes/alt_reality/alt_reality_back.png — 1024×1536

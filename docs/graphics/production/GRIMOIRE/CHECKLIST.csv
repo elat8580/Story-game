@@ -149,6 +149,12 @@ P0,scene,village,village_back.png,art-source/scenes/village,1024,1536,false,to d
 P0,scene,village,village_front.png,art-source/scenes/village,1024,1536,true,to do
 P0,scene,tavern,tavern_back.png,art-source/scenes/tavern,1024,1536,false,to do
 P0,scene,tavern,tavern_front.png,art-source/scenes/tavern,1024,1536,true,to do
+P0,scene,forest_edge,forest_edge_back.png,art-source/scenes/forest_edge,1024,1536,false,to do
+P0,scene,forest_edge,forest_edge_front.png,art-source/scenes/forest_edge,1024,1536,true,to do
+P0,scene,thicket,thicket_back.png,art-source/scenes/thicket,1024,1536,false,to do
+P0,scene,thicket,thicket_front.png,art-source/scenes/thicket,1024,1536,true,to do
+P0,scene,wolf_den,wolf_den_back.png,art-source/scenes/wolf_den,1024,1536,false,to do
+P0,scene,wolf_den,wolf_den_front.png,art-source/scenes/wolf_den,1024,1536,true,to do
 P1,new scene,royal_crypt,royal_crypt_back.png,art-source/scenes/royal_crypt,1024,1536,false,to do
 P1,new scene,royal_crypt,royal_crypt_front.png,art-source/scenes/royal_crypt,1024,1536,true,to do
 P1,new scene,thorn_maze,thorn_maze_back.png,art-source/scenes/thorn_maze,1024,1536,false,to do

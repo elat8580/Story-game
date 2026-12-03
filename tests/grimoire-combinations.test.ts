@@ -38,7 +38,8 @@ describe('combinations of the Grimoire mechanics (existing rules only)', () => {
 
   it('a false memory: a rumour dreamt leaves hatred without belief (the library has nothing to expose)', () => {
     const lvl = at([GUEST, ['G02', 'forgiveness', [P('tavern', 'rose', 'redhood', 'oliver')]]])('G03');
-    const sim = simulate(lvl, [{ ...P('village', 'rose', 'hunter', 'rumour:devoured:fenrir:'), dream: true }], DB);
+    // Rose walks to the Hunter's lodge; there, in a dream, she tells him the rumour.
+    const sim = simulate(lvl, [{ ...P('forest_edge', 'rose', 'hunter', 'rumour:devoured:fenrir:'), dream: true }], DB);
     expect(sim.final.chars.hunter.rel.fenrir.aff).toBeLessThanOrEqual(-3);
     expect(sim.final.chars.hunter.flags.some((f) => f.startsWith('believes:'))).toBe(false);
     expect(sim.final.events.some((e) => e.type === 'lie')).toBe(false);
@@ -54,13 +55,15 @@ describe('combinations of the Grimoire mechanics (existing rules only)', () => {
 
   it('a dream shapes the next panel: a nightmare of killing stays the hand', () => {
     const lvl = at([GUEST, ['G02', 'forgiveness', [P('tavern', 'rose', 'redhood', 'oliver')]]])('G03');
-    const sim = simulate(lvl, [{ ...P('deep_woods', 'hunter', 'fenrir'), dream: true }, P('deep_woods', 'hunter', 'fenrir')], DB);
+    // The Hunter tracks Fenrir to his den, dreams the hunt, and then meets him for real.
+    const sim = simulate(lvl, [P('wolf_den', 'hunter'), { ...P('wolf_den', 'hunter', 'fenrir'), dream: true }, P('wolf_den', 'hunter', 'fenrir')], DB);
     expect(sim.final.events.some((e) => e.type === 'spared' && e.actor === 'hunter')).toBe(true);
     expect(sim.final.chars.fenrir.alive).toBe(true);
   });
 
   it('a solution that exists only in one branch: a Hunter turned beast is redeemed at the table', () => {
-    const beastRoad: [string, string, Board] = ['G02', 'witch_hunt', [P('tavern', 'oliver', 'rose', 'hunter', 'rumour:devoured:wolf:'), P('village', 'wolf', 'rose', 'hunter')]];
+    // The Hunter comes to the village, believes the rumour at the tavern, and kills the Wolf when it comes out of the woods.
+    const beastRoad: [string, string, Board] = ['G02', 'witch_hunt', [P('village', 'hunter'), P('tavern', 'oliver', 'rose', 'hunter', 'rumour:devoured:wolf:'), P('village', 'wolf'), P('village', 'wolf'), P('village', 'hunter', 'wolf', 'rose')]];
     const HUNGRY: [string, string, Board] = ['G01', 'hungry_wolf', WOLF_I.endingSolutions!.hungry_wolf[0]];
     const g2 = simulate(at([HUNGRY])('G02'), beastRoad[2], DB);
     const hunterIsBeast = g2.final.chars.hunter.flags.includes('monster');
@@ -69,7 +72,8 @@ describe('combinations of the Grimoire mechanics (existing rules only)', () => {
     const init = simulate(lvl, [], DB).initial;
     expect(init.chars.hunter.flags.includes('monster')).toBe(hunterIsBeast);
     if (hunterIsBeast) {
-      const sim = simulate(lvl, [P('cottage', 'rose', 'hunter')], DB);
+      // Rose and the Hunter walk to Grandmother's (he knows the way), where she takes him in.
+      const sim = simulate(lvl, [P('cottage', 'rose', 'hunter'), P('cottage', 'rose', 'hunter'), P('cottage', 'rose', 'hunter')], DB);
       expect(sim.final.chars.hunter.flags).not.toContain('monster');
       expect(sim.final.chars.hunter.flags).toContain('peaceful');
     }

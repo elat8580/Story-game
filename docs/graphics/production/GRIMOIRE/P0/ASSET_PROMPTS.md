@@ -1,4 +1,4 @@
-# P0 — asset prompts (56 files)
+# P0 — asset prompts (62 files)
 
 Needed to finish the Wolf cycle and run the playtest.
 
@@ -423,9 +423,9 @@ Only: a wooden fence post in the bottom-left corner and an overhanging leafy bra
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
-Tavern: low-beamed village tavern at night: long wooden tables, barrels, a big fireplace, tankards, hanging lanterns, a stair to the upper floor.
-Lighting: one warm key light from the upper left, cool violet shadows (Grimoire lighting).
-Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (one dark framing element in a bottom corner and one hanging into a top corner, matching the place) — they are a separate layer.
+Tavern: low-beamed village tavern at night: long wooden tables, barrels, a big fireplace, tankards, hanging lanterns.
+Lighting: warm firelight from the left.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (a barrel bottom-right and a hanging lantern top-left) — they are a separate layer.
 ```
 
 ### art-source/scenes/tavern/tavern_front.png — 1024×1536, transparent
@@ -434,7 +434,67 @@ Composition (see "scene_composition_guide.png"): one-point perspective with the 
 Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
 
 FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "tavern_back.png" (attached).
-Only: one dark framing element in a bottom corner and one hanging into a top corner, matching the place. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+Only: a barrel bottom-right and a hanging lantern top-left. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+```
+
+### art-source/scenes/forest_edge/forest_edge_back.png — 1024×1536
+
+```
+Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
+
+GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
+Forest Edge: the last meadow before the forest: the Hunter's small log lodge with antlers over the door, a woodpile, a path disappearing between the first huge trees.
+Lighting: late afternoon, warm on the meadow, cold blue in the trees.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (tall grass and a split-rail fence bottom-left, the first fir branches top-right) — they are a separate layer.
+```
+
+### art-source/scenes/forest_edge/forest_edge_front.png — 1024×1536, transparent
+
+```
+Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
+
+FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "forest_edge_back.png" (attached).
+Only: tall grass and a split-rail fence bottom-left, the first fir branches top-right. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+```
+
+### art-source/scenes/thicket/thicket_back.png — 1024×1536
+
+```
+Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
+
+GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
+Thicket: claustrophobic thicket deep in the forest: brambles, fallen trunks, roots, no path, almost no sky, faint eyes glinting in the dark.
+Lighting: almost dark, one thin moonbeam from the upper left.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (thorny brambles closing in from both bottom corners and branches from the top) — they are a separate layer.
+```
+
+### art-source/scenes/thicket/thicket_front.png — 1024×1536, transparent
+
+```
+Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
+
+FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "thicket_back.png" (attached).
+Only: thorny brambles closing in from both bottom corners and branches from the top. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
+```
+
+### art-source/scenes/wolf_den/wolf_den_back.png — 1024×1536
+
+```
+Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
+
+GAME ENVIRONMENT BACKGROUND, portrait, NO characters, NO people.
+Wolves' Den: a rocky den under the roots of a fallen giant tree: bones, a bed of leaves, a cave mouth, wolf tracks in the mud.
+Lighting: dim green light from above, a cold glow from the cave.
+Composition (see "scene_composition_guide.png"): one-point perspective with the vanishing point slightly above the centre; the floor/ground occupies the lower 40 %; characters will be added later standing with their feet between 88 % and 95 % of the height and their heads around 30–40 % — keep that central zone readable and uncluttered (no objects in front of where characters stand). Important content inside the central 4:5 safe area; edges may be cropped. Do NOT paint the foreground framing elements (a gnarled root arch across the top and a rock bottom-right) — they are a separate layer.
+```
+
+### art-source/scenes/wolf_den/wolf_den_front.png — 1024×1536, transparent
+
+```
+Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.
+
+FOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF). Same scene, palette and lighting as "wolf_den_back.png" (attached).
+Only: a gnarled root arch across the top and a rock bottom-right. Everything else fully transparent; the centre 60 % of the width must stay EMPTY so characters remain visible. Slightly darker and more saturated than the background (it is closer to the viewer).
 ```
 
 ## vfx

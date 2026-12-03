@@ -833,3 +833,8 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; }
 
 /* Touch targets: palette tabs are at least 44 px tall on every device (WCAG 2.5.5). */
 .palette .tab { min-height: 44px; }
+
+/* Safe centring: a board taller than the screen starts at the top and scrolls, instead of
+   spilling its first row above the reachable area (flex centring with overflow). */
+.premium .board { align-items: flex-start; justify-content: flex-start; }
+.premium .board > .board-grid { margin: auto; }

@@ -37,6 +37,8 @@ export function resolveTale(taleId: string, cycle: CycleDef, branch: Pick<Branch
   const sim = simulate(prev, board, db);
   const canon = [...canonPath(branch as Branch, cycle.tales, prevId), `${prevId}:${record.ending}`];
   const echo = worldToInitial(sim.final, base.cast, { chars: base.echo.chars, notes: base.echo.notes, canon });
+  // Where the previous tale left each character (the next tale's map may put some of them elsewhere).
+  if (base.map) for (const c of base.cast) if (sim.final.notes[`at:${c}`]) echo.notes![`at:${c}`] = [...sim.final.notes[`at:${c}`]];
   // What the previous tale did to a character's heart changes what they want now.
   for (const m of base.echo.motivations ?? []) if (base.cast.includes(m.who) && evaluate(m.when, { sim, level: prev })) echo.motivations!.push({ who: m.who, motivation: m.motivation });
   const resolved = withEcho(base, echo);

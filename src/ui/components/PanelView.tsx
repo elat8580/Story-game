@@ -95,6 +95,8 @@ interface Props {
   threads?: number[];
   /** Grimoire: cards in this panel that could not be paid for. */
   unpaid?: string[];
+  /** Grimoire: where the story really took this panel (may differ from the card = the destination). */
+  location?: string | null;
 }
 
 export const PanelView = memo(function PanelView({
@@ -113,11 +115,13 @@ export const PanelView = memo(function PanelView({
   onToggleDream,
   threads,
   unpaid,
+  location,
 }: Props) {
   const t = useT();
   const name = useName();
   const quality = useApp((s) => s.save.settings.quality ?? 'high');
-  const scene = panel.scene ? DB.scenes[panel.scene] : null;
+  const scene = location && DB.scenes[location] ? DB.scenes[location] : panel.scene ? DB.scenes[panel.scene] : null;
+  const rerouted = !!location && !!panel.scene && location !== panel.scene;
   const pieces = panel.slots.filter((s): s is string => !!s);
   const chars = pieces.filter((p) => DB.characters[p]);
   const items = pieces.filter((p) => DB.items[p]);
@@ -175,7 +179,12 @@ export const PanelView = memo(function PanelView({
       )}
       <div className="panel-frame" aria-hidden />
       <div className="panel-num">{index + 1}</div>
-      {scene && <div className="panel-scene-name">{t(`scene.${scene.id}.name`)}</div>}
+      {scene && (
+        <div className={`panel-scene-name ${rerouted ? 'rerouted' : ''}`} title={rerouted ? t('game.location_route', { target: t(`scene.${panel.scene}.name`), place: t(`scene.${scene.id}.name`) }) : undefined}>
+          {rerouted && <span className="route-target">{t(`scene.${panel.scene}.name`)} → </span>}
+          {t(`scene.${scene.id}.name`)}
+        </div>
+      )}
       {items.length > 0 && (
         <div className="prop-tray">
           {items.map((id) => (

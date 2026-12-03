@@ -21,6 +21,7 @@ import {
 } from './production';
 import { ITEM_BRIEFS, SCENE_BRIEFS } from './manifest';
 import { ITEMS, SCENES } from '../data/world';
+import { LATER_LOCATIONS, LOCATIONS } from '../data/locations';
 
 export type Prio = 'P0' | 'P1' | 'P2';
 
@@ -28,13 +29,18 @@ export type Prio = 'P0' | 'P1' | 'P2';
 export const DELIVERED = ['adrian', 'eleanor', 'rose', 'victor'];
 
 export const P0_CHARACTERS = ['redhood', 'wolf', 'hunter', 'rose', 'oliver', 'fenrir', 'hunter_beast'];
-export const P0_SCENES = ['deep_woods', 'cottage', 'village', 'tavern'];
+export const P0_SCENES = ['deep_woods', 'cottage', 'village', 'tavern', 'forest_edge', 'thicket', 'wolf_den'];
 /** Existing scenes the 10-cycle campaign reuses (GRIMOIRE_CAMPAIGN_DESIGN.md §4). */
 const CAMPAIGN_SCENES = ['throne_room', 'royal_hall', 'castle', 'secret_chamber', 'library', 'magic_mirror', 'hall_of_illusions', 'garden', 'ball', 'balcony', 'witch_hut', 'magic_circle', 'cemetery', 'funeral', 'church', 'afterlife_gate', 'heaven', 'abandoned_house', 'hell', 'devil_contract', 'time_portal', 'alt_reality', 'crossroads', 'forest', 'marketplace', 'prison', 'court'];
 const CAMPAIGN_ITEMS = ['ring', 'love_potion', 'sleeping_draught', 'mask', 'letter', 'devils_gift', 'holy_water'];
 
+/** Story locations (src/data/locations.ts) are the source of truth for the places of the campaign. */
+const locationSpec = (id: string): SceneSpec | undefined => {
+  const l = [...LOCATIONS, ...LATER_LOCATIONS].find((x) => x.id === id);
+  return l && { id: l.id, name: l.name.en, brief: l.composition, front: l.front, light: l.light };
+};
 const sceneSpec = (id: string): SceneSpec =>
-  [...GRIMOIRE_SCENE_SPECS, ...S05_SCENES, ...CAMPAIGN_SCENE_SPECS].find((s) => s.id === id) ?? {
+  [...GRIMOIRE_SCENE_SPECS, ...S05_SCENES, ...CAMPAIGN_SCENE_SPECS].find((s) => s.id === id) ?? locationSpec(id) ?? {
     id,
     name: id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()),
     brief: id === 'tavern' ? 'low-beamed village tavern at night: long wooden tables, barrels, a big fireplace, tankards, hanging lanterns, a stair to the upper floor' : (SCENE_BRIEFS[id] ?? id.replace(/_/g, ' ')),

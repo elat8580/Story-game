@@ -9,7 +9,7 @@
     "victor"
   ],
   "totals": {
-    "P0": 56,
+    "P0": 62,
     "P1": 202,
     "P2": 27
   },
@@ -11714,6 +11714,84 @@
       "shipped": true,
       "kind": "scene_front",
       "subject": "tavern",
+      "priority": "P0",
+      "group": "scene",
+      "status": "to do"
+    },
+    {
+      "file": "forest_edge_back.png",
+      "dir": "art-source/scenes/forest_edge",
+      "width": 1024,
+      "height": 1536,
+      "transparent": false,
+      "shipped": true,
+      "kind": "scene_back",
+      "subject": "forest_edge",
+      "priority": "P0",
+      "group": "scene",
+      "status": "to do"
+    },
+    {
+      "file": "forest_edge_front.png",
+      "dir": "art-source/scenes/forest_edge",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "scene_front",
+      "subject": "forest_edge",
+      "priority": "P0",
+      "group": "scene",
+      "status": "to do"
+    },
+    {
+      "file": "thicket_back.png",
+      "dir": "art-source/scenes/thicket",
+      "width": 1024,
+      "height": 1536,
+      "transparent": false,
+      "shipped": true,
+      "kind": "scene_back",
+      "subject": "thicket",
+      "priority": "P0",
+      "group": "scene",
+      "status": "to do"
+    },
+    {
+      "file": "thicket_front.png",
+      "dir": "art-source/scenes/thicket",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "scene_front",
+      "subject": "thicket",
+      "priority": "P0",
+      "group": "scene",
+      "status": "to do"
+    },
+    {
+      "file": "wolf_den_back.png",
+      "dir": "art-source/scenes/wolf_den",
+      "width": 1024,
+      "height": 1536,
+      "transparent": false,
+      "shipped": true,
+      "kind": "scene_back",
+      "subject": "wolf_den",
+      "priority": "P0",
+      "group": "scene",
+      "status": "to do"
+    },
+    {
+      "file": "wolf_den_front.png",
+      "dir": "art-source/scenes/wolf_den",
+      "width": 1024,
+      "height": 1536,
+      "transparent": true,
+      "shipped": true,
+      "kind": "scene_front",
+      "subject": "wolf_den",
       "priority": "P0",
       "group": "scene",
       "status": "to do"

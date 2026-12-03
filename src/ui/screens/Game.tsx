@@ -55,7 +55,7 @@ export function Game({ levelId }: { levelId: string }) {
   }, [levelId]);
 
   const board = g.levelId === levelId ? g.board : [];
-  const sim = useMemo(() => simulate(level, board, DB), [level, board]);
+  const sim = useMemo(() => simulate(level, board, DB, { incremental: true }), [level, board]);
   const won = useMemo(() => !level?.sandbox && isWin({ sim, level }), [sim, level]);
   const broken = useMemo(() => (level?.constraints?.length && sim.lastPanel >= 0 ? brokenConstraints({ sim, level }) : []), [sim, level]);
 
@@ -296,6 +296,7 @@ export function Game({ levelId }: { levelId: string }) {
                 events={visibleEvents(sim.panelEvents[i] ?? [])}
                 allEvents={sim.panelEvents[i] ?? []}
                 skipped={skippedOf(i)}
+                location={sim.locations?.[i]}
                 over={over === i}
                 interactive
                 onTapPanel={onTapPanel}

@@ -559,6 +559,8 @@ export interface SimulationResult {
   lastPanel: number;
   /** Panels that were skipped and why (e.g. no scene). */
   skipped: { panel: number; reason: 'empty' | 'no_scene' | 'no_actors' }[];
+  /** Incremental simulation: index of the first panel that had to be simulated again. */
+  recomputedFrom?: number;
   /** Grimoire: where each panel really happened (null = skipped), when the level has a map. */
   locations?: (string | null)[];
   /** Grimoire: ink available / spent, dreaming panels and tokens that could not be paid for. */
