@@ -44,17 +44,40 @@ function randomPanel(level: LevelDef, prefix: Board): Panel {
 
 /** Designer seed stories, tried first under every canon (cheap, and they document intended routes). */
 const SEEDS: Record<string, Board[]> = {
+  G01: [
+    [{ scene: 'forest_edge', slots: ['redhood'] }, { scene: 'deep_woods', slots: ['redhood', 'wolf'] }, { scene: 'deep_woods', slots: ['hunter', 'wolf'] }, { scene: 'cottage', slots: ['redhood'] }],
+    [{ scene: 'forest_edge', slots: ['redhood'] }, { scene: 'deep_woods', slots: ['redhood', 'wolf'] }, { scene: 'cottage', slots: ['wolf'] }, { scene: 'deep_woods', slots: ['hunter'] }, { scene: 'cottage', slots: ['hunter', 'wolf'] }],
+    [{ scene: 'forest_edge', slots: ['redhood'] }, { scene: 'deep_woods', slots: ['redhood', 'wolf'] }, { scene: 'cottage', slots: ['redhood', 'wolf'] }],
+  ],
   G02: [
+    [{ scene: 'village', slots: ['hunter'] }, { scene: 'tavern', slots: ['oliver', 'rose', 'hunter', 'rumour:shared_bread:redhood:wolf'] }, { scene: 'village', slots: ['oliver', 'redhood', 'whisper:asked_the_way:wolf:redhood'] }, { scene: 'village', slots: ['hunter', 'oliver', 'redhood', 'whisper:asked_the_way:wolf:redhood'] }],
+    [{ scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf', 'hunter'] }, { scene: 'village', slots: ['oliver', 'rose', 'hunter', 'rumour:devoured:wolf:'] }, { scene: 'village', slots: ['wolf', 'rose', 'hunter'] }],
+    [{ scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['hunter', 'wolf', 'rose'] }],
+    [{ scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf', 'redhood', 'rose', 'oliver'] }, { scene: 'village', slots: ['redhood', 'rose', 'oliver', 'whisper:asked_the_way:wolf:redhood'] }],
+    [{ scene: 'village', slots: ['hunter'] }, { scene: 'tavern', slots: ['oliver', 'rose', 'hunter', 'rumour:shared_bread:redhood:wolf'] }, { scene: 'village', slots: ['oliver', 'rose', 'hunter'] }, { scene: 'village', slots: ['redhood', 'oliver', 'hunter', 'whisper:asked_the_way:wolf:redhood'] }],
+    [{ scene: 'village', slots: ['hunter'] }, { scene: 'village', slots: ['hunter', 'rose', 'oliver', 'whisper:slew:hunter:wolf'] }],
+    [{ scene: 'village', slots: ['hunter'] }, { scene: 'village', slots: ['hunter', 'rose', 'oliver', 'whisper:freed_grandma:hunter:wolf'] }],
+    [{ scene: 'village', slots: ['hunter'] }, { scene: 'village', slots: ['redhood', 'oliver', 'hunter', 'whisper:shared_bread:wolf:redhood'] }],
+    [{ scene: 'village', slots: ['hunter'] }, { scene: 'tavern', slots: ['oliver', 'rose', 'hunter', 'rumour:shared_bread:redhood:wolf'] }, { scene: 'village', slots: ['oliver', 'rose', 'hunter'] }, { scene: 'village', slots: ['redhood', 'oliver', 'hunter', 'whisper:shared_bread:wolf:redhood'] }],
+    [{ scene: 'village', slots: ['hunter'] }, { scene: 'village', slots: ['redhood', 'oliver', 'hunter', 'whisper:asked_the_way:wolf:redhood'] }],
     [{ scene: 'village', slots: ['redhood', 'oliver', 'hunter', 'whisper:asked_the_way:wolf:redhood'] }],
     [{ scene: 'village', slots: ['hunter', 'rose', 'oliver', 'whisper:slew:hunter:wolf'] }],
+    [{ scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf', 'hunter', 'rose'] }],
+    [{ scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf', 'hunter', 'rose'] }],
+    [{ scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf', 'redhood', 'rose', 'oliver'] }, { scene: 'village', slots: ['redhood', 'rose', 'oliver', 'whisper:asked_the_way:wolf:redhood'] }],
+    [{ scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf', 'redhood', 'rose', 'oliver'] }, { scene: 'village', slots: ['redhood', 'rose', 'oliver', 'whisper:shared_bread:wolf:redhood'] }],
     [{ scene: 'tavern', slots: ['oliver', 'rose', 'hunter', 'rumour:shared_bread:redhood:wolf'] }, { scene: 'village', slots: ['redhood', 'oliver', 'hunter', 'whisper:asked_the_way:wolf:redhood'] }],
-    [{ scene: 'tavern', slots: ['rose', 'oliver', 'redhood', 'rumour:shared_bread:redhood:wolf'] }, { scene: 'village', slots: ['redhood', 'oliver', 'hunter', 'whisper:asked_the_way:wolf:redhood'] }],
+    [{ scene: 'tavern', slots: ['oliver', 'rose', 'hunter', 'rumour:devoured:wolf:'] }, { scene: 'village', slots: ['wolf'] }, { scene: 'village', slots: ['wolf', 'rose', 'hunter'] }],
   ],
   G03: [
-    [{ scene: 'deep_woods', slots: ['hunter', 'fenrir'], dream: true }, { scene: 'deep_woods', slots: ['hunter', 'fenrir'] }],
-    [{ scene: 'cottage', slots: ['rose', 'hunter'] }, { scene: 'deep_woods', slots: ['hunter', 'fenrir'], dream: true }, { scene: 'deep_woods', slots: ['hunter', 'fenrir'] }],
-    [{ scene: 'cottage', slots: ['fenrir', 'rose'] }, { scene: 'cottage', slots: ['hunter', 'fenrir'] }],
-    [{ scene: 'village', slots: ['rose', 'hunter', 'rumour:devoured:fenrir:'] }, { scene: 'deep_woods', slots: ['hunter', 'fenrir'] }],
+    [{ scene: 'deep_woods', slots: ['rose', 'hunter'] }, { scene: 'deep_woods', slots: ['rose', 'hunter'] }, { scene: 'wolf_den', slots: ['hunter', 'rose'] }, { scene: 'wolf_den', slots: ['fenrir', 'rose'] }, { scene: 'wolf_den', slots: ['hunter', 'fenrir'] }],
+    [{ scene: 'deep_woods', slots: ['rose'] }, { scene: 'deep_woods', slots: ['rose', 'hunter'] }, { scene: 'deep_woods', slots: ['fenrir', 'rose'] }, { scene: 'thicket', slots: ['fenrir', 'rose'] }, { scene: 'thicket', slots: ['hunter', 'fenrir'] }],
+    [{ scene: 'village', slots: ['hunter'] }, { scene: 'village', slots: ['rose', 'hunter', 'rumour:devoured:fenrir:'] }, { scene: 'deep_woods', slots: ['hunter'] }, { scene: 'wolf_den', slots: ['hunter'] }, { scene: 'wolf_den', slots: ['hunter', 'fenrir'] }],
+    [{ scene: 'village', slots: ['hunter'] }, { scene: 'cottage', slots: ['rose', 'hunter'] }, { scene: 'cottage', slots: ['rose', 'hunter'] }, { scene: 'cottage', slots: ['rose', 'hunter'] }, { scene: 'cottage', slots: ['rose', 'hunter'] }],
+    [{ scene: 'wolf_den', slots: ['hunter'] }, { scene: 'wolf_den', slots: ['hunter', 'fenrir'], dream: true }, { scene: 'wolf_den', slots: ['hunter', 'fenrir'] }],
+    [{ scene: 'village', slots: ['rose', 'hunter', 'rumour:devoured:fenrir:'] }, { scene: 'deep_woods', slots: ['hunter'] }, { scene: 'wolf_den', slots: ['hunter'] }, { scene: 'wolf_den', slots: ['hunter', 'fenrir'] }],
+    [{ scene: 'deep_woods', slots: ['rose'] }, { scene: 'deep_woods', slots: ['rose'] }, { scene: 'deep_woods', slots: ['fenrir', 'rose'] }, { scene: 'thicket', slots: ['fenrir', 'rose'] }, { scene: 'deep_woods', slots: ['hunter'] }, { scene: 'thicket', slots: ['hunter', 'fenrir'] }],
+    [{ scene: 'cottage', slots: ['rose', 'hunter'] }, { scene: 'wolf_den', slots: ['hunter'] }, { scene: 'wolf_den', slots: ['hunter', 'fenrir'], dream: true }, { scene: 'wolf_den', slots: ['hunter', 'fenrir'] }],
   ],
 };
 
@@ -109,6 +132,7 @@ function audit(level: LevelDef, canon: Road['canon']) {
     `| ${level.id} | ${label} | ${level.endings!.map((e) => (found[e.id] ? `${e.id} (${found[e.id][0].length}p, ${pct(e.id)} %)` : `~~${e.id}~~`)).join(' · ')} | ${missing.length ? '**' + missing.join(', ') + ' unreachable**' : 'all three'} |`,
   );
   console.log(level.id, label, Object.fromEntries(Object.entries(found).map(([k, v]) => [k, v[0].length])), missing.length ? `MISSING ${missing}` : '');
+  if (missing.length === level.endings!.length) console.log('  NO ENDING under canon boards:', JSON.stringify(canon.map((c) => [c.tale, c.ending, c.board])));
   for (const [ending, boards] of Object.entries(found)) roads.push({ tale: level.id, canon, ending, board: boards[0] });
   return found;
 }

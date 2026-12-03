@@ -33,14 +33,22 @@ export default defineConfig({
         orientation: 'any',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
       },
-      // Painted raster layers (WebP) and the music are precached too, so the whole game plays offline.
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,json,webp,png,ogg,m4a,mp3}'], maximumFileSizeToCacheInBytes: 12 * 1024 * 1024 },
+      // Code, characters and music are precached so the game plays offline. Places (scene art) are NOT:
+      // they are fetched when a panel first shows them and then kept in their own cache.
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,json,webp,png,ogg,m4a,mp3}'],
+        globIgnores: ['**/assets/scenes/**'],
+        maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
+        runtimeCaching: [{ urlPattern: /\/assets\/scenes\//, handler: 'CacheFirst', options: { cacheName: 'scene-art', expiration: { maxEntries: 120 } } }],
+      },
     }),
   ],
   build: {
     chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
+        // Scene art gets its own folder so it can be loaded on demand (see workbox above).
+        assetFileNames: (a) => ((a.originalFileNames ?? []).some((f) => f.includes('assets/art/scenes/')) ? 'assets/scenes/[name]-[hash][extname]' : 'assets/[name]-[hash][extname]'),
         manualChunks: (id) => (id.includes('node_modules/react') || id.includes('node_modules/scheduler') ? 'react' : id.includes('/src/i18n/locales/') ? 'locales' : undefined),
       },
     },

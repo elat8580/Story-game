@@ -37,6 +37,8 @@ export const CHAPTER_7: LevelDef[] = [
     cast: ['rose', 'beast', 'eleanor', 'victor', 'oliver'],
     scenes: ['village', 'forest', 'garden', 'ball', 'library'],
     items: [],
+    // The Beast trusts nobody (he was driven out once): trust has to be earned before love can be returned.
+    initial: { relations: ['rose', 'eleanor', 'oliver', 'victor'].map((x) => ({ a: 'beast', b: x, trust: -2 })) },
     // Beauty and the Beast: love that sees past the monster — and is returned.
     win: {
       exists: {
@@ -45,11 +47,10 @@ export const CHAPTER_7: LevelDef[] = [
       },
       hint: 'hint.beauty_needs_trust',
     },
-    parPanels: 2,
+    parPanels: 3,
     solutions: [
-      [P('village', 'rose', 'beast', 'eleanor'), P('garden', 'beast', 'eleanor')],
-      [P('garden', 'eleanor', 'beast'), P('garden', 'beast', 'eleanor')],
-      [P('village', 'beast', 'eleanor'), P('village', 'beast', 'eleanor'), P('ball', 'eleanor', 'beast')],
+      [P('forest', 'rose', 'beast'), P('village', 'rose', 'beast'), P('garden', 'rose', 'beast')],
+      [P('forest', 'rose', 'beast'), P('forest', 'rose', 'beast'), P('ball', 'rose', 'beast')],
     ],
     counterexamples: [
       [P('garden', 'rose', 'beast'), P('garden', 'rose', 'beast')],
@@ -91,16 +92,18 @@ export const CHAPTER_7: LevelDef[] = [
     cast: ['dracula', 'alice', 'rose', 'eleanor', 'roland'],
     scenes: ['vampire_manor', 'ball', 'garden', 'tavern', 'village', 'cemetery'],
     items: [],
+    // Centuries of torches and stakes: Dracula does not trust the living — until someone keeps him company.
+    initial: { relations: ['alice', 'rose', 'eleanor', 'roland'].map((x) => ({ a: 'dracula', b: x, trust: -1 })) },
     // The vampire's heart is won — and he wins a human heart in return.
     win: {
       exists: { vars: ['y'], where: { all: [HUMAN('$y'), { loves: { a: 'dracula', b: '$y' }, hint: 'hint.vampire_needs_trust' }, { romance: { a: 'dracula', b: '$y', status: ['together', 'engaged', 'married'] }, hint: 'hint.vampire_love_returned' }] } },
       hint: 'hint.vampire_needs_trust',
     },
-    parPanels: 2,
+    parPanels: 3,
     solutions: [
-      [P('vampire_manor', 'dracula', 'eleanor'), P('vampire_manor', 'eleanor', 'dracula')],
-      [P('tavern', 'dracula', 'eleanor'), P('vampire_manor', 'dracula', 'eleanor')],
-      [P('vampire_manor', 'dracula', 'alice'), P('vampire_manor', 'alice', 'dracula'), P('vampire_manor', 'dracula', 'alice')],
+      [P('tavern', 'dracula', 'alice'), P('vampire_manor', 'dracula', 'alice'), P('vampire_manor', 'alice', 'dracula')],
+      [P('tavern', 'dracula', 'eleanor'), P('village', 'dracula', 'eleanor'), P('vampire_manor', 'dracula', 'eleanor'), P('vampire_manor', 'eleanor', 'dracula')],
+      [P('cemetery', 'dracula', 'eleanor', 'roland'), P('tavern', 'dracula', 'alice'), P('vampire_manor', 'dracula', 'alice'), P('vampire_manor', 'eleanor', 'dracula', 'alice')],
     ],
     counterexamples: [
       [P('vampire_manor', 'dracula', 'rose'), P('vampire_manor', 'dracula', 'rose')],
@@ -113,6 +116,8 @@ export const CHAPTER_7: LevelDef[] = [
     cast: ['fenrir', 'rose', 'oliver', 'felix', 'roland'],
     scenes: ['village', 'forest', 'tavern', 'marketplace', 'garden'],
     items: [],
+    // The villagers once hunted his pack: Fenrir resents them, so one good deed is not yet friendship.
+    initial: { relations: ['rose', 'oliver', 'roland'].map((x) => ({ a: 'fenrir', b: x, aff: -3, trust: -2 })) },
     // The feared werewolf proves good — and the people who feared him become his friends.
     win: {
       exists: {
@@ -127,12 +132,10 @@ export const CHAPTER_7: LevelDef[] = [
       },
       hint: 'hint.monster_needs_fear_first',
     },
-    parPanels: 2,
+    parPanels: 3,
     solutions: [
-      [P('village', 'fenrir', 'rose', 'oliver'), P('forest', 'fenrir', 'rose', 'oliver')],
-      [P('village', 'fenrir', 'rose', 'roland'), P('forest', 'fenrir', 'rose', 'roland')],
-      [P('marketplace', 'oliver', 'fenrir', 'felix'), P('forest', 'felix', 'fenrir', 'oliver')],
-      [P('village', 'fenrir', 'rose'), P('forest', 'fenrir', 'rose'), P('tavern', 'fenrir', 'oliver'), P('forest', 'oliver', 'fenrir')],
+      [P('village', 'fenrir', 'rose'), P('forest', 'fenrir', 'rose', 'oliver'), P('tavern', 'fenrir', 'rose', 'oliver')],
+      [P('village', 'fenrir', 'rose'), P('forest', 'fenrir', 'rose'), P('forest', 'fenrir', 'rose', 'felix')],
     ],
     counterexamples: [
       [P('village', 'fenrir', 'rose'), P('forest', 'fenrir', 'rose')],

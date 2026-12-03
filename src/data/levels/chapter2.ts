@@ -117,7 +117,8 @@ export const CHAPTER_2: LevelDef[] = [
     scenes: ['reconciliation', 'garden', 'balcony', 'forest', 'tavern'],
     items: [],
     initial: {
-      relations: [{ a: 'adrian', b: 'rose', aff: -3, trust: -1, love: true, mutual: true }],
+      // A bitter break-up: they still love each other, but neither trusts the other any more.
+      relations: [{ a: 'adrian', b: 'rose', aff: -5, trust: -3, love: true, mutual: true }],
       romances: [{ a: 'adrian', b: 'rose', status: 'broken' }],
     },
     win: {
@@ -128,11 +129,10 @@ export const CHAPTER_2: LevelDef[] = [
         },
       },
     },
-    parPanels: 2,
+    parPanels: 3,
     solutions: [
-      [P('forest', 'adrian', 'rose'), P('garden', 'adrian', 'rose')],
-      [P('reconciliation', 'adrian', 'rose', 'oliver'), P('garden', 'rose', 'adrian')],
-      [P('reconciliation', 'adrian', 'rose', 'oliver'), P('tavern', 'adrian', 'rose'), P('balcony', 'adrian', 'rose')],
+      [P('forest', 'adrian', 'rose'), P('reconciliation', 'adrian', 'rose', 'oliver'), P('garden', 'adrian', 'rose')],
+      [P('forest', 'adrian', 'rose'), P('forest', 'adrian', 'rose'), P('balcony', 'adrian', 'rose')],
     ],
     counterexamples: [
       [P('balcony', 'adrian', 'rose')],

@@ -14,12 +14,12 @@ Covers the whole game: **Grimoire of Fate** (main campaign, 10 cycles; cycle 1 *
 ## Priorities
 | Priority | Files | Meaning |
 |---|---|---|
-| **P0** | 56 | needed to finish the Wolf cycle and run the playtest |
+| **P0** | 62 | needed to finish the Wolf cycle and run the playtest |
 | **P1** | 202 | needed for the 10-cycle main campaign |
 | **P2** | 27 | supplementary art and visual improvements |
 
 Characters: 43 (39 planned characters + 4 canon variants). Already delivered (keep): adrian, eleanor, rose, victor.
-P0 characters: redhood, wolf, hunter, rose, oliver, fenrir, hunter_beast. P0 scenes: deep_woods, cottage, village, tavern.
+P0 characters: redhood, wolf, hunter, rose, oliver, fenrir, hunter_beast. P0 scenes: deep_woods, cottage, village, tavern, forest_edge, thicket, wolf_den.
 
 ## Contents
 - `P0/ASSET_PROMPTS.md`, `P1/ASSET_PROMPTS.md`, `P2/ASSET_PROMPTS.md` — one ready-to-use prompt per file

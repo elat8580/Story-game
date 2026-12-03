@@ -30,6 +30,11 @@ type Rule = { actor?: Effect; target?: Effect; other?: Effect; mood?: SceneMood 
 
 export const EVENT_VISUALS: Record<string, Rule> = {
   // Grimoire of Fate
+  went_astray: { actor: 'sweat', mood: 'danger' },
+  still_lost: { actor: 'sweat', mood: 'danger' },
+  too_far: { actor: 'dust' },
+  fled_to: { actor: 'run' },
+  lost_in_thicket: { actor: 'sweat', mood: 'danger' },
   asked_the_way: { actor: 'aura', target: 'sparkle' },
   walked_together: { actor: 'sparkle', target: 'sparkle', mood: 'peace' },
   shared_bread: { actor: 'shine', target: 'sparkle', mood: 'peace' },

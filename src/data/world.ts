@@ -62,6 +62,9 @@ export const SCENES: SceneDef[] = [
   // Grimoire of Fate — Wolf cycle
   { id: 'deep_woods', rule: 'deep_woods', tags: ['danger', 'monster'], palette: { sky: '#17241c', ground: '#24331f', accent: '#c9a54a' } },
   { id: 'cottage', rule: 'cottage', tags: ['private', 'calm'], palette: { sky: '#3b2a22', ground: '#5a4030', accent: '#e9a94a' } },
+  { id: 'forest_edge', rule: 'forest_edge', tags: ['calm', 'day'], palette: { sky: '#c9b98f', ground: '#6f7f45', accent: '#8a5a32' } },
+  { id: 'thicket', rule: 'thicket', tags: ['danger', 'monster'], palette: { sky: '#0e1610', ground: '#1a2416', accent: '#7f8c6a' } },
+  { id: 'wolf_den', rule: 'wolf_den', tags: ['danger', 'monster', 'private'], palette: { sky: '#1c1f1a', ground: '#3a3328', accent: '#b9a27a' } },
 ];
 
 export const ITEMS: ItemDef[] = [

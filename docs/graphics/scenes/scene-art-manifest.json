@@ -1,0 +1,1262 @@
+{
+  "format": "twisted-tales-scene-art",
+  "version": 1,
+  "renderer": {
+    "layers": "back (opaque) + optional front (transparent); in-game WebP produced by `npm run art:import`",
+    "size": "1024×1536 portrait",
+    "delivery": "PNG, sRGB; front layer transparent or flat #FF00FF",
+    "fallback": "until a file is delivered the game shows the vector backdrop of the same place (see `fallback`)",
+    "loading": "scene images are fetched only when a panel shows that place (not at the main menu, not precached)"
+  },
+  "wolfMap": {
+    "start": "village",
+    "nodes": [
+      "village",
+      "tavern",
+      "forest_edge",
+      "deep_woods",
+      "thicket",
+      "cottage",
+      "wolf_den"
+    ],
+    "edges": [
+      {
+        "a": "village",
+        "b": "tavern"
+      },
+      {
+        "a": "village",
+        "b": "forest_edge"
+      },
+      {
+        "a": "forest_edge",
+        "b": "deep_woods"
+      },
+      {
+        "a": "deep_woods",
+        "b": "cottage",
+        "needs": {
+          "kind": "knowsWay"
+        },
+        "otherwise": "thicket"
+      },
+      {
+        "a": "cottage",
+        "b": "deep_woods"
+      },
+      {
+        "a": "deep_woods",
+        "b": "thicket"
+      },
+      {
+        "a": "thicket",
+        "b": "deep_woods",
+        "needs": {
+          "kind": "guide"
+        }
+      },
+      {
+        "a": "deep_woods",
+        "b": "wolf_den",
+        "needs": {
+          "kind": "tracker"
+        }
+      },
+      {
+        "a": "wolf_den",
+        "b": "deep_woods"
+      }
+    ],
+    "flee": [
+      {
+        "from": [
+          "deep_woods",
+          "wolf_den",
+          "thicket"
+        ],
+        "to": "cottage",
+        "needs": {
+          "kind": "knowsWay"
+        },
+        "otherwise": "thicket"
+      },
+      {
+        "from": [
+          "forest_edge",
+          "village",
+          "tavern"
+        ],
+        "to": "village"
+      },
+      {
+        "from": [
+          "cottage"
+        ],
+        "to": "deep_woods"
+      }
+    ]
+  },
+  "locations": [
+    {
+      "id": "village",
+      "name": {
+        "cs": "Vesnice",
+        "en": "Village"
+      },
+      "chapter": 1,
+      "priority": "P0",
+      "neededNow": true,
+      "implementedInEngine": true,
+      "visit": "Home of Little Red, Rose and Oliver; every tale of the cycle starts here. Reachable from the forest edge and the tavern.",
+      "interactions": "Neighbours build trust; a hunter faces any wild beast that comes here; whom two or more people hate is banished; a banished character cannot enter.",
+      "composition": "small village square at the edge of a dark forest: half-timbered houses with steep roofs, a well, a lane leading towards a line of black firs on the horizon",
+      "foreground": "a wooden fence post bottom-left, an overhanging branch top-right",
+      "light": "pale overcast daylight, the forest beyond darker",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/village/village_back.png",
+          "ingame": "src/assets/art/scenes/village/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/village/village_front.png",
+          "ingame": "src/assets/art/scenes/village/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nVillage: small village square at the edge of a dark forest: half-timbered houses with steep roofs, a well, a lane leading towards a line of black firs on the horizon.\nLighting: pale overcast daylight, the forest beyond darker.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (a wooden fence post bottom-left, an overhanging branch top-right) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"village_back.png\" (attach it).\nOnly: a wooden fence post bottom-left, an overhanging branch top-right. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "tavern",
+      "name": {
+        "cs": "Hospoda",
+        "en": "Tavern"
+      },
+      "chapter": 1,
+      "priority": "P0",
+      "neededNow": true,
+      "implementedInEngine": true,
+      "visit": "Next to the village square.",
+      "interactions": "Ale loosens tongues: enemies brawl, friends toast, and at closing time every notable fact present spreads as gossip (never a secret).",
+      "composition": "low-beamed village tavern at night: long wooden tables, barrels, a big fireplace, tankards, hanging lanterns",
+      "foreground": "a barrel bottom-right and a hanging lantern top-left",
+      "light": "warm firelight from the left",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/tavern/tavern_back.png",
+          "ingame": "src/assets/art/scenes/tavern/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/tavern/tavern_front.png",
+          "ingame": "src/assets/art/scenes/tavern/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nTavern: low-beamed village tavern at night: long wooden tables, barrels, a big fireplace, tankards, hanging lanterns.\nLighting: warm firelight from the left.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (a barrel bottom-right and a hanging lantern top-left) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"tavern_back.png\" (attach it).\nOnly: a barrel bottom-right and a hanging lantern top-left. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "forest_edge",
+      "name": {
+        "cs": "Okraj lesa",
+        "en": "Forest Edge"
+      },
+      "chapter": 1,
+      "priority": "P0",
+      "neededNow": true,
+      "implementedInEngine": false,
+      "visit": "The Hunter's lodge; the only way from the village into the deep woods. Anyone can come here.",
+      "interactions": "Safe ground: beasts do not hunt here, travellers walking together grow closer; a hunter here faces any beast that comes out of the woods.",
+      "composition": "the last meadow before the forest: the Hunter's small log lodge with antlers over the door, a woodpile, a path disappearing between the first huge trees",
+      "foreground": "tall grass and a split-rail fence bottom-left, the first fir branches top-right",
+      "light": "late afternoon, warm on the meadow, cold blue in the trees",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/forest_edge/forest_edge_back.png",
+          "ingame": "src/assets/art/scenes/forest_edge/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/forest_edge/forest_edge_front.png",
+          "ingame": "src/assets/art/scenes/forest_edge/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nForest Edge: the last meadow before the forest: the Hunter's small log lodge with antlers over the door, a woodpile, a path disappearing between the first huge trees.\nLighting: late afternoon, warm on the meadow, cold blue in the trees.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (tall grass and a split-rail fence bottom-left, the first fir branches top-right) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"forest_edge_back.png\" (attach it).\nOnly: tall grass and a split-rail fence bottom-left, the first fir branches top-right. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "deep_woods",
+      "name": {
+        "cs": "Hluboký les",
+        "en": "Deep Woods"
+      },
+      "chapter": 1,
+      "priority": "P0",
+      "neededNow": true,
+      "implementedInEngine": true,
+      "visit": "From the forest edge. The Wolf roams here.",
+      "interactions": "A hunter faces every beast; without one the Wolf sweet-talks the naive (and learns the way), everyone else flees — to the cottage if they know the way, otherwise deeper into the thicket.",
+      "composition": "ancient dark forest at dusk: huge moss-covered oaks and black firs, a narrow path of fallen leaves winding into fog",
+      "foreground": "black fir branches into the top corners, a gnarled root with ferns bottom-left",
+      "light": "cold blue-green dusk with one warm golden shaft from the upper left",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/deep_woods/deep_woods_back.png",
+          "ingame": "src/assets/art/scenes/deep_woods/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/deep_woods/deep_woods_front.png",
+          "ingame": "src/assets/art/scenes/deep_woods/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nDeep Woods: ancient dark forest at dusk: huge moss-covered oaks and black firs, a narrow path of fallen leaves winding into fog.\nLighting: cold blue-green dusk with one warm golden shaft from the upper left.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (black fir branches into the top corners, a gnarled root with ferns bottom-left) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"deep_woods_back.png\" (attach it).\nOnly: black fir branches into the top corners, a gnarled root with ferns bottom-left. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "thicket",
+      "name": {
+        "cs": "Houština",
+        "en": "Thicket"
+      },
+      "chapter": 1,
+      "priority": "P0",
+      "neededNow": true,
+      "implementedInEngine": false,
+      "visit": "Where you end up: going for the cottage without knowing the way, or fleeing in the woods without knowing it. Leaving needs a guide (the Hunter, or someone who knows the way).",
+      "interactions": "The lost are afraid; a beast finds them and swallows one unless a hunter is there; a hunter or someone who knows the way leads them out.",
+      "composition": "claustrophobic thicket deep in the forest: brambles, fallen trunks, roots, no path, almost no sky, faint eyes glinting in the dark",
+      "foreground": "thorny brambles closing in from both bottom corners and branches from the top",
+      "light": "almost dark, one thin moonbeam from the upper left",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/thicket/thicket_back.png",
+          "ingame": "src/assets/art/scenes/thicket/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/thicket/thicket_front.png",
+          "ingame": "src/assets/art/scenes/thicket/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nThicket: claustrophobic thicket deep in the forest: brambles, fallen trunks, roots, no path, almost no sky, faint eyes glinting in the dark.\nLighting: almost dark, one thin moonbeam from the upper left.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (thorny brambles closing in from both bottom corners and branches from the top) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"thicket_back.png\" (attach it).\nOnly: thorny brambles closing in from both bottom corners and branches from the top. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "cottage",
+      "name": {
+        "cs": "Babiččina chaloupka",
+        "en": "Grandmother's Cottage"
+      },
+      "chapter": 1,
+      "priority": "P0",
+      "neededNow": true,
+      "implementedInEngine": true,
+      "visit": "From the deep woods, only for someone who knows the way (Little Red does; the Wolf learns it; others learn it from what they are told).",
+      "interactions": "A beast invited in by someone who trusts it is tamed; a hunter faces beasts; otherwise the beast swallows a visitor — or Grandmother.",
+      "composition": "interior of a small timber cottage at night: a curtained box bed with a patchwork quilt, a stone hearth, a table with bread",
+      "foreground": "dried herbs top-left, a chair back bottom-right",
+      "light": "amber firelight from the left, moonlight from a window on the right",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/cottage/cottage_back.png",
+          "ingame": "src/assets/art/scenes/cottage/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/cottage/cottage_front.png",
+          "ingame": "src/assets/art/scenes/cottage/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nGrandmother's Cottage: interior of a small timber cottage at night: a curtained box bed with a patchwork quilt, a stone hearth, a table with bread.\nLighting: amber firelight from the left, moonlight from a window on the right.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (dried herbs top-left, a chair back bottom-right) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"cottage_back.png\" (attach it).\nOnly: dried herbs top-left, a chair back bottom-right. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "wolf_den",
+      "name": {
+        "cs": "Vlčí doupě",
+        "en": "Wolves' Den"
+      },
+      "chapter": 1,
+      "priority": "P0",
+      "neededNow": true,
+      "implementedInEngine": false,
+      "visit": "Deep in the woods; only a tracker (the Hunter) finds it. Fenrir lives here (Tale III).",
+      "interactions": "Beasts at home do not run: they swallow anyone who comes without a hunter; a hunter faces them here; a tamed beast welcomes guests.",
+      "composition": "a rocky den under the roots of a fallen giant tree: bones, a bed of leaves, a cave mouth, wolf tracks in the mud",
+      "foreground": "a gnarled root arch across the top and a rock bottom-right",
+      "light": "dim green light from above, a cold glow from the cave",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/wolf_den/wolf_den_back.png",
+          "ingame": "src/assets/art/scenes/wolf_den/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/wolf_den/wolf_den_front.png",
+          "ingame": "src/assets/art/scenes/wolf_den/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nWolves' Den: a rocky den under the roots of a fallen giant tree: bones, a bed of leaves, a cave mouth, wolf tracks in the mud.\nLighting: dim green light from above, a cold glow from the cave.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (a gnarled root arch across the top and a rock bottom-right) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"wolf_den_back.png\" (attach it).\nOnly: a gnarled root arch across the top and a rock bottom-right. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "throne_room",
+      "name": {
+        "cs": "Trůnní sál",
+        "en": "Throne Room"
+      },
+      "chapter": 2,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "Court tales of the Crown cycle.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "majestic throne, marble columns, red carpet, banners",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/throne_room/throne_room_back.png",
+          "ingame": "src/assets/art/scenes/throne_room/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/throne_room/throne_room_front.png",
+          "ingame": "src/assets/art/scenes/throne_room/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nThrone Room: majestic throne, marble columns, red carpet, banners.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"throne_room_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "royal_hall",
+      "name": {
+        "cs": "Královská síň",
+        "en": "Royal Hall"
+      },
+      "chapter": 2,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "Court gatherings, whispers at court.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "bright hall with tapestries and long tables",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/royal_hall/royal_hall_back.png",
+          "ingame": "src/assets/art/scenes/royal_hall/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/royal_hall/royal_hall_front.png",
+          "ingame": "src/assets/art/scenes/royal_hall/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nRoyal Hall: bright hall with tapestries and long tables.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"royal_hall_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "secret_chamber",
+      "name": {
+        "cs": "Tajná komnata",
+        "en": "Secret Chamber"
+      },
+      "chapter": 2,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "Conspiracies of the usurper.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "hidden room behind a tapestry, candles, maps",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/secret_chamber/secret_chamber_back.png",
+          "ingame": "src/assets/art/scenes/secret_chamber/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/secret_chamber/secret_chamber_front.png",
+          "ingame": "src/assets/art/scenes/secret_chamber/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nSecret Chamber: hidden room behind a tapestry, candles, maps.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"secret_chamber_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "royal_crypt",
+      "name": {
+        "cs": "Královská krypta",
+        "en": "Royal Crypt"
+      },
+      "chapter": 2,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": false,
+      "visit": "The heir learns the truth about the old king.",
+      "interactions": "To be designed with the cycle.",
+      "composition": "vaulted crypt with stone effigies of kings",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/royal_crypt/royal_crypt_back.png",
+          "ingame": "src/assets/art/scenes/royal_crypt/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/royal_crypt/royal_crypt_front.png",
+          "ingame": "src/assets/art/scenes/royal_crypt/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nRoyal Crypt: vaulted crypt with stone effigies of kings.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"royal_crypt_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "magic_mirror",
+      "name": {
+        "cs": "Kouzelné zrcadlo",
+        "en": "Magic Mirror"
+      },
+      "chapter": 3,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "Identity and truth in the Mirror cycle.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "tall enchanted mirror in a dark room",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/magic_mirror/magic_mirror_back.png",
+          "ingame": "src/assets/art/scenes/magic_mirror/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/magic_mirror/magic_mirror_front.png",
+          "ingame": "src/assets/art/scenes/magic_mirror/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nMagic Mirror: tall enchanted mirror in a dark room.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"magic_mirror_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "hall_of_illusions",
+      "name": {
+        "cs": "Síň iluzí",
+        "en": "Hall of Illusions"
+      },
+      "chapter": 3,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "Identity swaps.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "endless mirrored hall",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/hall_of_illusions/hall_of_illusions_back.png",
+          "ingame": "src/assets/art/scenes/hall_of_illusions/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/hall_of_illusions/hall_of_illusions_front.png",
+          "ingame": "src/assets/art/scenes/hall_of_illusions/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nHall of Illusions: endless mirrored hall.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"hall_of_illusions_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "thorn_maze",
+      "name": {
+        "cs": "Trnové bludiště",
+        "en": "Thorn Maze"
+      },
+      "chapter": 4,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": false,
+      "visit": "Love and jealousy in the Rose cycle.",
+      "interactions": "To be designed with the cycle.",
+      "composition": "hedge maze of black roses at night",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/thorn_maze/thorn_maze_back.png",
+          "ingame": "src/assets/art/scenes/thorn_maze/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/thorn_maze/thorn_maze_front.png",
+          "ingame": "src/assets/art/scenes/thorn_maze/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nThorn Maze: hedge maze of black roses at night.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"thorn_maze_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "garden",
+      "name": {
+        "cs": "Zahrada",
+        "en": "Garden"
+      },
+      "chapter": 4,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "Courtship scenes.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "romantic castle garden",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/garden/garden_back.png",
+          "ingame": "src/assets/art/scenes/garden/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/garden/garden_front.png",
+          "ingame": "src/assets/art/scenes/garden/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nGarden: romantic castle garden.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"garden_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "spindle_tower",
+      "name": {
+        "cs": "Věž s vřetenem",
+        "en": "Spindle Tower"
+      },
+      "chapter": 5,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": false,
+      "visit": "The Curse cycle.",
+      "interactions": "To be designed with the cycle.",
+      "composition": "tower room with a spinning wheel",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/spindle_tower/spindle_tower_back.png",
+          "ingame": "src/assets/art/scenes/spindle_tower/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/spindle_tower/spindle_tower_front.png",
+          "ingame": "src/assets/art/scenes/spindle_tower/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nSpindle Tower: tower room with a spinning wheel.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"spindle_tower_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "witch_hut",
+      "name": {
+        "cs": "Chýše čarodějnice",
+        "en": "Witch's Hut"
+      },
+      "chapter": 5,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "Bargains and curses.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "cluttered hut with potions",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/witch_hut/witch_hut_back.png",
+          "ingame": "src/assets/art/scenes/witch_hut/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/witch_hut/witch_hut_front.png",
+          "ingame": "src/assets/art/scenes/witch_hut/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nWitch's Hut: cluttered hut with potions.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"witch_hut_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "cemetery",
+      "name": {
+        "cs": "Hřbitov",
+        "en": "Cemetery"
+      },
+      "chapter": 6,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "The Death cycle.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "foggy graveyard",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/cemetery/cemetery_back.png",
+          "ingame": "src/assets/art/scenes/cemetery/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/cemetery/cemetery_front.png",
+          "ingame": "src/assets/art/scenes/cemetery/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nCemetery: foggy graveyard.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"cemetery_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "river_lethe",
+      "name": {
+        "cs": "Řeka zapomnění",
+        "en": "River of Forgetting"
+      },
+      "chapter": 6,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": false,
+      "visit": "The Ferryman.",
+      "interactions": "To be designed with the cycle.",
+      "composition": "black still river with a ferry jetty",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/river_lethe/river_lethe_back.png",
+          "ingame": "src/assets/art/scenes/river_lethe/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/river_lethe/river_lethe_front.png",
+          "ingame": "src/assets/art/scenes/river_lethe/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nRiver of Forgetting: black still river with a ferry jetty.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"river_lethe_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "hell",
+      "name": {
+        "cs": "Peklo",
+        "en": "Hell"
+      },
+      "chapter": 7,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "The Devil cycle.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "gothic infernal hall",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/hell/hell_back.png",
+          "ingame": "src/assets/art/scenes/hell/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/hell/hell_front.png",
+          "ingame": "src/assets/art/scenes/hell/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nHell: gothic infernal hall.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"hell_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "devil_contract",
+      "name": {
+        "cs": "Ďáblova smlouva",
+        "en": "Devil's Contract"
+      },
+      "chapter": 7,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "Pacts.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "dark study with a burning contract",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/devil_contract/devil_contract_back.png",
+          "ingame": "src/assets/art/scenes/devil_contract/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/devil_contract/devil_contract_front.png",
+          "ingame": "src/assets/art/scenes/devil_contract/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nDevil's Contract: dark study with a burning contract.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"devil_contract_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "time_portal",
+      "name": {
+        "cs": "Brána času",
+        "en": "Time Portal"
+      },
+      "chapter": 8,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": true,
+      "visit": "The Time cycle.",
+      "interactions": "Existing rule handler (Classic Tales); campaign variants decided when the cycle is implemented.",
+      "composition": "swirling portal in a clockwork room",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/time_portal/time_portal_back.png",
+          "ingame": "src/assets/art/scenes/time_portal/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/time_portal/time_portal_front.png",
+          "ingame": "src/assets/art/scenes/time_portal/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nTime Portal: swirling portal in a clockwork room.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"time_portal_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "archive",
+      "name": {
+        "cs": "Archiv",
+        "en": "The Archive"
+      },
+      "chapter": 9,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": false,
+      "visit": "The Forgetting cycle.",
+      "interactions": "To be designed with the cycle.",
+      "composition": "endless shelves of identical bound tales",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/archive/archive_back.png",
+          "ingame": "src/assets/art/scenes/archive/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/archive/archive_front.png",
+          "ingame": "src/assets/art/scenes/archive/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nThe Archive: endless shelves of identical bound tales.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"archive_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "blank_page",
+      "name": {
+        "cs": "Prázdná stránka",
+        "en": "The Blank Page"
+      },
+      "chapter": 9,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": false,
+      "visit": "Where the forgotten end up.",
+      "interactions": "To be designed with the cycle.",
+      "composition": "a landscape drawn only in faint pencil",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/blank_page/blank_page_back.png",
+          "ingame": "src/assets/art/scenes/blank_page/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/blank_page/blank_page_front.png",
+          "ingame": "src/assets/art/scenes/blank_page/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nThe Blank Page: a landscape drawn only in faint pencil.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"blank_page_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "page_margin",
+      "name": {
+        "cs": "Okraj stránky",
+        "en": "The Margin"
+      },
+      "chapter": 10,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": false,
+      "visit": "The Narrator cycle.",
+      "interactions": "To be designed with the cycle.",
+      "composition": "the margin of a giant open book",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/page_margin/page_margin_back.png",
+          "ingame": "src/assets/art/scenes/page_margin/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/page_margin/page_margin_front.png",
+          "ingame": "src/assets/art/scenes/page_margin/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nThe Margin: the margin of a giant open book.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"page_margin_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "scriptorium",
+      "name": {
+        "cs": "Skriptorium",
+        "en": "Scriptorium"
+      },
+      "chapter": 10,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": false,
+      "visit": "The Narrator's room inside the book.",
+      "interactions": "To be designed with the cycle.",
+      "composition": "a writing desk, quills, the Grimoire on a lectern",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/scriptorium/scriptorium_back.png",
+          "ingame": "src/assets/art/scenes/scriptorium/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/scriptorium/scriptorium_front.png",
+          "ingame": "src/assets/art/scenes/scriptorium/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nScriptorium: a writing desk, quills, the Grimoire on a lectern.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"scriptorium_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    },
+    {
+      "id": "trial_hall",
+      "name": {
+        "cs": "Soud postav",
+        "en": "Trial of Characters"
+      },
+      "chapter": 10,
+      "priority": "P1",
+      "neededNow": false,
+      "implementedInEngine": false,
+      "visit": "The final judgement.",
+      "interactions": "To be designed with the cycle.",
+      "composition": "a court made of book pages",
+      "foreground": "one framing element in a bottom corner and one hanging into a top corner, matching the place",
+      "light": "one warm key light from the upper left, violet shadows",
+      "actorZone": "feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered",
+      "files": [
+        {
+          "layer": "back",
+          "deliver": "art-source/scenes/trial_hall/trial_hall_back.png",
+          "ingame": "src/assets/art/scenes/trial_hall/back.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": false,
+          "required": true,
+          "delivered": false
+        },
+        {
+          "layer": "front",
+          "deliver": "art-source/scenes/trial_hall/trial_hall_front.png",
+          "ingame": "src/assets/art/scenes/trial_hall/front.webp",
+          "width": 1024,
+          "height": 1536,
+          "transparent": true,
+          "required": false,
+          "delivered": false
+        }
+      ],
+      "prompts": {
+        "back": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nGAME ENVIRONMENT BACKGROUND, portrait 1024×1536, NO characters, NO people.\nTrial of Characters: a court made of book pages.\nLighting: one warm key light from the upper left, violet shadows.\nComposition: one-point perspective, vanishing point slightly above the centre; the ground fills the lower 40 %; characters are added later (feet between 88 % and 95 % of the height, heads around 30–40 %; the central 60 % of the width stays readable and uncluttered). Do NOT paint the foreground framing (one framing element in a bottom corner and one hanging into a top corner, matching the place) — separate layer.",
+        "front": "Premium hand-painted storybook fantasy illustration for a commercial video game. Painterly brushwork with visible soft strokes and subtle paper grain, rich warm colour, warm key light from the upper left and a soft rim light, gentle ambient occlusion, clean readable silhouette, stylised but anatomically sound proportions (about 5.5 heads tall, slightly large head, expressive eyes), elegant medieval-fairytale costume detail, inspired by illuminated manuscripts and theatrical stage design. No text, no letters, no watermark, no frame, no UI.\n\nFOREGROUND FRAMING LAYER, TRANSPARENT background (fallback: flat #FF00FF), 1024×1536. Same scene, palette and light as \"trial_hall_back.png\" (attach it).\nOnly: one framing element in a bottom corner and one hanging into a top corner, matching the place. The centre 60 % of the width must stay EMPTY."
+      }
+    }
+  ]
+}

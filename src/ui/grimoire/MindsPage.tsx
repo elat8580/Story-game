@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { DB } from '../../data/world';
 import { mindOf, type KnowledgeGrade } from '../../engine/fate/minds';
-import type { StoryEvent, WorldState } from '../../engine/types';
+import type { StoryEvent, StoryMap, WorldState } from '../../engine/types';
+import { knowsWay, positionOf } from '../../engine/fate/routes';
 import { captionOf } from '../../story/narrate';
 import { Portrait } from '../art/Portrait';
 import { useName, useT } from '../hooks/useT';
@@ -12,7 +13,7 @@ const GRADE_ICON: Record<KnowledgeGrade, string> = { witnessed: '👁', told: '�
  * The Page of Minds: what each character knows — and how (saw it, was told, doubts it,
  * believes a lie, remembers it from an earlier tale) — what they feel, fear, hide and dreamt.
  */
-export function MindsPage({ world, cast, all }: { world: WorldState; cast: string[]; all: StoryEvent[] }) {
+export function MindsPage({ world, cast, all, map }: { world: WorldState; cast: string[]; all: StoryEvent[]; map?: StoryMap }) {
   const t = useT();
   const name = useName();
   const [who, setWho] = useState(cast[0]);
@@ -40,6 +41,12 @@ export function MindsPage({ world, cast, all }: { world: WorldState; cast: strin
           <strong>{name(who)}</strong> · {t(`emotion.${mind.emotion}`)}
           {!mind.alive && <span className="mind-tag"> · {t(mind.ghost ? 'grimoire.ghost' : 'grimoire.dead')}</span>}
         </p>
+        {map && (
+          <p className="mind-line">
+            <span className="mind-label">{t('grimoire.is_at')}</span> {t(`scene.${positionOf(world, map, who)}.name`)}
+            {knowsWay(world, who) && <small className="mind-changed"> · {t('grimoire.knows_way')}</small>}
+          </p>
+        )}
         <p className="mind-line">
           <span className="mind-label">{t('grimoire.wants')}</span> {t(`motive.${mind.motivation}`)}{mind.motivation !== def.motivation && <small className="mind-changed"> {t('grimoire.changed_motive', { was: t(`motive.${def.motivation}`) })}</small>}
         </p>

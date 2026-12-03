@@ -245,6 +245,9 @@ const ART: Record<string, (props: { p: SceneDef['palette'] }) => JSX.Element> = 
   // Grimoire scenes reuse existing illustrations (recoloured by their palette) until their raster art is delivered.
   deep_woods: Forest,
   cottage: MORE_ART.witch_hut,
+  forest_edge: Forest,
+  thicket: Forest,
+  wolf_den: MORE_ART.dragon_cave ?? Forest,
 };
 
 export const SceneArt = memo(function SceneArt({ scene, className }: { scene: SceneDef; className?: string }) {

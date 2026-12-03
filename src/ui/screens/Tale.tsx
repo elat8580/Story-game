@@ -74,7 +74,8 @@ export function Tale({ levelId }: { levelId: string }) {
   }, [levelId]);
 
   const board = g.levelId === levelId ? g.board : [];
-  const sim = useMemo(() => simulate(level, board, DB), [level, board]);
+  // Incremental: an edit re-simulates only the panels after the first changed one.
+  const sim = useMemo(() => simulate(level, board, DB, { incremental: true }), [level, board]);
   const reached = useMemo(() => reachedEnding({ sim, level }), [sim, level]);
 
   useEffect(() => {
@@ -200,13 +201,14 @@ export function Tale({ levelId }: { levelId: string }) {
                   onToggleDream={(level.ink ?? 0) > 0 ? g.toggleDream : undefined}
                   threads={threads[i]}
                   unpaid={sim.ink?.unpaid.filter((u) => u.panel === i).map((u) => u.token)}
+                  location={sim.locations?.[i]}
                 />
               </div>
             ))}
           </div>
         </main>
         <div className={`minds-drawer ${minds ? 'open' : ''}`}>
-          <MindsPage world={sim.final} cast={level.cast} all={allEvents} />
+          <MindsPage world={sim.final} cast={level.cast} all={allEvents} map={level.map} />
         </div>
       </div>
 

@@ -7,7 +7,16 @@
  * by scripts/grimoire-audit.ts (stored in solutions.json, checked by tests/grimoire-content.test.ts).
  */
 import { anyEnding } from '../../engine/fate/endings';
-import type { Board, Condition, EndingDef, EventPattern, LevelDef, Panel } from '../../engine/types';
+import type { Board, Condition, EndingDef, EventPattern, LevelDef, Panel, StoryMap } from '../../engine/types';
+import { WOLF_MAP } from '../locations';
+
+/** The Wolf cycle's places with the tale's starting positions. */
+const mapWith = (positions: Record<string, string>): StoryMap => ({ ...WOLF_MAP, positions });
+/** Little Red knows the way to Grandmother's; the Hunter is a woodsman. Others learn it from the story. */
+const WAYFINDERS = [
+  { who: 'redhood', flag: 'knows_way' },
+  { who: 'hunter', flag: 'knows_way' },
+];
 
 const P = (scene: string, ...slots: string[]): Panel => ({ scene, slots });
 const B = (...panels: Panel[]): Board => panels;
@@ -63,12 +72,13 @@ export const WOLF_I = tale({
   id: 'G01',
   index: 1,
   difficulty: 2,
-  panels: 3,
+  panels: 5,
   slotsPerPanel: 3,
   cast: ['redhood', 'wolf', 'hunter'],
-  scenes: ['deep_woods', 'cottage'],
+  scenes: ['forest_edge', 'deep_woods', 'cottage'],
   items: [],
-  initial: { notes: TALE_NOTES },
+  map: mapWith({ redhood: 'village', hunter: 'forest_edge', wolf: 'deep_woods' }),
+  initial: { notes: TALE_NOTES, flags: WAYFINDERS },
   endings: [
     {
       id: 'hungry_wolf',
@@ -81,9 +91,9 @@ export const WOLF_I = tale({
   ],
   parPanels: 3,
   endingSolutions: {
-    hungry_wolf: [B(P('deep_woods', 'wolf', 'redhood'), P('deep_woods', 'wolf', 'hunter'), P('cottage', 'redhood')), B(P('deep_woods', 'redhood', 'wolf'), P('cottage', 'hunter', 'wolf'), P('cottage', 'redhood'))],
-    stones: [B(P('deep_woods', 'wolf', 'redhood'), P('cottage', 'wolf'), P('cottage', 'hunter', 'wolf'))],
-    guest: [B(P('deep_woods', 'wolf', 'redhood'), P('cottage', 'redhood', 'wolf'))],
+    hungry_wolf: [B(P('forest_edge', 'redhood'), P('deep_woods', 'redhood', 'wolf'), P('deep_woods', 'hunter', 'wolf'), P('cottage', 'redhood'))],
+    stones: [B(P('forest_edge', 'redhood'), P('deep_woods', 'redhood', 'wolf'), P('cottage', 'wolf'), P('deep_woods', 'hunter'), P('cottage', 'hunter', 'wolf'))],
+    guest: [B(P('forest_edge', 'redhood'), P('deep_woods', 'redhood', 'wolf'), P('cottage', 'redhood', 'wolf'))],
   },
 });
 
@@ -94,10 +104,11 @@ export const WOLF_II = tale({
   id: 'G02',
   index: 2,
   difficulty: 3,
-  panels: 4,
+  panels: 5,
   slotsPerPanel: 4,
   cast: ['redhood', 'wolf', 'hunter', 'rose', 'oliver'],
-  scenes: ['village', 'tavern', 'deep_woods', 'cottage'],
+  scenes: ['village', 'tavern', 'forest_edge', 'deep_woods', 'cottage'],
+  map: mapWith({ redhood: 'village', rose: 'village', oliver: 'village', hunter: 'forest_edge' }),
   items: [],
   ink: 1,
   rumours: [
@@ -116,6 +127,7 @@ export const WOLF_II = tale({
   },
   initial: {
     notes: TALE_NOTES,
+    flags: WAYFINDERS,
     family: [{ a: 'rose', b: 'redhood', rel: 'parent' }],
     relations: [
       { a: 'rose', b: 'redhood', aff: 3, trust: 3, mutual: true },
@@ -137,6 +149,13 @@ export const WOLF_II = tale({
           knowsEchoTruth('oliver'),
           { rel: { a: 'oliver', b: 'redhood', minAff: -2 } },
           { alive: { who: 'redhood', is: true } },
+          // If the Wolf lives, forgiving means taking him in: Rose and Oliver have faced him here and he was not driven out.
+          {
+            any: [
+              { alive: { who: 'wolf', is: false } },
+              { all: [ev('met', { between: ['wolf', 'rose'] }), ev('met', { between: ['wolf', 'oliver'] }), not({ flag: { who: 'wolf', flag: 'exiled' } })] },
+            ],
+          },
         ],
       },
     },
@@ -154,10 +173,11 @@ export const WOLF_III = tale({
   id: 'G03',
   index: 3,
   difficulty: 4,
-  panels: 4,
+  panels: 6,
   slotsPerPanel: 4,
   cast: ['redhood', 'wolf', 'hunter', 'fenrir', 'rose'],
-  scenes: ['deep_woods', 'cottage', 'village'],
+  scenes: ['village', 'forest_edge', 'deep_woods', 'thicket', 'cottage', 'wolf_den'],
+  map: mapWith({ redhood: 'village', rose: 'village', hunter: 'forest_edge', fenrir: 'wolf_den' }),
   items: [],
   ink: 2,
   rumours: [
@@ -173,6 +193,7 @@ export const WOLF_III = tale({
   },
   initial: {
     notes: TALE_NOTES,
+    flags: WAYFINDERS,
     family: [{ a: 'rose', b: 'redhood', rel: 'parent' }],
     relations: [
       { a: 'rose', b: 'redhood', aff: 3, trust: 3, mutual: true },

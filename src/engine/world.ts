@@ -76,7 +76,13 @@ export function createInitialWorld(level: LevelDef, db: ContentDB): WorldState {
   }
   const world: WorldState = { chars, contracts: [], romances: {}, friendships: {}, promises: [], events: [], ruler: null, objects: {}, notes: {} };
   const init = level.initial;
-  if (!init) return world;
+  const place = () => {
+    for (const [id, at] of Object.entries(level.map?.positions ?? {})) if (world.chars[id]) world.notes[`at:${id}`] = [at];
+  };
+  if (!init) {
+    place();
+    return world;
+  }
   if (init.ruler !== undefined) world.ruler = init.ruler;
   if (init.objects) world.objects = { ...init.objects };
   for (const r of init.roles ?? []) world.chars[r.who].role = r.role;
@@ -102,6 +108,8 @@ export function createInitialWorld(level: LevelDef, db: ContentDB): WorldState {
     for (const w of d.rememberedBy) if (world.chars[w]) addUnique((world.notes[`dreams:${w}`] ??= []), id);
   });
   for (const m of init.motivations ?? []) if (world.chars[m.who]) world.chars[m.who].motivation = m.motivation;
+  // Grimoire: where the tale puts characters at its start (overrides positions carried by an Echo).
+  place();
 
   for (const r of init.relations ?? []) {
     const pairs: [string, string][] = r.mutual ? [[r.a, r.b], [r.b, r.a]] : [[r.a, r.b]];

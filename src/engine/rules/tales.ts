@@ -161,7 +161,7 @@ export const taleReactions: Reaction[] = [
   (ctx, who, f) => {
     if (f.type !== 'asked_the_way' || !f.target || who === f.target || who === f.actor || ctx.has(who, 'beastly')) return;
     if ((ctx.world.notes.grandma ?? ['safe'])[0] === 'safe' || ctx.world.chars[who].family[f.target]) return;
-    ctx.adjust(who, f.target, { aff: -4, trust: -2 });
+    ctx.adjust(who, f.target, { aff: -5, trust: -2 });
     ctx.feel(who, 'anger');
   },
   // Learning that someone sheltered a beast at their table: neighbours turn on the host (family is afraid instead).
@@ -206,7 +206,8 @@ export const tales: RuleModule = {
       if (beasts.length) {
         for (const b of beasts)
           for (const x of people) {
-            if (ctx.has(b, 'charming') && ctx.has(x, 'naive')) {
+            // The naive trust a charming beast — unless they already know (or believe) what it does.
+            if (ctx.has(b, 'charming') && ctx.has(x, 'naive') && !thinksDevourer(ctx, x, b) && ctx.rel(x, b).trust > -2) {
               ctx.adjust(x, b, { aff: 2, trust: 3 });
               ctx.feel(x, 'joy');
               addUnique(flags(ctx, b), 'knows_way');
@@ -222,6 +223,40 @@ export const tales: RuleModule = {
         ctx.adjust(a, b, { aff: 1, trust: 1 });
         ctx.adjust(b, a, { aff: 1, trust: 1 });
         ctx.emit('walked_together', a, { target: b });
+      }
+    },
+
+    /** The forest edge: safe ground by the Hunter's lodge. A hunter faces any beast; otherwise travellers grow closer. */
+    forest_edge(ctx) {
+      if (hunt(ctx)) return;
+      for (const [a, b] of ctx.pairs()) {
+        if (ctx.has(a, 'beastly') || ctx.has(b, 'beastly')) continue;
+        ctx.adjust(a, b, { aff: 1, trust: 1 });
+        ctx.adjust(b, a, { aff: 1, trust: 1 });
+        ctx.emit('walked_together', a, { target: b });
+      }
+    },
+
+    /** The thicket: the lost are afraid, and a beast finds them — unless a hunter is there. */
+    thicket(ctx) {
+      if (hunt(ctx)) return;
+      const people = ctx.awake().filter((x) => !ctx.has(x, 'beastly'));
+      for (const x of people) {
+        ctx.feel(x, 'fear');
+        ctx.emit('lost_in_thicket', x);
+      }
+      for (const beast of ctx.awake().filter((x) => isPredator(ctx, x))) {
+        const prey = people.find((x) => !hasFlag(ctx, x, 'swallowed'));
+        if (prey) devour(ctx, beast, prey);
+      }
+    },
+
+    /** The wolves' den: beasts at home do not run — they swallow whoever comes without a hunter. */
+    wolf_den(ctx) {
+      if (hunt(ctx)) return;
+      for (const beast of ctx.awake().filter((x) => isPredator(ctx, x))) {
+        const prey = ctx.awake().find((x) => x !== beast && !ctx.has(x, 'beastly') && !hasFlag(ctx, x, 'swallowed'));
+        if (prey) devour(ctx, beast, prey);
       }
     },
 
