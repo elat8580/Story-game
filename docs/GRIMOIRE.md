@@ -115,3 +115,5 @@ echoed lie, undo/redo/reload determinism), `tests/grimoire-state.test.ts` (branc
   music for the campaign reuses the story track.
 - The 130 Classic levels have not yet been moved under a "Classic Tales" menu (by decision: only after the new
   campaign is approved).
+
+See also `docs/LOCATIONS_AND_DIFFICULTY.md` (story-driven places, incremental simulation, difficulty before/after).
