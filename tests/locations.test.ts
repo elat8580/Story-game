@@ -140,3 +140,23 @@ describe('places carry over between tales; old levels are untouched', () => {
     }
   });
 });
+
+describe('the two roads after meeting the Wolf, in normal play (no test-only level)', () => {
+  const road: Board = [P('forest_edge', 'redhood'), P('deep_woods', 'redhood', 'wolf'), P('cottage', 'redhood')];
+  it('A — Tale I: Little Red knows the way: the cottage card ends at Grandmother\'s (cottage / visited_grandma)', () => {
+    const sim = simulate(WOLF_I, road, DB);
+    expect(sim.locations).toEqual(['forest_edge', 'deep_woods', 'cottage']);
+    expect(sim.panelEvents[1].some((e) => e.type === 'asked_the_way')).toBe(true);
+    expect(sim.panelEvents[2].some((e) => e.type === 'visited_grandma' && e.actor === 'redhood')).toBe(true);
+  });
+  it('B — Tale II after "The Wolf Leaves Hungry": Rose does not know the way: she flees and the same card ends in the thicket (thicket / still_lost)', () => {
+    const lvl = resolveTale('G02', WOLF_CYCLE, { canon: { G01: { ending: 'hungry_wolf', board: WOLF_I.endingSolutions!.hungry_wolf[0] } } }, GRIMOIRE_BY_ID, DB);
+    const sim = simulate(lvl, [P('forest_edge', 'rose'), P('deep_woods', 'rose', 'wolf'), P('cottage', 'rose')], DB);
+    expect(sim.locations).toEqual(['forest_edge', 'deep_woods', 'thicket']);
+    expect(sim.panelEvents[1].some((e) => e.type === 'fled' && e.actor === 'rose')).toBe(true);
+    expect(sim.panelEvents[2].some((e) => e.type === 'still_lost' && e.actor === 'rose')).toBe(true);
+  });
+  it('Little Red herself cannot take road B in normal play: she knows the way at the start of every Wolf tale', () => {
+    for (const t of WOLF_CYCLE.tales) expect(simulate(GRIMOIRE_BY_ID[t], [], DB).initial.chars.redhood.flags).toContain('knows_way');
+  });
+});

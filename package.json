@@ -15,7 +15,8 @@
     "art:validate": "vite-node scripts/validate-delivery.ts",
     "art:import": "vite-node scripts/import-art.ts",
     "art:fake": "vite-node scripts/fake-delivery.ts",
-    "audit": "vite-node scripts/audit.ts"
+    "audit": "vite-node scripts/audit.ts",
+    "e2e:scene-art": "node tests/e2e/scene-paths.cjs"
   },
   "dependencies": {
     "react": "^18.3.1",
