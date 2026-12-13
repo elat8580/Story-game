@@ -1,0 +1,265 @@
+{
+  "id": "oliver",
+  "body": "trousered",
+  "parts": {
+    "torso": {
+      "file": "parts/torso.webp",
+      "w": 378,
+      "h": 528,
+      "pivots": {
+        "neck": [
+          189,
+          4
+        ],
+        "shoulder_near": [
+          300,
+          56
+        ],
+        "shoulder_far": [
+          93,
+          56
+        ],
+        "hip": [
+          189,
+          420
+        ]
+      },
+      "z": 30
+    },
+    "upper_arm": {
+      "file": "parts/upper_arm.webp",
+      "w": 129,
+      "h": 234,
+      "pivots": {
+        "shoulder": [
+          65,
+          13
+        ],
+        "elbow": [
+          65,
+          221
+        ]
+      },
+      "z": 40
+    },
+    "forearm": {
+      "file": "parts/forearm.webp",
+      "w": 84,
+      "h": 212,
+      "pivots": {
+        "elbow": [
+          42,
+          12
+        ],
+        "wrist": [
+          42,
+          200
+        ]
+      },
+      "z": 41
+    },
+    "thigh": {
+      "file": "parts/thigh.webp",
+      "w": 157,
+      "h": 311,
+      "pivots": {
+        "hip": [
+          79,
+          16
+        ],
+        "knee": [
+          79,
+          295
+        ]
+      },
+      "z": 20
+    },
+    "shin": {
+      "file": "parts/shin.webp",
+      "w": 197,
+      "h": 302,
+      "pivots": {
+        "knee": [
+          99,
+          13
+        ],
+        "heel": [
+          76,
+          289
+        ]
+      },
+      "z": 21
+    },
+    "hand_open": {
+      "file": "parts/hand_open.webp",
+      "w": 71,
+      "h": 122,
+      "pivots": {
+        "wrist": [
+          36,
+          9
+        ]
+      },
+      "z": 42
+    },
+    "hand_fist": {
+      "file": "parts/hand_fist.webp",
+      "w": 74,
+      "h": 98,
+      "pivots": {
+        "wrist": [
+          37,
+          8
+        ]
+      },
+      "z": 42
+    },
+    "hand_point": {
+      "file": "parts/hand_point.webp",
+      "w": 72,
+      "h": 128,
+      "pivots": {
+        "wrist": [
+          36,
+          9
+        ]
+      },
+      "z": 42
+    },
+    "hand_hold": {
+      "file": "parts/hand_hold.webp",
+      "w": 75,
+      "h": 108,
+      "pivots": {
+        "wrist": [
+          38,
+          8
+        ],
+        "grip": [
+          38,
+          74
+        ]
+      },
+      "z": 42
+    }
+  },
+  "faces": {
+    "neutral": {
+      "file": "faces/neutral.webp",
+      "w": 258,
+      "h": 293,
+      "neck": [
+        137,
+        288
+      ]
+    },
+    "joy": {
+      "file": "faces/joy.webp",
+      "w": 256,
+      "h": 293,
+      "neck": [
+        139,
+        288
+      ]
+    },
+    "love": {
+      "file": "faces/love.webp",
+      "w": 259,
+      "h": 293,
+      "neck": [
+        133,
+        288
+      ]
+    },
+    "sadness": {
+      "file": "faces/sadness.webp",
+      "w": 263,
+      "h": 293,
+      "neck": [
+        134,
+        288
+      ]
+    },
+    "anger": {
+      "file": "faces/anger.webp",
+      "w": 259,
+      "h": 293,
+      "neck": [
+        134,
+        288
+      ]
+    },
+    "fear": {
+      "file": "faces/fear.webp",
+      "w": 252,
+      "h": 293,
+      "neck": [
+        139,
+        288
+      ]
+    },
+    "jealousy": {
+      "file": "faces/jealousy.webp",
+      "w": 260,
+      "h": 293,
+      "neck": [
+        140,
+        288
+      ]
+    },
+    "surprise": {
+      "file": "faces/surprise.webp",
+      "w": 261,
+      "h": 293,
+      "neck": [
+        144,
+        288
+      ]
+    },
+    "guilt": {
+      "file": "faces/guilt.webp",
+      "w": 262,
+      "h": 293,
+      "neck": [
+        131,
+        288
+      ]
+    },
+    "regret": {
+      "file": "faces/regret.webp",
+      "w": 256,
+      "h": 293,
+      "neck": [
+        140,
+        288
+      ]
+    },
+    "hatred": {
+      "file": "faces/hatred.webp",
+      "w": 257,
+      "h": 293,
+      "neck": [
+        130,
+        288
+      ]
+    },
+    "blink": {
+      "file": "faces/blink.webp",
+      "w": 261,
+      "h": 293,
+      "neck": [
+        140,
+        288
+      ]
+    }
+  },
+  "calibration": {
+    "scale": 1,
+    "head": {
+      "scale": 1,
+      "dx": 0,
+      "dy": 22
+    },
+    "parts": {}
+  }
+}

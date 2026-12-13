@@ -10,6 +10,7 @@ import { PNG } from 'pngjs';
 import { allCharacterDeliverables, CHROMA_KEY, FACE_GRID, s05Deliverables, type Deliverable, type Rect } from '../src/art/production';
 
 const strict = process.argv.includes('--strict');
+const selected = process.argv.find(a=>a.startsWith('--characters='))?.split('=')[1].split(',');
 const key = [parseInt(CHROMA_KEY.slice(1, 3), 16), parseInt(CHROMA_KEY.slice(3, 5), 16), parseInt(CHROMA_KEY.slice(5, 7), 16)];
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -114,9 +115,10 @@ const S05 = new Set(s05Deliverables().map((d) => d.file));
 // Every file of the unified package (39 characters + 4 variants, all scenes, items, Grimoire UI) is known.
 const D = [...new Map([...s05Deliverables(), ...allCharacterDeliverables(), ...packageEntries()].map((d) => [join(d.dir, d.file), d])).values()];
 for (const d of D) {
+  if(selected && !selected.includes(d.subject)) continue;
   const path = join(d.dir, d.file);
   if (!existsSync(path)) {
-    if (S05.has(d.file)) (d.shipped && strict ? errors : warnings).push(`missing: ${path}`);
+    if (selected || S05.has(d.file)) ((selected || d.shipped) && strict ? errors : warnings).push(`missing: ${path}`);
     continue;
   }
   validate(d, path);
@@ -124,7 +126,7 @@ for (const d of D) {
 // Unknown files in art-source
 const known = new Set(D.map((d) => join(d.dir, d.file)));
 const walk = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)])) : []);
-for (const f of walk('art-source')) if (f.endsWith('.png') && !known.has(f)) errors.push(`unknown file (check name/folder): ${f}`);
+for (const f of walk('art-source').filter(f=>!selected || selected.some(id=>f.startsWith(join('art-source','characters',id)+'/')))) if (f.endsWith('.png') && !known.has(f)) errors.push(`unknown file (check name/folder): ${f}`);
 
 console.log(ok.join('\n') || 'no deliveries yet');
 if (warnings.length) console.log('\nWARNINGS\n  ' + warnings.join('\n  '));

@@ -1,3 +1,4 @@
+import { extensionLayoutOf, DRAGON_BODY } from './specialRigs';
 /**
  * Production manifest v2 — MODULAR raster pipeline (approved technical direction).
  *
@@ -313,7 +314,7 @@ export function characterDeliverables(c: CharacterSpec): Deliverable[] {
       subject: c.id,
       prompt: `${STYLE_PROMPT}\n\nCHARACTER MODEL SHEET (turnaround) on a plain light parchment background: the same character shown full-body four times side by side, same scale, feet on one baseline: front view, three-quarter view facing RIGHT, side profile facing RIGHT, back view. Neutral standing pose, arms slightly away from the body, calm expression.\nCharacter: ${c.name} — ${c.design}.\nPalette: ${c.palette}. Silhouette key: ${c.silhouette}. Personality (show in posture): ${c.personality}.`,
     });
-    const layout = c.body === 'trousered' ? BODY_TROUSERED : BODY_GOWNED;
+    const layout = layoutOf(c.id);
     out.push({
       file: `${c.id}_body_parts.png`,
       dir,
@@ -353,6 +354,8 @@ export function characterDeliverables(c: CharacterSpec): Deliverable[] {
         prompt: `${STYLE_PROMPT}\n\nSINGLE CUT-OUT LAYER, TRANSPARENT background (fallback: flat ${CHROMA_KEY}).\n${refLine(c)}\nOnly the back mass of the long hair as it falls BEHIND the head and shoulders down to the waist, seen from the three-quarter view facing RIGHT; the top of the layer is the crown of the head (top centre), no face, no body. Centred, nothing touching the edges.`,
       });
   }
+  const extra = extensionLayoutOf(c.id);
+  if(extra.length) out.push({file:`${c.id}_extensions.png`,dir:`art-source/characters/${c.id}`,width:1024,height:1536,transparent:true,shipped:true,kind:'body_parts',subject:c.id,layout:extra,prompt:`${STYLE_PROMPT}\nRequired separate anatomy layers; transparent background. Match model sheet. ${extra.map(r=>`${r.name}: rectangle ${r.x},${r.y},${r.w},${r.h}. ${r.note}`).join('\n')}`});
   return out;
 }
 
@@ -489,7 +492,12 @@ export const bodyOf = (id: string): 'trousered' | 'gowned' => {
   const o = CHARACTERS.find((c) => c.id === id)!.portrait.outfit.style;
   return ['gown', 'dress', 'robe', 'cloak'].includes(o) ? 'gowned' : 'trousered';
 };
-export const layoutOf = (id: string) => (bodyOf(id) === 'trousered' ? BODY_TROUSERED : BODY_GOWNED);
+export const layoutOf = (id: string): Rect[] => {
+  if(id === 'ember') return DRAGON_BODY;
+  const base = bodyOf(id) === 'trousered' ? BODY_TROUSERED : BODY_GOWNED;
+  if (!['fenrir','beast','wolf'].includes(id)) return base;
+  return base.map(r => id==='beast' && r.name==='cape_back' ? {...r,optional:false} : r.name === 'shin' ? {...r, note: id === 'wolf' ? 'Digitigrade lower leg and complete bare clawed paw, no human shoe.' : 'Lower leg from knee to raised hock; NO paw (separate hind_paw layer).', pivots: {...r.pivots, ...(id !== 'wolf' ? {hock:[.38,.97] as [number,number]} : {})}} : {...r, note:r.note.replace('trousers','fur / torn cloth').replace('sleeve','fur / costume')});
+};
 export const hasBackHair = (id: string) => (S05_CHARACTERS.find((c) => c.id === id) ?? GRIMOIRE_CHARACTER_SPECS.find((c) => c.id === id) ?? campaignSpec(id))?.backHair ?? ['long', 'braid'].includes(CHARACTERS.find((c) => c.id === id)!.portrait.hair.style);
 
 export const ALL_CHARACTER_SPECS: CharacterSpec[] = [...CHARACTERS.map((c) => {
@@ -509,29 +517,7 @@ export const ALL_CHARACTER_SPECS: CharacterSpec[] = [...CHARACTERS.map((c) => {
 }), ...GRIMOIRE_CHARACTER_SPECS];
 
 /** Deliverables for every character (model sheet, parts, faces, back hair). Scenes/items of S05 come from s05Deliverables. */
-export function allCharacterDeliverables(): Deliverable[] {
-  const s05 = s05Deliverables().filter((d) => ['model_sheet', 'body_parts', 'faces', 'hair_back'].includes(d.kind));
-  const out: Deliverable[] = [...s05];
-  for (const c of ALL_CHARACTER_SPECS) {
-    if (S05_CHARACTERS.some((x) => x.id === c.id)) continue;
-    const template = s05.filter((d) => d.subject === (c.body === 'trousered' ? 'adrian' : 'rose'));
-    for (const t of template) {
-      if (t.kind === 'hair_back' && !c.backHair) continue;
-      out.push({
-        ...t,
-        file: t.file.replace(t.subject, c.id),
-        dir: `art-source/characters/${c.id}`,
-        subject: c.id,
-        prompt: t.prompt.split(t.subject).join(c.id),
-      });
-    }
-    if (c.backHair && !template.some((t) => t.kind === 'hair_back')) {
-      const hb = s05.find((d) => d.kind === 'hair_back')!;
-      out.push({ ...hb, file: `${c.id}_hair_back.png`, dir: `art-source/characters/${c.id}`, subject: c.id, prompt: hb.prompt.split(hb.subject).join(c.id) });
-    }
-  }
-  return out;
-}
+export function allCharacterDeliverables(): Deliverable[] { return ALL_CHARACTER_SPECS.flatMap(characterDeliverables); }
 
 // ---------------------------------------------------------------------------
 // Grimoire of Fate — campaign cast and places still to be produced (GRIMOIRE_CAMPAIGN_DESIGN.md).

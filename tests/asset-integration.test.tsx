@@ -34,10 +34,12 @@ describe('incremental raster assets', () => {
     for (const id of ['adrian', 'rose']) execFileSync('npx', ['vite-node', 'scripts/fake-delivery.ts', id, src], { stdio: 'pipe' });
     execFileSync('npx', ['vite-node', 'scripts/import-art.ts', `--src=${src}`, `--out=${out}`], { stdio: 'pipe' });
     const before = LEVELS.map((l) => l.solutions.map((s) => isWin({ sim: simulate(l, s, DB), level: l })));
+    const saved = { adrian: IMPORTED_RIGS.adrian, rose: IMPORTED_RIGS.rose };
+    const victorTier = characterTier('victor');
     for (const id of ['adrian', 'rose']) IMPORTED_RIGS[id] = JSON.parse(readFileSync(join(out, `characters/${id}/rig.json`), 'utf8')) as RasterRig;
     try {
       expect(characterTier('adrian')).toBe('raster');
-      expect(characterTier('victor')).not.toBe('raster'); // others keep their current art
+      expect(characterTier('victor')).toBe(victorTier); // unrelated delivered art remains unchanged
       let rasterPanels = 0;
       for (const l of LEVELS) {
         const sol = l.solutions[0];
@@ -53,8 +55,10 @@ describe('incremental raster assets', () => {
       const after = LEVELS.map((l) => l.solutions.map((s) => isWin({ sim: simulate(l, s, DB), level: l })));
       expect(after).toEqual(before);
     } finally {
-      delete IMPORTED_RIGS.adrian;
-      delete IMPORTED_RIGS.rose;
+      for (const id of ['adrian', 'rose'] as const) {
+        if (saved[id]) IMPORTED_RIGS[id] = saved[id];
+        else delete IMPORTED_RIGS[id];
+      }
     }
   }, 120000);
 });

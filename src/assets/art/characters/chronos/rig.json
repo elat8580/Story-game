@@ -1,0 +1,314 @@
+{
+  "id": "chronos",
+  "body": "gowned",
+  "parts": {
+    "torso": {
+      "file": "parts/torso.webp",
+      "w": 236,
+      "h": 338,
+      "pivots": {
+        "neck": [
+          118,
+          4
+        ],
+        "shoulder_near": [
+          186,
+          50
+        ],
+        "shoulder_far": [
+          54,
+          50
+        ],
+        "waist": [
+          118,
+          334
+        ]
+      },
+      "z": 30
+    },
+    "upper_arm": {
+      "file": "parts/upper_arm.webp",
+      "w": 114,
+      "h": 234,
+      "pivots": {
+        "shoulder": [
+          57,
+          15
+        ],
+        "elbow": [
+          57,
+          219
+        ]
+      },
+      "z": 40
+    },
+    "forearm": {
+      "file": "parts/forearm.webp",
+      "w": 75,
+      "h": 212,
+      "pivots": {
+        "elbow": [
+          38,
+          14
+        ],
+        "wrist": [
+          38,
+          198
+        ]
+      },
+      "z": 41
+    },
+    "skirt_stand": {
+      "file": "parts/skirt_stand.webp",
+      "w": 401,
+      "h": 596,
+      "pivots": {
+        "waist": [
+          201,
+          4
+        ],
+        "hem": [
+          201,
+          592
+        ]
+      },
+      "z": 25
+    },
+    "skirt_kneel": {
+      "file": "parts/skirt_kneel.webp",
+      "w": 388,
+      "h": 354,
+      "pivots": {
+        "waist": [
+          194,
+          4
+        ],
+        "hem": [
+          194,
+          350
+        ]
+      },
+      "z": 25
+    },
+    "skirt_flare": {
+      "file": "parts/skirt_flare.webp",
+      "w": 500,
+      "h": 480,
+      "pivots": {
+        "waist": [
+          250,
+          4
+        ],
+        "hem": [
+          250,
+          476
+        ]
+      },
+      "z": 25
+    },
+    "hand_open": {
+      "file": "parts/hand_open.webp",
+      "w": 79,
+      "h": 118,
+      "pivots": {
+        "wrist": [
+          40,
+          10
+        ]
+      },
+      "z": 42
+    },
+    "hand_fist": {
+      "file": "parts/hand_fist.webp",
+      "w": 74,
+      "h": 95,
+      "pivots": {
+        "wrist": [
+          37,
+          8
+        ]
+      },
+      "z": 42
+    },
+    "hand_point": {
+      "file": "parts/hand_point.webp",
+      "w": 70,
+      "h": 128,
+      "pivots": {
+        "wrist": [
+          35,
+          10
+        ]
+      },
+      "z": 42
+    },
+    "hand_hold": {
+      "file": "parts/hand_hold.webp",
+      "w": 94,
+      "h": 107,
+      "pivots": {
+        "wrist": [
+          47,
+          9
+        ],
+        "grip": [
+          47,
+          73
+        ]
+      },
+      "z": 42
+    },
+    "hair_back": {
+      "file": "parts/hair_back.webp",
+      "w": 404,
+      "h": 598,
+      "pivots": {
+        "crown": [
+          202,
+          4
+        ]
+      },
+      "z": 5
+    }
+  },
+  "faces": {
+    "neutral": {
+      "file": "faces/neutral.webp",
+      "w": 225,
+      "h": 298,
+      "neck": [
+        186,
+        293
+      ]
+    },
+    "joy": {
+      "file": "faces/joy.webp",
+      "w": 224,
+      "h": 298,
+      "neck": [
+        186,
+        293
+      ]
+    },
+    "love": {
+      "file": "faces/love.webp",
+      "w": 225,
+      "h": 298,
+      "neck": [
+        187,
+        293
+      ]
+    },
+    "sadness": {
+      "file": "faces/sadness.webp",
+      "w": 224,
+      "h": 298,
+      "neck": [
+        186,
+        293
+      ]
+    },
+    "anger": {
+      "file": "faces/anger.webp",
+      "w": 225,
+      "h": 298,
+      "neck": [
+        186,
+        293
+      ]
+    },
+    "fear": {
+      "file": "faces/fear.webp",
+      "w": 223,
+      "h": 298,
+      "neck": [
+        185,
+        293
+      ]
+    },
+    "jealousy": {
+      "file": "faces/jealousy.webp",
+      "w": 224,
+      "h": 298,
+      "neck": [
+        186,
+        293
+      ]
+    },
+    "surprise": {
+      "file": "faces/surprise.webp",
+      "w": 224,
+      "h": 298,
+      "neck": [
+        185,
+        293
+      ]
+    },
+    "guilt": {
+      "file": "faces/guilt.webp",
+      "w": 224,
+      "h": 298,
+      "neck": [
+        186,
+        293
+      ]
+    },
+    "regret": {
+      "file": "faces/regret.webp",
+      "w": 223,
+      "h": 298,
+      "neck": [
+        186,
+        293
+      ]
+    },
+    "hatred": {
+      "file": "faces/hatred.webp",
+      "w": 223,
+      "h": 298,
+      "neck": [
+        186,
+        293
+      ]
+    },
+    "blink": {
+      "file": "faces/blink.webp",
+      "w": 224,
+      "h": 298,
+      "neck": [
+        185,
+        293
+      ]
+    }
+  },
+  "calibration": {
+    "scale": 1,
+    "head": {
+      "scale": 1,
+      "dx": 0,
+      "dy": 28
+    },
+    "parts": {
+      "skirt_stand": {
+        "scale": 1.0034013605442176,
+        "dx": -8.528911564625849,
+        "dy": -28
+      },
+      "skirt_kneel": {
+        "scale": 1.0115606936416186,
+        "dx": 17.196531791907518,
+        "dy": -28
+      },
+      "skirt_flare": {
+        "scale": 1.25,
+        "dx": -7.5,
+        "dy": -28
+      },
+      "hair_back": {
+        "scale": 0.7,
+        "dx": -130,
+        "dy": -18
+      }
+    }
+  }
+}

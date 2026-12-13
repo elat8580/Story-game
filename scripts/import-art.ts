@@ -1,3 +1,4 @@
+import { extensionLayoutOf } from '../src/art/specialRigs';
 /**
  * Raster asset importer: turns validated deliveries in art-source/ into
  * game-ready, trimmed WebP layers plus a rig description.
@@ -107,8 +108,14 @@ async function importCharacter(id: string) {
   const prev: RasterRig | null = existsSync(prevPath) ? JSON.parse(readFileSync(prevPath, 'utf8')) : null;
   const rig: RasterRig = { id, body: bodyOf(id), parts: {}, faces: {}, calibration: prev?.calibration ?? { scale: 1, head: { scale: 1, dx: 0, dy: 0 }, parts: {} } };
 
-  const sheet = load(partsPath);
-  for (const r of layoutOf(id) as Rect[]) {
+  const extension = extensionLayoutOf(id);
+  const extensionPath = join(dir, `${id}_extensions.png`);
+  if(extension.length && !existsSync(extensionPath)) {log.push(`✗ ${id}: required extensions sheet missing`);return;}
+  const sheets = [{path:partsPath,layout:layoutOf(id)}, ...(extension.length ? [{path:extensionPath,layout:extension}] : [])];
+  for(const entry of sheets) {
+  const sheet = load(entry.path);
+  if(sheet.w!==1024 || sheet.h!==1536) {log.push(`✗ ${id}: invalid sheet size ${entry.path}`);return;}
+  for (const r of entry.layout as Rect[]) {
     const t = trimmed(sheet, r.x, r.y, r.w, r.h);
     if (!t) {
       if (!r.optional) log.push(`✗ ${id}: part ${r.name} is empty`);
@@ -123,7 +130,9 @@ async function importCharacter(id: string) {
     rig.parts[r.name] = { file: `parts/${r.name}.webp`, w: layer.w, h: layer.h, pivots, z: r.z };
   }
 
+  }
   const faces = load(facesPath);
+  if(faces.w!==1536 || faces.h!==1024) {log.push(`✗ ${id}: invalid faces size`);return;}
   for (let i = 0; i < FACE_CELLS.length; i++) {
     const x0 = (i % FACE_GRID.cols) * FACE_GRID.cellW;
     const y0 = Math.floor(i / FACE_GRID.cols) * FACE_GRID.cellH;
@@ -154,6 +163,7 @@ async function importCharacter(id: string) {
       rig.parts.hair_back = { file: 'parts/hair_back.webp', w: t.layer.w, h: t.layer.h, pivots: { crown }, z: 5 };
     }
   }
+  if(log.some(l=>l.startsWith(`✗ ${id}:`))) return;
   writeFileSync(prevPath, JSON.stringify(rig, null, 2) + '\n');
   log.push(`✓ ${id}: ${Object.keys(rig.parts).length} parts, ${Object.keys(rig.faces).length} faces`);
 }

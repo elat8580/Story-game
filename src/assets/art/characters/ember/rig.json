@@ -1,0 +1,278 @@
+{
+  "id": "ember",
+  "body": "trousered",
+  "parts": {
+    "torso": {
+      "file": "parts/torso.webp",
+      "w": 822,
+      "h": 498,
+      "pivots": {
+        "hip": [
+          191,
+          298
+        ],
+        "shoulder": [
+          623,
+          298
+        ],
+        "neck": [
+          696,
+          112
+        ],
+        "wing": [
+          452,
+          92
+        ]
+      },
+      "z": 30
+    },
+    "neck": {
+      "file": "parts/neck.webp",
+      "w": 249,
+      "h": 386,
+      "pivots": {
+        "base": [
+          64,
+          344
+        ],
+        "head": [
+          185,
+          42
+        ]
+      },
+      "z": 35
+    },
+    "fore_upper": {
+      "file": "parts/fore_upper.webp",
+      "w": 227,
+      "h": 308,
+      "pivots": {
+        "shoulder": [
+          114,
+          16
+        ],
+        "elbow": [
+          114,
+          292
+        ]
+      },
+      "z": 40
+    },
+    "fore_lower": {
+      "file": "parts/fore_lower.webp",
+      "w": 195,
+      "h": 248,
+      "pivots": {
+        "elbow": [
+          98,
+          14
+        ],
+        "sole": [
+          98,
+          234
+        ]
+      },
+      "z": 41
+    },
+    "hind_upper": {
+      "file": "parts/hind_upper.webp",
+      "w": 307,
+      "h": 318,
+      "pivots": {
+        "hip": [
+          154,
+          16
+        ],
+        "knee": [
+          198,
+          302
+        ]
+      },
+      "z": 20
+    },
+    "hind_lower": {
+      "file": "parts/hind_lower.webp",
+      "w": 213,
+      "h": 286,
+      "pivots": {
+        "knee": [
+          137,
+          15
+        ],
+        "sole": [
+          107,
+          271
+        ]
+      },
+      "z": 21
+    },
+    "wing_far": {
+      "file": "parts/wing_far.webp",
+      "w": 499,
+      "h": 427,
+      "pivots": {
+        "root": [
+          446,
+          151
+        ]
+      },
+      "z": 9
+    },
+    "wing_near": {
+      "file": "parts/wing_near.webp",
+      "w": 500,
+      "h": 434,
+      "pivots": {
+        "root": [
+          53,
+          153
+        ]
+      },
+      "z": 11
+    },
+    "tail": {
+      "file": "parts/tail.webp",
+      "w": 634,
+      "h": 358,
+      "pivots": {
+        "root": [
+          592,
+          179
+        ]
+      },
+      "z": 8
+    }
+  },
+  "faces": {
+    "neutral": {
+      "file": "faces/neutral.webp",
+      "w": 261,
+      "h": 275,
+      "neck": [
+        165,
+        270
+      ]
+    },
+    "joy": {
+      "file": "faces/joy.webp",
+      "w": 257,
+      "h": 275,
+      "neck": [
+        163,
+        270
+      ]
+    },
+    "love": {
+      "file": "faces/love.webp",
+      "w": 256,
+      "h": 275,
+      "neck": [
+        161,
+        270
+      ]
+    },
+    "sadness": {
+      "file": "faces/sadness.webp",
+      "w": 249,
+      "h": 275,
+      "neck": [
+        162,
+        270
+      ]
+    },
+    "anger": {
+      "file": "faces/anger.webp",
+      "w": 257,
+      "h": 275,
+      "neck": [
+        160,
+        270
+      ]
+    },
+    "fear": {
+      "file": "faces/fear.webp",
+      "w": 252,
+      "h": 275,
+      "neck": [
+        162,
+        270
+      ]
+    },
+    "jealousy": {
+      "file": "faces/jealousy.webp",
+      "w": 256,
+      "h": 275,
+      "neck": [
+        160,
+        270
+      ]
+    },
+    "surprise": {
+      "file": "faces/surprise.webp",
+      "w": 246,
+      "h": 275,
+      "neck": [
+        159,
+        270
+      ]
+    },
+    "guilt": {
+      "file": "faces/guilt.webp",
+      "w": 237,
+      "h": 275,
+      "neck": [
+        158,
+        270
+      ]
+    },
+    "regret": {
+      "file": "faces/regret.webp",
+      "w": 246,
+      "h": 275,
+      "neck": [
+        159,
+        270
+      ]
+    },
+    "hatred": {
+      "file": "faces/hatred.webp",
+      "w": 248,
+      "h": 275,
+      "neck": [
+        159,
+        270
+      ]
+    },
+    "blink": {
+      "file": "faces/blink.webp",
+      "w": 255,
+      "h": 274,
+      "neck": [
+        161,
+        269
+      ]
+    }
+  },
+  "calibration": {
+    "scale": 0.93,
+    "head": {
+      "scale": 1.15,
+      "dx": -1,
+      "dy": 14
+    },
+    "parts": {
+      "wing_far": {
+        "dx": -40,
+        "dy": -18
+      },
+      "wing_near": {
+        "dx": -12,
+        "dy": -12
+      },
+      "tail": {
+        "dx": -21,
+        "dy": -10
+      }
+    }
+  }
+}
